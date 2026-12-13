@@ -103,12 +103,13 @@ export function DepthStatement() {
         const shine = c.querySelector(".bjd-card__shine");
         gsap.set(c, { xPercent: -50, yPercent: -50 });
         const fromCentre = c.classList.contains("bjd-card--l") ? 1 : -1;
-        const dx = () => (window.innerWidth > 760 ? fromCentre * window.innerWidth * 0.3 : 0);
+        const wide = () => window.innerWidth > 900;
+        const dx = () => (wide() ? fromCentre * window.innerWidth * 0.3 : 0);
         tl.fromTo(c, { x: dx, z: -1400, opacity: 0, filter: "blur(12px)" }, { x: 0, z: 0, opacity: 1, filter: "blur(0px)", duration: span * 0.9, ease: "power2.out" }, t0)
           .fromTo(img, { scale: 1.22 }, { scale: 1, duration: span * 1.6, ease: "power1.out" }, t0)
           .fromTo(shine, { xPercent: -140 }, { xPercent: 140, duration: span * 0.6, ease: "power1.inOut" }, t0 + span * 0.55)
-          .to(c, { z: 60, duration: span * 0.5 }, t0 + span * 0.9)
-          .to(c, { z: 520, opacity: 0, filter: "blur(10px)", duration: span * 0.7, ease: "power1.in" }, t0 + span * 1.4);
+          .to(c, { z: () => (wide() ? 60 : 20), duration: span * 0.5 }, t0 + span * 0.9)
+          .to(c, { z: () => (wide() ? 520 : 140), y: () => (wide() ? 0 : -40), opacity: 0, filter: "blur(10px)", duration: span * 0.7, ease: "power1.in" }, t0 + span * 1.4);
       });
 
       // objects: a slow straight pass from far behind to just past the viewer, turning a touch as they come
@@ -120,7 +121,8 @@ export function DepthStatement() {
           .to(e, { z: 140, rotationY: -2 * turn, duration: 0.09 }, t0 + 0.13)
           .to(e, { z: 720, rotationY: -10 * turn, opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power1.in" }, t0 + 0.22);
       });
-      tl.to("[data-depth-copy]", { opacity: 0, y: -20, filter: "blur(8px)", duration: 0.06 }, 0.94);
+      tl.to("[data-depth-copy]", { opacity: 0, y: -20, filter: "blur(8px)", duration: 0.06 }, 0.94)
+        .to("[data-depth-cue]", { opacity: 0, y: 10, duration: 0.05, ease: "power1.in" }, 0.03);
     }, el);
     return () => { io.disconnect(); ctx.revert(); };
   }, []);
@@ -170,6 +172,11 @@ export function DepthStatement() {
               <span className="bjd-card__shine" />
             </article>
           ))}
+        </div>
+
+        <div data-depth-cue className="bjd-cue" aria-hidden>
+          <span className="bjd-cue__track"><i /></span>
+          Scroll
         </div>
 
         <div data-depth-copy className="bjd-copy">
