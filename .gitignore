@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+# Third-party reference captures (Ditto) — local only, never shipped
+/references/
+
+# Local-only: research clones, old work, dev reference captures
+/research/
+/archive/
+/public/ref/
+/public/__preview/
+/.claude/
+
+# Banner studio: dependencies and rendered output
+/banners/node_modules/
+/banners/out/
+
+# Env files
+.env
+.env.*

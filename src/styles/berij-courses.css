@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Berij — course cards, brochure style
+   The photograph and two flowing colour crescents fill the whole card; the type
+   melts into a soft progressive blur at the bottom. Geometry is in cqw of .bjc__art (= card width).
+   ========================================================================== */
+
+@property --bjc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --bjc-grow { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --my { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.bjc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px); max-width: 1440px; margin: clamp(36px, 4.4vw, 64px) auto 0; padding: 0 var(--bj-gutter, 24px); perspective: 1400px; }
+
+.bjc {
+  --i1: #f7f06e; --i2: #d4ef5c; --o1: #9be04f; --o2: #3cc04a; --o3: #14843f; --cut: 0px; min-width: 0; position: relative; left: var(--shift, 0px);
+  /* the card is clipped to its slanted shape, so its shadow is a drop-shadow that follows it */
+  filter: drop-shadow(0 2px 3px rgba(20, 30, 24, 0.08)) drop-shadow(0 26px 34px rgba(20, 30, 24, 0.2));
+  transition: filter 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bjc:hover { filter: drop-shadow(0 3px 4px rgba(20, 30, 24, 0.1)) drop-shadow(0 38px 46px rgba(20, 30, 24, 0.28)); }
+/* keep content clear of the slanted sides */
+.bjc[data-sl] .bjc__top { padding-left: calc(5.5% + var(--cut) * 0.92); }
+.bjc[data-sr] .bjc__top { padding-right: calc(5.5% + var(--cut) * 0.1); }
+.bjc[data-sl] .bjc__body { left: calc(7% + var(--cut) * 0.1); }
+.bjc[data-sr] .bjc__body { right: calc(7% + var(--cut)); }
+
+/* the page */
+.bjc__card {
+  --ink: #0b120d; --ink-2: #4a554d; --ink-3: #7c867f;
+  position: relative; display: block; aspect-ratio: 1 / 1.12; overflow: hidden; isolation: isolate;
+  border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none;
+  transform: perspective(1100px) rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 9deg)) translateY(calc(var(--bjc-grow) * -8px));
+  transition: --mx 450ms cubic-bezier(0.2, 0.7, 0.2, 1), --my 450ms cubic-bezier(0.2, 0.7, 0.2, 1), --bjc-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 600ms;
+}
+.bjc__card:hover {
+  --bjc-grow: 1;
+}
+.bjc__card:focus-visible { outline: 2px solid var(--o3); outline-offset: 4px; }
+
+/* top row: mark + where, on small frosted chips over the photo */
+.bjc__top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5.5% 5.5% 0; }
+.bjc__mark {
+  position: relative; width: 38px; height: 38px; flex: none; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 16px -8px rgba(10, 20, 14, 0.35);
+}
+.bjc__mark::before {
+  content: ""; position: absolute; inset: 9px; background: var(--ink);
+  -webkit-mask: url("/brand/berij-mark-ink.png") center / contain no-repeat; mask: url("/brand/berij-mark-ink.png") center / contain no-repeat;
+}
+.bjc__place {
+  --_r: 9px; --_k: -16deg; --_kx: 5px;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 30px; padding: 0 13px 0 16px;
+  font-family: var(--bj-font-mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink); white-space: nowrap;
+}
+.bjc__place::before, .bjc__place::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; border-radius: var(--_r);
+  background: #f3f6f1;
+}
+.bjc__place::before { left: var(--_kx); right: 40%; transform: skewX(var(--_k)); }
+.bjc__place::after { left: 40%; right: 0; }
+
+/* ---- art: fills the whole card ---- */
+.bjc__art {
+  --ar: 104; --ir: 104; --pr: 104; --spin: 0;
+  position: absolute; inset: 0;
+  container-type: size;
+}
+.bjc__photo, .bjc__arc { position: absolute; inset: 0; }
+
+/* the photograph: the whole page height, right edge a big circle */
+.bjc__photo { clip-path: circle(calc(var(--pr) * 1cqw) at -28cqw 50%); overflow: hidden; }
+.bjc__photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(1) contrast(0.96) brightness(1.05);
+  translate: calc(var(--mx) * -16px) calc(var(--my) * -10px);
+  animation: bjc-drift 16s ease-in-out infinite alternate;
+}
+.bjc--invert .bjc__photo img { filter: grayscale(1) invert(1) contrast(0.88) brightness(1.03); }
+@keyframes bjc-drift { from { scale: 1.02; } to { scale: 1.12; } }
+
+/* two crescents running the full height: a light see-through band over the photo's edge, a strong band outside */
+.bjc__arc { mix-blend-mode: multiply; }
+.bjc__arc--outer {
+  clip-path: circle(calc((var(--ar) + var(--bjc-grow) * 3) * 1cqw) at -12cqw 50%);
+  background: conic-gradient(from calc(var(--bjc-a) + var(--spin) * 1deg) at -12cqw 50%,
+    var(--o3), var(--o2), var(--o1), var(--o2), var(--o3), var(--o2), var(--o1), var(--o2), var(--o3));
+  -webkit-mask: radial-gradient(circle at -28cqw 50%, transparent calc((var(--pr) - 2) * 1cqw), #000 calc((var(--pr) + 3) * 1cqw));
+  mask: radial-gradient(circle at -28cqw 50%, transparent calc((var(--pr) - 2) * 1cqw), #000 calc((var(--pr) + 3) * 1cqw));
+  translate: calc(var(--mx) * 14px) calc(var(--my) * 8px);
+  animation: bjc-flow 10s linear infinite;
+}
+.bjc__arc--inner {
+  clip-path: circle(calc((var(--ir) + var(--bjc-grow) * 2) * 1cqw) at -20cqw 50%);
+  background: conic-gradient(from calc(var(--bjc-a) * -1) at -20cqw 50%,
+    var(--i1), var(--i2), var(--i1), var(--i2), var(--i1), var(--i2), var(--i1));
+  -webkit-mask: radial-gradient(circle at -28cqw 50%, transparent calc((var(--pr) - 24) * 1cqw), #000 calc((var(--pr) - 2) * 1cqw));
+  mask: radial-gradient(circle at -28cqw 50%, transparent calc((var(--pr) - 24) * 1cqw), #000 calc((var(--pr) - 2) * 1cqw));
+  opacity: 0.85;
+  translate: calc(var(--mx) * 6px) calc(var(--my) * 4px);
+  animation: bjc-flow 14s linear infinite;
+}
+@keyframes bjc-flow { to { --bjc-a: 360deg; } }
+
+/* ---- the bottom of the photo melts into a soft blur (progressive: each layer blurs more, lower down) ---- */
+/* a blurred copy of the art, faded in from the middle down: a deep, creamy blur */
+.bjc__haze {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.6) 46%, #000 62%); mask: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.6) 46%, #000 62%);
+}
+.bjc__haze .bjc__art { filter: blur(34px) saturate(1.5); scale: 1.18; transform-origin: 40% 80%; }
+/* a deep tint in the card's own colour so white type reads */
+.bjc__blur {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 66%; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 24%, rgba(8, 18, 12, 0.34)) 44%, color-mix(in srgb, var(--o3) 32%, rgba(6, 14, 9, 0.74)) 100%);
+}
+/* film grain over the blur */
+.bjc__blur::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 45%); mask: linear-gradient(180deg, transparent 0%, #000 45%);
+  animation: bjc-grain 0.9s steps(4) infinite;
+}
+@keyframes bjc-grain { 0% { background-position: 0 0; } 25% { background-position: -40px 30px; } 50% { background-position: 30px -50px; } 75% { background-position: -60px -20px; } 100% { background-position: 0 0; } }
+
+/* ---- type, straight on the blur ---- */
+.bjc__body { position: absolute; left: 7%; right: 7%; bottom: 6%; z-index: 3; display: grid; gap: 9px; color: #fff; }
+.bjc__body h3 { font-family: var(--bj-font-display); font-weight: 600; font-size: clamp(21px, 1.7vw, 27px); line-height: 1.04; letter-spacing: -0.04em; color: #fff; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.18); }
+.bjc__body h3 span { display: block; }
+.bjc__body p { font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.8); max-width: 38ch; }
+.bjc__meta { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.bjc__term { font-family: var(--bj-font-mono, ui-monospace, monospace); font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+.bjc__fee { color: #fff; white-space: nowrap; font-family: var(--bj-font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+/* footer tabs: the header's interlocking slanted buttons */
+.bjc__meta { display: block; }
+.bjc__pair { display: flex; align-items: center; width: 100%; }
+.bjc__pair .bj-btn + .bj-btn { margin-left: calc(var(--_kx) * -2 + 5px); }
+.bjc__pair .bj-btn { height: 38px; font-size: 13.5px; }
+.bjc__price { flex: 1 1 auto; min-width: 0; justify-content: flex-start; padding: 0 20px 0 16px; }
+.bjc__price .bjc__fee { color: var(--bj-ink, #0b120d); font-size: 15px; }
+.bjc__enrol { flex: none; padding: 0 16px 0 20px; }
+.bjc__card:hover .bjc__enrol::before, .bjc__card:hover .bjc__enrol::after { background: var(--_bg-h); }
+.bjc__card:hover .bjc__enrol .bj-btn__icon { translate: 3px 0; }
+.bjc__enrol svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* a soft light that follows the pointer */
+.bjc__sheen {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: calc(var(--bjc-grow) * 1);
+  background: radial-gradient(60% 45% at var(--px, 50%) var(--py, 30%), rgba(255, 255, 255, 0.55), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+
+/* ---- responsive ---- */
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .bjc__card { aspect-ratio: 1 / 1.3; }
+}
+@media (max-width: 1000px) {
+  .bjc-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .bjc__card { aspect-ratio: 1 / 1.22; }
+  .bjc__body p { font-size: 13.5px; }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .bjc__arc, .bjc__photo img, .bjc__blur::after { animation: none; }
+  .bjc__card { transition: none; }
+}
+
+/* ---- dark: the pages stay paper ---- */
+html[data-theme="dark"] .bjc { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)) drop-shadow(0 28px 36px rgba(0, 0, 0, 0.7)); }
+/* the card looks the same in both themes */
+html[data-theme="dark"] .bjc__card .bjc__body, html[data-theme="dark"] .bjc__card .bjc__body h3, html[data-theme="dark"] .bjc__card .bjc__fee { color: #fff; }
+html[data-theme="dark"] .bjc__card .bjc__place { color: var(--ink); }
+
+
+/* ---- dark theme: dark card, dimmer photo, colours that glow instead of multiply ---- */
+html[data-theme="dark"] .bjc__card { background: #0c110e; }
+html[data-theme="dark"] .bjc__photo img,
+html[data-theme="dark"] .bjc--invert .bjc__photo img { filter: grayscale(1) brightness(0.72) contrast(1.08); }
+html[data-theme="dark"] .bjc__arc { mix-blend-mode: normal; }
+html[data-theme="dark"] .bjc__arc--outer { opacity: 0.92; }
+html[data-theme="dark"] .bjc__arc--inner { opacity: 0.42; mix-blend-mode: screen; }
+html[data-theme="dark"] .bjc__blur { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 18%, rgba(4, 8, 6, 0.5)) 44%, color-mix(in srgb, var(--o3) 22%, rgba(3, 6, 4, 0.86)) 100%); }
+/* chips */
+html[data-theme="dark"] .bjc__mark { background: rgba(14, 19, 16, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .bjc__mark::before { background: #f2f5f1; }
+html[data-theme="dark"] .bjc__card .bjc__place { color: #e3eae3; }
+html[data-theme="dark"] .bjc__place::before, html[data-theme="dark"] .bjc__place::after { background: #19201b; }
+/* footer tabs: dark price tab, green Enrol stays */
+html[data-theme="dark"] .bjc__pair .bj-btn.bjc__price { --_bg: #19201b; --_bg-h: #222a24; --_fg: #f2f5f1; }
+html[data-theme="dark"] .bjc__card .bjc__price .bjc__fee { color: #f2f5f1; }
+html[data-theme="dark"] .bjc__body p { color: rgba(242, 245, 241, 0.74); }
+
+/* no film grain: the photo stays clean and sharp; the soft blur stays only behind the type */
+.bjc__blur::after { content: none; }
+.bjc__haze { -webkit-mask: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.6) 60%, #000 74%); mask: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.6) 60%, #000 74%); }

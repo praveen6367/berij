@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Berij Design System — tokens  (v1, Dec 2026)
+   One source of truth for colour, type, space, radius, shadow and motion.
+   Prefix: --bj-*   (kept separate from the legacy .vm "noir" variables so the
+   homepage can be migrated section by section.)
+   ========================================================================== */
+
+:root {
+  /* ---- Brand green (anchored on the logo spark #2FBC3F = green-500) ---- */
+  --bj-green-50:  #eefbef;
+  --bj-green-100: #d6f5d9;
+  --bj-green-200: #aceab3;
+  --bj-green-300: #77d983;
+  --bj-green-400: #4bc958;
+  --bj-green-500: #2fbc3f; /* PRIMARY — logo green */
+  --bj-green-600: #22a033;
+  --bj-green-700: #1a7f2a; /* green text on light (AA 4.6:1 on paper) */
+  --bj-green-800: #166424;
+  --bj-green-900: #13501f;
+  --bj-green-950: #0a2c11;
+
+  /* ---- Forest ink (near-black with a green undertone) ---- */
+  --bj-ink:    #0c1a10; /* headings, primary text, inverse surfaces */
+  --bj-ink-2:  #3a4a3e; /* body text */
+  --bj-ink-3:  #66736a; /* captions, meta (AA 4.5:1 on paper) */
+  --bj-ink-4:  #a3ada6; /* disabled, placeholders */
+  --bj-forest: #10261a; /* raised inverse surface */
+
+  /* ---- Neutrals (warm paper, not pure white) ---- */
+  --bj-paper:   #f6f4ef; /* page canvas */
+  --bj-paper-2: #eeebe3; /* sunken / alternate band */
+  --bj-mist:    #e9f0e6; /* green-tinted band */
+  --bj-white:   #ffffff; /* cards on paper */
+  --bj-line:    rgba(12, 26, 16, 0.10);
+  --bj-line-2:  rgba(12, 26, 16, 0.18);
+  --bj-line-inv: rgba(246, 244, 239, 0.14);
+
+  /* ---- Accents — use sparingly, as "stickers" and highlights ---- */
+  --bj-lime:  #d7f36b; /* highlighter behind a word, badges */
+  --bj-amber: #f4b53f; /* ratings, ₹ price callouts */
+  --bj-sky:   #a9d3f2; /* info, secondary illustration */
+  --bj-coral: #e5533d; /* risk notes, errors */
+
+  /* ---- Semantic roles ---- */
+  --bj-bg:            var(--bj-paper);
+  --bj-surface:       var(--bj-white);
+  --bj-surface-sunk:  var(--bj-paper-2);
+  --bj-surface-tint:  var(--bj-mist);
+  --bj-surface-inv:   var(--bj-ink);
+  --bj-surface-brand: var(--bj-green-500);
+  --bj-text:          var(--bj-ink);
+  --bj-text-2:        var(--bj-ink-2);
+  --bj-text-3:        var(--bj-ink-3);
+  --bj-text-inv:      var(--bj-paper);
+  --bj-text-on-brand: var(--bj-ink);
+  --bj-link:          var(--bj-green-700);
+  --bj-focus:         var(--bj-green-500);
+  --bj-success:       var(--bj-green-600);
+  --bj-warning:       #b7791f;
+  --bj-danger:        #c2412d;
+  --bj-info:          #2f6f9f;
+
+  /* ---- Typography ---- */
+  --bj-font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --bj-font-body:    var(--font-inter), "Inter", system-ui, sans-serif;
+  --bj-font-mono:    "Fragment Mono", ui-monospace, monospace;
+
+  --bj-fs-display: clamp(40px, 4.6vw, 72px);
+  --bj-fs-h1:      clamp(30px, 3vw, 48px);
+  --bj-fs-h2:      clamp(26px, 2.4vw, 38px);
+  --bj-fs-h3:      clamp(20px, 1.6vw, 24px);
+  --bj-fs-h4:      18px;
+  --bj-fs-lead:    clamp(16px, 1.15vw, 18px);
+  --bj-fs-body:    15px;
+  --bj-fs-small:   13px;
+  --bj-fs-label:   12px;
+
+  --bj-lh-tight: 0.98;
+  --bj-lh-snug:  1.12;
+  --bj-lh-body:  1.6;
+  --bj-track-display: -0.04em;
+  --bj-track-head:    -0.03em;
+
+  /* ---- Space (4-pt base) ---- */
+  --bj-s-1: 4px;   --bj-s-2: 8px;   --bj-s-3: 12px;  --bj-s-4: 16px;
+  --bj-s-5: 24px;  --bj-s-6: 32px;  --bj-s-7: 48px;  --bj-s-8: 64px;
+  --bj-s-9: 96px;  --bj-s-10: 128px;
+  --bj-section-y: clamp(80px, 10vw, 144px);
+  --bj-gutter:    clamp(20px, 4vw, 56px);
+  --bj-inset:     clamp(8px, 1vw, 14px); /* gap between viewport and hero panels */
+  --bj-max:       1320px;
+
+  /* ---- Radius ---- */
+  --bj-r-xs: 6px;
+  --bj-r-sm: 10px;
+  --bj-r-md: 16px;
+  --bj-r-lg: 24px;
+  --bj-r-xl: 36px; /* hero / feature panels */
+  --bj-r-pill: 999px;
+
+  /* ---- Elevation (green-tinted, soft) ---- */
+  --bj-shadow-1: 0 1px 2px rgba(12, 26, 16, 0.06), 0 1px 1px rgba(12, 26, 16, 0.04);
+  --bj-shadow-2: 0 8px 24px -10px rgba(12, 40, 20, 0.18), 0 2px 6px rgba(12, 26, 16, 0.05);
+  --bj-shadow-3: 0 30px 60px -24px rgba(12, 40, 20, 0.28), 0 8px 18px -8px rgba(12, 26, 16, 0.10);
+  --bj-glow:     0 0 0 1px rgba(47, 188, 63, 0.35), 0 12px 32px -8px rgba(47, 188, 63, 0.45);
+
+  /* ---- Motion ---- */
+  --bj-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --bj-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --bj-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bj-dur-1: 160ms;
+  --bj-dur-2: 280ms;
+  --bj-dur-3: 520ms;
+}

@@ -1,0 +1,102 @@
+/* =====================================================================
+   Social wall: a green card with a notch, a dashed "prefer to talk"
+   box, and a wall of app tiles. Only Berij's own channels are lit and
+   linked; a spotlight walks through them and the card names it.
+   ===================================================================== */
+.bjs { position: relative; padding: var(--bj-sec, 120px) var(--bj-gutter, 24px); font-family: var(--bj-font-body); max-width: 1264px; margin: 0 auto; }
+.bjs-head h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -0.04em; color: #0b120d; }
+.bjs-head h2 .bj-em {
+  display: inline-block; padding: 0.14em 0.06em 0.22em; margin: -0.14em -0.06em -0.22em;
+  background: linear-gradient(100deg, #1a7f2a 0%, #2fbc3f 22%, #6bb51c 45%, #1a7f2a 62%, #2fbc3f 82%, #1a7f2a 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+.bjs-head > p { margin: 14px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #4a554d; }
+
+/* the drawn stage, scaled to fit */
+.bjs-wrap { --k: 1; position: relative; margin-top: clamp(36px, 4vw, 56px); height: calc(var(--sh) * var(--k) * 1px); }
+.bjs-stage { position: absolute; left: 0; top: 0; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); transform: scale(var(--k)); transform-origin: 0 0; }
+
+/* the card */
+.bjs-card { position: absolute; left: 0; top: 0; z-index: 2; color: #fff; }
+.bjs-card__bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 24px 40px rgba(20, 110, 40, 0.16)); }
+.bjs-card__in { position: relative; height: 100%; box-sizing: border-box; padding: 52px 40px 44px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+.bjs-badge { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 16px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.bjs-badge svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.bjs-card__in p { margin: 0; font-size: 20px; line-height: 1.55; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92); }
+.bjs-card__in b { font-weight: 700; color: #fff; }
+
+/* prefer to talk */
+.bjs-talk {
+  position: absolute; left: 0; height: 92px; box-sizing: border-box; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 22px 0 32px;
+  border: 1.5px dashed rgba(26, 127, 42, 0.32); border-radius: 22px; background: #fff;
+}
+.bjs-talk p { margin: 0; font-size: 15px; line-height: 1.45; color: #2b342e; }
+.bjs-talk p a { color: #1a7f2a; font-weight: 600; text-decoration: none; }
+.bjs-talk p a:hover { text-decoration: underline; }
+
+/* the wall */
+.bjs-grid {
+  position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 4%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 0, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 4%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.bjs-tile {
+  position: absolute; display: grid; place-items: center; border-radius: 26px; background: #fff;
+  box-shadow: inset 0 0 0 1px #edf1ea;
+}
+.bjs-tile > svg { width: 34px; height: 34px; fill: #cbd2cc; animation: bjs-float 8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes bjs-float { 50% { translate: 0 -3px; } }
+
+/* Berij's own: full colour and linked; the spotlit one lifts */
+.bjs-tile.is-ours {
+  z-index: 2; box-shadow: inset 0 0 0 1px #e6ece2, 0 12px 26px -20px rgba(12, 40, 20, 0.35);
+  transition: translate 700ms cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 600ms;
+}
+.bjs-tile.is-ours a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; }
+.bjs-tile.is-ours a svg { width: 38px; height: 38px; transition: scale 600ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.bjs-tile.is-ours a:focus-visible { outline: 2px solid #2fbc3f; outline-offset: 4px; }
+.bjs-tile.is-lit { translate: 0 -8px; box-shadow: inset 0 0 0 1px #e6ece2, 0 26px 40px -22px color-mix(in srgb, var(--c) 70%, transparent); }
+.bjs-tile.is-lit a svg { scale: 1.1; }
+
+/* the channel in the spotlight, named inside the card */
+.bjs-now {
+  margin-top: 22px !important; display: flex; align-items: center; gap: 12px; max-width: 340px;
+  font-size: 13.5px !important; line-height: 1.45 !important; color: rgba(255, 255, 255, 0.82) !important;
+  animation: bjs-now 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bjs-now svg { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); fill: #fff; box-sizing: content-box; }
+.bjs-now b { font-weight: 600; color: #fff; }
+@keyframes bjs-now { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
+
+/* ---- dark ---- */
+html[data-theme="dark"] .bjs-head h2 { color: #eef5ee; }
+html[data-theme="dark"] .bjs-head > p { color: #a7b3aa; }
+html[data-theme="dark"] .bjs-talk { background: #0f1a13; border-color: rgba(155, 224, 79, 0.3); }
+html[data-theme="dark"] .bjs-talk p { color: #d3ddd5; }
+html[data-theme="dark"] .bjs-talk p a { color: #9be04f; }
+html[data-theme="dark"] .bjs-tile { background: #121d16; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .bjs-tile > svg { fill: #3a473e; }
+html[data-theme="dark"] .bjs-tile.is-ours { background: #f4faf2; }
+
+/* ---- phones and small tablets: card, box, then the wall as a wrap ---- */
+@media (max-width: 860px) {
+  .bjs-wrap { height: auto; }
+  .bjs-stage { position: static; width: auto; height: auto; transform: none; display: flex; flex-direction: column; gap: 16px; }
+  .bjs-card { position: relative; width: auto !important; height: auto !important; border-radius: 26px; background: linear-gradient(135deg, #1a8a3a, #2fbc3f); }
+  .bjs-card__bg { display: none; }
+  .bjs-card__in { width: auto !important; gap: 22px; padding: 30px 26px; }
+  .bjs-card__in p { font-size: 17px; }
+  .bjs-talk { position: relative; top: auto !important; width: auto !important; height: auto; flex-direction: column; align-items: flex-start; padding: 22px; }
+  .bjs-grid { position: relative; inset: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 12px; margin-top: 8px; -webkit-mask-image: none; mask-image: none; }
+  .bjs-tile { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: 1; border-radius: 18px; }
+  .bjs-tile > svg { width: 26px; height: 26px; }
+  .bjs-tile.is-ours a svg { width: 30px; height: 30px; }
+  .bjs-tile.is-lit { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjs *, .bjs *::after { animation: none !important; transition: none !important; }
+}

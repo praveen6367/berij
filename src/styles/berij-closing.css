@@ -1,0 +1,88 @@
+/* =====================================================================
+   Closing: the call to action on a moving green mesh; the footer's two
+   white cards rise over the bottom of it. The brand card is split by a
+   slanted gap.
+   ===================================================================== */
+.bjz { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 11vw, 160px) 10px 10px; font-family: var(--bj-font-body); color: #0b120d; }
+.bjz-mesh { position: absolute; inset: 0; z-index: -2; }
+.bjz::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.55) 18%, rgba(255, 255, 255, 0) 46%); }
+
+/* the call */
+.bjz-cta {
+  max-width: 1264px; margin: 0 auto; padding: 0 var(--bj-gutter, 24px) clamp(160px, 22vw, 300px);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start;
+}
+.bjz-cta h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-weight: 500; font-size: clamp(40px, 6vw, 92px); line-height: 0.98; letter-spacing: -0.05em; color: #0b120d; }
+.bjz-mask { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.bjz-word { display: inline-block; }
+.bjz-side { padding-top: 10px; max-width: 420px; justify-self: end; }
+.bjz-side p { margin: 0; font-size: 16px; line-height: 1.6; color: #22302a; }
+.bjz-btns { margin-top: 24px; display: flex; }
+
+/* the footer: two white cards with the gradient showing between */
+.bjz-foot { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 10px; }
+.bjz-card { position: relative; border-radius: 24px; }
+.bjz-links { display: flex; flex-direction: column; justify-content: space-between; gap: 72px; min-height: 460px; padding: clamp(28px, 3vw, 44px); background: #fff; }
+.bjz-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.bjz-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.bjz-col a, .bjz-visit address { font-size: 16px; font-style: normal; line-height: 1.4; color: #0b120d; text-decoration: none; }
+.bjz-col a { background: linear-gradient(#2fbc3f, #2fbc3f) 0 100% / 0% 1.5px no-repeat; transition: background-size 400ms cubic-bezier(0.65, 0, 0.2, 1), color 300ms; padding-bottom: 1px; }
+.bjz-col a:hover { background-size: 100% 1.5px; color: #1a7f2a; }
+.bjz-visit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+
+/* label tags: outlined, with the brand's slanted right end */
+.bjz-tag {
+  position: relative; display: inline-block; margin: 0 10px 6px 0; padding: 4px 6px 4px 9px; border: 1px solid #0b120d; border-right: 0; border-radius: 6px 0 0 6px;
+  font-family: var(--bj-font-mono, ui-monospace, monospace); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #0b120d; line-height: 1.2;
+}
+.bjz-tag::after { content: ""; position: absolute; top: -1px; bottom: -1px; right: -9px; width: 12px; border: 1px solid #0b120d; border-left: 0; border-radius: 0 6px 6px 0; transform: skewX(-16deg); transform-origin: 0 100%; }
+.bjz-visit .bjz-tag { margin: 0 6px 0 0; }
+
+/* the brand card */
+.bjz-brand { min-height: 460px; display: flex; flex-direction: column; }
+.bjz-brand__bg { position: absolute; inset: 0; z-index: -1; overflow: visible; fill: #fff; }
+.bjz-brand__logo { height: 118px; display: flex; align-items: center; padding: 0 clamp(24px, 2.6vw, 38px); }
+.bjz-logo { height: 42px; width: auto; }
+.bjz-logo--white { display: none; }
+.bjz-brand__body { flex: 1; display: flex; flex-direction: column; padding: 54px clamp(24px, 2.6vw, 38px) clamp(26px, 2.6vw, 36px); }
+.bjz-legal { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.bjz-legal a { font-size: 14px; color: #0b120d; text-decoration: none; }
+.bjz-legal a:hover { color: #1a7f2a; text-decoration: underline; text-underline-offset: 3px; }
+.bjz-disc { margin: 22px 0 0; font-size: 11.5px; line-height: 1.6; color: #6a756d; }
+.bjz-copy { margin-top: auto; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #0b120d; }
+.bjz-social { display: flex; gap: 6px; }
+.bjz-social a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #f0f4ee; transition: background 300ms; }
+.bjz-social a:hover { background: #d7f36b; }
+.bjz-social svg { width: 15px; height: 15px; fill: #0b120d; }
+
+/* ---- dark ---- */
+html[data-theme="dark"] .bjz { color: #eef5ee; }
+html[data-theme="dark"] .bjz::before { background: linear-gradient(180deg, rgba(2, 13, 5, 0.9) 0%, rgba(2, 13, 5, 0) 46%); }
+html[data-theme="dark"] .bjz-cta h2 { color: #f4faf2; }
+html[data-theme="dark"] .bjz-side p { color: #c3cfc6; }
+html[data-theme="dark"] .bjz-links, html[data-theme="dark"] .bjz-brand__bg { background: #0e1812; fill: #0e1812; }
+html[data-theme="dark"] .bjz-col a, html[data-theme="dark"] .bjz-visit address, html[data-theme="dark"] .bjz-legal a, html[data-theme="dark"] .bjz-copy { color: #e4ece6; }
+html[data-theme="dark"] .bjz-tag, html[data-theme="dark"] .bjz-tag::after { color: #e4ece6; border-color: #e4ece6; }
+html[data-theme="dark"] .bjz-logo--ink { display: none; }
+html[data-theme="dark"] .bjz-logo--white { display: block; }
+html[data-theme="dark"] .bjz-disc { color: #8b978e; }
+html[data-theme="dark"] .bjz-social a { background: #18241c; }
+html[data-theme="dark"] .bjz-social svg { fill: #e4ece6; }
+
+/* ---- smaller screens ---- */
+@media (max-width: 1000px) {
+  .bjz-cta { grid-template-columns: 1fr; gap: 28px; }
+  .bjz-side { justify-self: start; }
+  .bjz-foot { grid-template-columns: 1fr; }
+  .bjz-links, .bjz-brand { min-height: 0; }
+  .bjz-brand { min-height: 380px; }
+}
+@media (max-width: 620px) {
+  .bjz-cols { grid-template-columns: 1fr 1fr; }
+  .bjz-btns { flex-wrap: wrap; row-gap: 10px; }
+  .bjz-copy { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjz * { transition: none !important; }
+}

@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Berij Design System — UI primitives
+   Small, composable classes built only from --bj-* tokens.
+   ========================================================================== */
+
+/* ---- Layout ---- */
+.bj-container { width: 100%; max-width: var(--bj-max); margin-inline: auto; padding-inline: var(--bj-gutter); }
+.bj-section   { padding-block: var(--bj-section-y); }
+.bj-panel {
+  margin: var(--bj-inset);
+  border-radius: var(--bj-r-xl);
+  overflow: hidden;
+  position: relative;
+}
+.bj-panel--ink   { background: var(--bj-surface-inv); color: var(--bj-text-inv); }
+.bj-panel--mist  { background: var(--bj-surface-tint); }
+.bj-panel--brand { background: var(--bj-surface-brand); color: var(--bj-text-on-brand); }
+
+/* ---- Type ---- */
+.bj-display, .bj-h1, .bj-h2, .bj-h3, .bj-h4 {
+  font-family: var(--bj-font-display);
+  font-weight: 600;
+  color: inherit;
+  text-wrap: balance;
+}
+.bj-display { font-size: var(--bj-fs-display); line-height: var(--bj-lh-tight); letter-spacing: var(--bj-track-display); }
+.bj-h1 { font-size: var(--bj-fs-h1); line-height: 1.1; letter-spacing: var(--bj-track-display); }
+.bj-h2 { font-size: var(--bj-fs-h2); line-height: 1.12; letter-spacing: var(--bj-track-head); }
+.bj-h3 { font-size: var(--bj-fs-h3); line-height: var(--bj-lh-snug); letter-spacing: -0.02em; }
+.bj-h4 { font-size: var(--bj-fs-h4); line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; }
+.bj-lead  { font-size: var(--bj-fs-lead); line-height: 1.55; color: var(--bj-text-2); text-wrap: pretty; }
+.bj-body  { font-size: var(--bj-fs-body); line-height: var(--bj-lh-body); color: var(--bj-text-2); }
+.bj-small { font-size: var(--bj-fs-small); line-height: 1.5; color: var(--bj-text-3); }
+.bj-label { font-family: var(--bj-font-body); font-size: var(--bj-fs-label); font-weight: 600; letter-spacing: 0.02em; }
+/* Emphasis inside a headline: same typeface, set apart by colour only (no italics). */
+.bj-em { font: inherit; letter-spacing: inherit; color: var(--bj-green-700); }
+.bj-panel--ink .bj-em, .bj-card--ink .bj-em { color: var(--bj-green-400); }
+/* Highlighter swipe behind a word */
+.bj-mark {
+  background: linear-gradient(transparent 58%, var(--bj-lime) 58%, var(--bj-lime) 92%, transparent 92%);
+  padding-inline: 0.06em;
+}
+
+/* ---- Buttons ---- */
+/* Buttons — soft rounded tabs with one slanted side.
+   Each button paints two rounded pieces (::before straight, ::after skewed) in one colour,
+   so one end is a plain rounded corner and the other is a rounded "/" edge.
+   Side by side, the first button slants on its right and the next on its left, so the
+   pair meets along one parallel diagonal seam. */
+.bj-btn {
+  --_bg: var(--bj-green-500); --_bg-h: var(--bj-green-400); --_fg: var(--bj-ink);
+  --_r: 14px; --_k: -16deg; --_kx: 8px;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 54px; padding: 0 30px 0 28px;
+  border: 0; background: none; color: var(--_fg);
+  font-family: var(--bj-font-body); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: color var(--bj-dur-1);
+}
+.bj-btn::before, .bj-btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none;
+  border-radius: var(--_r);
+  background: var(--_bg);
+  transition: background-color var(--bj-dur-2) var(--bj-ease-out);
+}
+/* default: rounded left end, slanted right end */
+.bj-btn::before { left: 0; right: 40%; }
+.bj-btn::after  { left: 40%; right: var(--_kx); transform: skewX(var(--_k)); }
+/* a button that follows another slants on its left instead */
+.bj-btn + .bj-btn { padding: 0 28px 0 30px; margin-left: calc(var(--_kx) * -2 + 1px); }
+.bj-btn + .bj-btn::before { left: var(--_kx); right: 40%; transform: skewX(var(--_k)); }
+.bj-btn + .bj-btn::after  { left: 40%; right: 0; transform: none; }
+
+.bj-btn:hover::before, .bj-btn:hover::after { background: var(--_bg-h); }
+.bj-btn:active { translate: 0 1px; }
+.bj-btn:focus-visible { outline: 2px solid var(--bj-focus); outline-offset: 4px; border-radius: var(--_r); }
+
+.bj-btn__icon { display: inline-grid; place-items: center; color: inherit; transition: translate var(--bj-dur-2) var(--bj-ease-out); }
+.bj-btn__icon svg { width: 16px; height: 16px; }
+.bj-btn:hover .bj-btn__icon { translate: 3px 0; }
+
+/* dark: forest ink, paper text */
+.bj-btn--dark  { --_bg: var(--bj-ink); --_bg-h: var(--bj-forest); --_fg: var(--bj-paper); }
+/* ghost: soft green-grey fill, ink text (the quiet partner of a primary) */
+.bj-btn--ghost { --_bg: #e3eadf; --_bg-h: #d6e0d1; --_fg: var(--bj-ink); }
+/* light: for dark panels */
+.bj-btn--light { --_bg: var(--bj-paper); --_bg-h: #ffffff; --_fg: var(--bj-ink); }
+
+.bj-btn--sm { height: 42px; padding: 0 22px 0 20px; font-size: 14px; gap: 8px; --_r: 11px; --_kx: 6px; }
+.bj-btn--sm + .bj-btn--sm { padding: 0 20px 0 22px; }
+.bj-btn--sm .bj-btn__icon svg { width: 14px; height: 14px; }
+
+.bj-link {
+  color: var(--bj-link); font-weight: 600; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size var(--bj-dur-2) var(--bj-ease-out);
+}
+.bj-link:hover { background-size: 100% 1.5px; }
+
+/* ---- Badges & chips ---- */
+.bj-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 12px; border-radius: var(--bj-r-pill);
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0;
+  background: var(--bj-green-100); color: var(--bj-green-900);
+}
+.bj-badge--lime  { background: var(--bj-lime);  color: var(--bj-ink); }
+.bj-badge--amber { background: #fde9bf; color: #6b4300; }
+.bj-badge--sky   { background: #dcecf9; color: #1d4f75; }
+.bj-badge--ink   { background: var(--bj-ink);   color: var(--bj-paper); }
+.bj-badge--line  { background: transparent; color: var(--bj-ink-2); box-shadow: inset 0 0 0 1px var(--bj-line-2); }
+.bj-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Tilted "sticker" accent */
+.bj-sticker {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: var(--bj-r-xs);
+  font-size: 13px; font-weight: 700;
+  background: var(--bj-lime); color: var(--bj-ink);
+  rotate: -4deg; box-shadow: var(--bj-shadow-2);
+}
+
+/* ---- Cards ---- */
+.bj-card {
+  background: var(--bj-surface);
+  border: 1px solid var(--bj-line);
+  border-radius: var(--bj-r-lg);
+  padding: clamp(22px, 2.4vw, 32px);
+  box-shadow: var(--bj-shadow-1);
+  transition: box-shadow var(--bj-dur-3) var(--bj-ease-out), translate var(--bj-dur-3) var(--bj-ease-out);
+}
+.bj-card--hover:hover { box-shadow: var(--bj-shadow-3); translate: 0 -4px; }
+.bj-card--ink  { background: var(--bj-ink); color: var(--bj-paper); border-color: var(--bj-line-inv); }
+.bj-card--mist { background: var(--bj-mist); border-color: transparent; box-shadow: none; }
+
+/* ---- Form field ---- */
+.bj-field { display: grid; gap: 8px; }
+.bj-field label { font-size: 13px; font-weight: 600; color: var(--bj-ink-2); }
+.bj-input {
+  height: 52px; padding: 0 18px; border-radius: var(--bj-r-md);
+  border: 1.5px solid var(--bj-line-2); background: var(--bj-white);
+  font: inherit; font-size: 15px; color: var(--bj-ink);
+  transition: border-color var(--bj-dur-1), box-shadow var(--bj-dur-1);
+}
+.bj-input::placeholder { color: var(--bj-ink-4); }
+.bj-input:focus { outline: none; border-color: var(--bj-green-500); box-shadow: 0 0 0 4px rgba(47, 188, 63, 0.18); }
+
+/* ---- Divider ---- */
+.bj-rule { height: 1px; border: 0; background: var(--bj-line); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bj-btn::before, .bj-btn::after, .bj-btn__icon, .bj-card, .bj-link { transition: none; }
+}
+
+/* Guard against legacy `.vm a { color: inherit }` while the homepage migrates. */
+.bj-btn[class] { color: var(--_fg); text-decoration: none; }
+.bj-link[class] { color: var(--bj-link); }

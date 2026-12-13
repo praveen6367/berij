@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Berij — section rhythm and headings (design system)
+   One vertical rhythm for every content section, and one heading style taken
+   from the hero: Sora 600, tight tracking, highlighted words in the hero's slow
+   flowing green gradient (no serif or italic accents).
+   ========================================================================== */
+
+.vm {
+  --bj-sec: clamp(52px, 6vw, 96px);
+}
+
+/* ---- rhythm: the same space above and below every content section ---- */
+.vm .bjs,
+.vm .vm-prog,
+.vm .vm-why,
+.vm .vm-mentors,
+.vm .vm-reviews,
+.vm .vm-faq,
+.vm .vm-cta {
+  padding-top: var(--bj-sec);
+  padding-bottom: var(--bj-sec);
+}
+.vm .vm-connect { padding-top: var(--bj-sec); }
+.vm .vm-stats { padding-bottom: var(--bj-sec); }
+/* the first section after the hero sits a little closer to it */
+.vm .bjs { padding-top: calc(var(--bj-sec) * 0.9); }
+
+/* ---- headings: the hero's type ---- */
+.vm .vm-h2,
+.vm .vm-h2--sm,
+.vm .bjs__title {
+  font-family: var(--bj-font-display, var(--font-display)), sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-top: 0;
+  max-width: 18ch;
+}
+.vm .vm-section-head--center .vm-h2, .vm .vm-prog__head .vm-h2, .vm .bjs__title { margin-inline: auto; }
+
+/* highlighted words: the hero's flowing gradient, same family and weight as the line */
+.vm .vm-h2 .vm-serif,
+.vm .vm-h2 .bj-em,
+.vm .bjs__title .bj-em,
+.vm .bjs-motto .bj-em {
+  font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; font-size: 1em;
+  background: linear-gradient(100deg, #1a7f2a 0%, #2fbc3f 22%, #6bb51c 45%, #1a7f2a 62%, #2fbc3f 82%, #1a7f2a 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+html[data-theme="dark"] .vm .vm-h2 .vm-serif,
+html[data-theme="dark"] .vm .vm-h2 .bj-em,
+html[data-theme="dark"] .vm .bjs__title .bj-em,
+html[data-theme="dark"] .vm .bjs-motto .bj-em {
+  background-image: linear-gradient(100deg, #49cf58 0%, #b8ec5c 22%, #e6f9a0 40%, #49cf58 62%, #9fe36a 82%, #49cf58 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm .vm-h2 .vm-serif, .vm .vm-h2 .bj-em, .vm .bjs__title .bj-em, .vm .bjs-motto .bj-em { animation: none; }
+}
+
+/* ---- the line under a heading: the hero's sub style ---- */
+.vm .vm-lede,
+.vm .bjs__sub {
+  font-family: var(--bj-font-body, var(--font-text)), sans-serif;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.6;
+  font-weight: 450;
+  max-width: 560px;
+  margin-top: 16px;
+  color: var(--bj-ink-2, #3d4a41);
+  text-wrap: pretty;
+}
+.vm .bjs__sub { margin-top: 0; }
+html[data-theme="dark"] .vm .vm-lede, html[data-theme="dark"] .vm .bjs__sub { color: rgba(242, 245, 241, 0.74); }
+
+/* ---- Courses head: heading left, line right, both on the card row's outer edges ---- */
+.vm .vm-prog__head {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(32px, 5vw, 80px);
+  justify-items: stretch; text-align: left;
+  max-width: 1440px; margin: 0 auto;
+  padding: 0 calc(var(--bj-gutter, 24px) + var(--row-inset, 0px));
+}
+.vm .vm-prog__head .vm-h2 { margin: 0; }
+.vm .vm-prog__head .vm-lede { margin: 0; justify-self: end; max-width: 520px; padding-bottom: 6px; }
+@media (max-width: 1000px) {
+  .vm .vm-prog__head { grid-template-columns: 1fr; max-width: 480px; padding: 0 var(--bj-gutter, 24px); }
+  .vm .vm-prog__head .vm-lede { justify-self: start; padding-bottom: 0; }
+}
+.vm .vm-prog__note {
+  max-width: 1440px; margin-top: clamp(28px, 3vw, 40px); padding: 0 calc(var(--bj-gutter, 24px) + var(--row-inset, 0px));
+  text-align: left; justify-content: flex-start;
+}
+@media (max-width: 1000px) { .vm .vm-prog__note { max-width: 480px; padding: 0 var(--bj-gutter, 24px); } }

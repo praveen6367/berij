@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Berij — "From first search to confident trader" motion reel (after the hero)
+   One 2800×1500 canvas (.bjs-world) moved by a camera inside a rounded frame.
+   ========================================================================== */
+
+.bjs {
+  --bjs-ink: var(--bj-ink);
+  --bjs-ink-2: var(--bj-ink-2);
+  --bjs-ink-3: var(--bj-ink-3);
+  --bjs-green: var(--bj-green-500);
+  --bjs-deep: var(--bj-green-700);
+  /* glass */
+  --g-bg: rgba(255, 255, 255, 0.62);
+  --g-bg-2: rgba(255, 255, 255, 0.42);
+  --g-line: rgba(255, 255, 255, 0.95);
+  --g-edge: rgba(20, 30, 24, 0.07);
+  --g-shadow: 0 26px 60px -34px rgba(20, 30, 24, 0.28), 0 6px 14px -10px rgba(20, 30, 24, 0.12);
+  --g-hi: inset 0 1px 0 rgba(255, 255, 255, 1);
+  --canvas-a: #f1f3ee;
+  --canvas-b: #f7f8f4;
+  --dot: rgba(20, 30, 24, 0.05);
+  --art: rgba(20, 30, 24, 0.14);
+  --floor: rgba(20, 30, 24, 0.2);
+  position: relative;
+  padding: clamp(72px, 9vw, 128px) var(--bj-inset, 14px) clamp(40px, 5vw, 72px);
+  background: var(--m-bg, var(--bj-paper));
+  color: var(--bjs-ink);
+  font-family: var(--bj-font-body);
+}
+.bjs__head { max-width: 720px; margin: 0 auto; padding: 0 var(--bj-gutter); text-align: center; display: grid; gap: 16px; }
+.bjs__title { font-family: var(--bj-font-display); font-weight: 600; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
+.bjs__title .bj-em { color: var(--bjs-deep); }
+.bjs__sub { font-size: clamp(15px, 1.1vw, 18px); line-height: 1.6; color: var(--bjs-ink-2); text-wrap: pretty; }
+
+/* ---- the frame (camera viewport) ---- */
+.bjs__frame {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: clamp(500px, 44vw, 700px);
+  margin-top: clamp(28px, 3.4vw, 52px);
+  border-radius: clamp(16px, 1.4vw, 24px);
+  background: radial-gradient(120% 90% at 50% 0%, var(--canvas-b), var(--canvas-a));
+  box-shadow: inset 0 0 0 1px rgba(12, 40, 20, 0.06);
+}
+/* soft edges: neighbouring stations melt into the frame */
+.bjs__frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(90deg, var(--canvas-a), transparent 9%, transparent 91%, var(--canvas-a)),
+    linear-gradient(180deg, var(--canvas-b), transparent 10%, transparent 90%, var(--canvas-a));
+}
+
+/* drifting light behind the glass (moves slower than the camera) */
+.bjs-glow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; z-index: 0; pointer-events: none; }
+.bjs-glow i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; }
+.bjs-glow i:nth-child(1) { left: 60px; top: 40px; width: 520px; height: 420px; background: #dbe9d2; }
+.bjs-glow i:nth-child(2) { left: 520px; top: -80px; width: 460px; height: 380px; background: #e9f0d8; animation: bjs-drift 14s ease-in-out infinite alternate; }
+.bjs-glow i:nth-child(3) { left: 420px; top: 300px; width: 560px; height: 420px; background: #cfe3c6; opacity: 0.55; animation: bjs-drift 18s ease-in-out infinite alternate-reverse; }
+.bjs-glow i:nth-child(4) { left: 40px; top: 360px; width: 420px; height: 360px; background: #eef2e4; }
+@keyframes bjs-drift { to { translate: 90px 60px; } }
+
+.bjs-world {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.4px);
+  background-size: 26px 26px;
+  will-change: transform;
+}
+
+/* journey path */
+.bjs-path { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.bjs-path path { fill: none; stroke-linecap: round; }
+/* the floor of every scene, running on from room to room */
+.bjs-path__base { stroke: var(--floor); stroke-width: 1.4; }
+.bjs-path__lit { stroke: var(--bjs-deep); stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.bjs-node { position: absolute; width: 0; height: 0; z-index: 1; }
+.bjs-node i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--canvas-b); border: 1.5px solid var(--floor); transition: background-color 500ms, border-color 500ms; }
+.bjs-node.is-on i { background: var(--bjs-deep); border-color: var(--bjs-deep); }
+/* a small marker that rides the floor with the camera */
+.bjs-traveller { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
+.bjs-traveller i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bjs-deep); box-shadow: 0 0 0 4px var(--canvas-b), 0 0 0 5px rgba(31, 138, 53, 0.25), 0 4px 10px rgba(20, 30, 24, 0.25); }
+/* scenery */
+.bjs-scene-art { position: absolute; left: 0; top: -30px; overflow: visible; fill: none; stroke: var(--art); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+.bjs-st { position: absolute; }
+.bjs-st > * { position: absolute; }
+
+/* ---- glass ---- */
+.bjs-glass {
+  background: linear-gradient(160deg, var(--g-bg), var(--g-bg-2));
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(1.8) brightness(1.04);
+  border: 1px solid var(--g-line);
+  border-radius: 20px;
+  box-shadow: var(--g-hi), var(--g-shadow), 0 0 0 1px var(--g-edge);
+  font-size: 14px;
+  color: var(--bjs-ink);
+}
+/* nested glass (chat bubbles etc.) need a box for their grain and beam */
+:where(.bjs-glass) { position: relative; }
+.bjs-glass { isolation: isolate; }
+/* film grain inside every glass card */
+.bjs-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px; opacity: 0.16; mix-blend-mode: multiply;
+}
+/* the main card of each scene: a beam of light travelling round its edge */
+@property --bjs-beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.bjs-main::after {
+  content: ""; position: absolute; inset: -1px; z-index: 2; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: conic-gradient(from var(--bjs-beam), transparent 0deg, transparent 280deg, rgba(47, 188, 63, 0.0) 290deg, rgba(47, 188, 63, 0.9) 340deg, #e4f56a 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: bjs-beam 5s linear infinite;
+}
+@keyframes bjs-beam { to { --bjs-beam: 360deg; } }
+.bjs-st b { font-weight: 600; }
+.bjs-st span { color: var(--bjs-ink-3); }
+.bjs-num { font-family: var(--bj-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.bjs-tick { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.bjs-spark { width: 18px; height: 18px; fill: currentColor; }
+.bjs-pill { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: rgba(47, 188, 63, 0.14); color: var(--bjs-deep) !important; font-size: 12px; font-weight: 600; }
+
+/* buttons in the reel: the brand's slanted tab (rounded left end, "/" right end), with a light sweep */
+.bjs-btn {
+  --_bg: var(--bjs-green); --_fg: #0c1a10; --_r: 13px; --_k: -16deg; --_kx: 7px;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 28px 0 22px;
+  background: none; color: var(--_fg) !important; font-weight: 600; font-size: 14px;
+  transition: color 400ms;
+}
+.bjs-btn::before, .bjs-btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; border-radius: var(--_r);
+  background: var(--_bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: background-color 400ms;
+}
+.bjs-btn::before { left: 0; right: 40%; }
+.bjs-btn::after { left: 40%; right: var(--_kx); transform: skewX(var(--_k)); }
+.bjs-btn > span, .bjs-btn > svg { position: relative; z-index: 1; }
+.bjs-btn span { color: inherit !important; }
+.bjs-btn .bjs-tick { display: none; }
+.bjs-btn.is-done { --_bg: #0c1a10; --_fg: #c9f5cf; }
+.bjs-btn.is-done .bjs-tick { display: block; }
+.bjs-btn--dark { --_bg: #0c1a10; --_fg: #f2f5f1; }
+.bjs-btn--dark.is-done { --_bg: #dcefd9; --_fg: var(--bjs-deep); }
+/* a band of light that sweeps across now and then */
+.bjs-btn__shine { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--_kx) * 2.2); z-index: 0; overflow: hidden; border-radius: var(--_r); pointer-events: none; }
+.bjs-btn__shine::before {
+  content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: translateX(-130%) skewX(-16deg); opacity: 0;
+  animation: bjs-shine 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes bjs-shine {
+  0% { transform: translateX(-130%) skewX(-16deg); opacity: 0; }
+  8% { opacity: 1; }
+  38% { opacity: 1; }
+  48%, 100% { transform: translateX(300%) skewX(-16deg); opacity: 0; }
+}
+
+/* ---- avatar: face in a circle in a circle ---- */
+.bjs-ava { --ava: 44px; position: relative !important; display: inline-grid; place-items: center; width: var(--ava); height: var(--ava); flex: none; }
+.bjs-ava__ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--bjs-deep), rgba(31, 138, 53, 0.35), rgba(20, 30, 24, 0.08), var(--bjs-deep));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: bjs-spin 10s linear infinite;
+}
+.bjs-ava__face {
+  position: absolute; inset: calc(var(--ava) * 0.1); border-radius: 50%; overflow: hidden;
+  background: #0c1a10;
+  box-shadow: 0 0 0 calc(var(--ava) * 0.04) rgba(255, 255, 255, 0.85), 0 6px 14px -6px rgba(12, 40, 20, 0.5);
+}
+.bjs-ava__face img { width: 100%; height: 100%; object-fit: cover; animation: bjs-breathe 7s ease-in-out infinite alternate; }
+.bjs-ava__pulse { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(31, 138, 53, 0.4); animation: bjs-ring 2.4s ease-out infinite; }
+@keyframes bjs-spin { to { rotate: 360deg; } }
+@keyframes bjs-breathe { from { scale: 1.04; } to { scale: 1.16; translate: 0 2%; } }
+@keyframes bjs-ring { from { scale: 1; opacity: 0.9; } to { scale: 1.45; opacity: 0; } }
+
+/* 1 — find */
+.bjs-search { height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 18px; font-size: 16px; }
+.bjs-search__icon { width: 20px; height: 20px; fill: none; stroke: var(--bjs-deep); stroke-width: 2.2; stroke-linecap: round; flex: none; }
+.bjs-typed { color: var(--bjs-ink) !important; white-space: nowrap; }
+.bjs-caret { width: 1.5px; height: 22px; background: var(--bjs-green); margin-left: -10px; animation: bjs-blink 1s steps(1) infinite; }
+@keyframes bjs-blink { 50% { opacity: 0; } }
+.bjs-results { display: grid; gap: 10px; }
+.bjs-result { display: flex; align-items: center; gap: 14px; padding: 13px 16px 13px 13px; border-radius: 16px; transition: box-shadow 400ms, border-color 400ms; }
+.bjs-result div { display: grid; gap: 3px; min-width: 0; }
+.bjs-result span { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bjs-result em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 14px; color: var(--bjs-deep); white-space: nowrap; }
+.bjs-result.is-hot { border-color: rgba(31, 138, 53, 0.45); box-shadow: var(--g-hi), 0 0 0 3px rgba(31, 138, 53, 0.1), var(--g-shadow); }
+.bjs-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(47, 188, 63, 0.12); color: var(--bjs-deep) !important; flex: none; }
+
+/* 2 — enrol */
+.bjs-course { padding: 22px; display: grid; gap: 13px; }
+.bjs-course__top { display: flex; align-items: center; justify-content: space-between; }
+.bjs-course__top b { font-size: 17px; color: var(--bjs-deep); }
+.bjs-course__title { font-family: var(--bj-font-display); font-size: 23px; font-weight: 600; letter-spacing: -0.035em; margin-top: -2px; }
+.bjs-person { display: flex; align-items: center; gap: 12px; }
+.bjs-person div { display: grid; gap: 2px; }
+.bjs-person span { font-size: 12px; }
+.bjs-plan { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 13px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.8); }
+.bjs-plan i { font-style: normal; font-family: var(--bj-font-mono, monospace); font-size: 11.5px; font-weight: 600; color: var(--bjs-deep); }
+.bjs-plan span { color: var(--bjs-ink-2) !important; }
+.bjs-plan b { color: var(--bjs-ink); }
+.bjs-course .bjs-btn { width: 100%; margin-top: 3px; }
+.bjs-toast { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; }
+.bjs-toast div { display: grid; gap: 2px; }
+.bjs-toast span:not(.bjs-toast__icon) { font-size: 12px; }
+.bjs-toast em { align-self: start; margin-left: auto; font-style: normal; font-size: 11px; color: var(--bjs-ink-3); }
+.bjs-toast__icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--bjs-green); color: #0c1a10 !important; flex: none; }
+
+/* 3 — learn */
+.bjs-theory { padding: 22px; display: grid; gap: 11px; }
+.bjs-theory__head { display: flex; justify-content: space-between; align-items: baseline; }
+.bjs-theory__head b { font-family: var(--bj-font-display); font-size: 19px; letter-spacing: -0.025em; }
+.bjs-theory__head span { font-size: 12px; }
+.bjs-theory__bar { height: 6px; border-radius: 6px; background: rgba(47, 188, 63, 0.14); overflow: hidden; margin-bottom: 4px; }
+.bjs-theory__bar i { display: block; height: 100%; background: var(--bjs-green); transform-origin: 0 50%; transform: scaleX(0); }
+.bjs-check { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.36); border: 1px solid rgba(255, 255, 255, 0.7); transition: background-color 400ms; }
+.bjs-check .bjs-tick { width: 22px; height: 22px; padding: 4px; border-radius: 50%; border: 1.5px solid rgba(12, 40, 20, 0.16); color: transparent; transition: all 400ms; }
+.bjs-check span { color: var(--bjs-ink-2) !important; }
+.bjs-check.is-done { background: rgba(255, 255, 255, 0.7); }
+.bjs-check.is-done .bjs-tick { background: var(--bjs-green); border-color: var(--bjs-green); color: #0c1a10; }
+.bjs-live { padding: 22px 18px 18px; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.bjs-live .bjs-ava { margin-bottom: 8px; }
+.bjs-live b { font-family: var(--bj-font-display); font-size: 16px; letter-spacing: -0.02em; }
+.bjs-live > span:not(.bjs-ava):not(.bjs-live__tag) { font-size: 12px; }
+.bjs-live__tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; height: 26px; padding: 0 11px; border-radius: 999px; background: rgba(229, 61, 61, 0.1); color: #c43a32 !important; font-size: 11.5px; font-weight: 600; }
+.bjs-live__tag i { width: 7px; height: 7px; border-radius: 50%; background: #e0453c; animation: bjs-blink 1.2s steps(1) infinite; }
+
+/* 4 — practise */
+.bjs-chart { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+.bjs-chart__head { display: flex; justify-content: space-between; align-items: baseline; }
+.bjs-chart__head b { font-family: var(--bj-font-display); font-size: 17px; letter-spacing: -0.02em; }
+.bjs-chart__head span { font-size: 12px; }
+.bjs-candles { flex: 1; width: 100%; overflow: visible; }
+.bjs-grid { stroke: rgba(12, 40, 20, 0.08); stroke-width: 1; }
+.bjs-candle line { stroke-width: 1.6; }
+.bjs-candle.is-up rect { fill: var(--bjs-green); } .bjs-candle.is-up line { stroke: var(--bjs-green); }
+.bjs-candle.is-down rect { fill: #0c1a10; } .bjs-candle.is-down line { stroke: #0c1a10; }
+.bjs-support { stroke: var(--bjs-deep); stroke-width: 1.6; stroke-dasharray: 6 5; transform-box: fill-box; transform-origin: 0 50%; }
+.bjs-support-tag { position: absolute; right: 22px; bottom: 34px; padding: 3px 9px; border-radius: 6px; background: rgba(47, 188, 63, 0.16); color: var(--bjs-deep) !important; font-size: 11px; font-weight: 600; }
+.bjs-chat { display: grid; gap: 10px; }
+.bjs-msg { display: flex; gap: 10px; align-items: flex-end; }
+.bjs-msg p { padding: 12px 15px; border-radius: 18px 18px 18px 5px; font-size: 13.5px; line-height: 1.45; }
+.bjs-msg--me { justify-content: flex-end; }
+.bjs-msg--me p { background: var(--bjs-green); color: #0c1a10; border-radius: 18px 18px 5px 18px; box-shadow: 0 12px 24px -16px rgba(20, 30, 24, 0.35); }
+
+/* 5 — stay safe */
+.bjs-scam { padding: 20px; display: grid; gap: 14px; }
+.bjs-scam__head { display: flex; align-items: center; gap: 12px; }
+.bjs-scam__head div { display: grid; gap: 2px; }
+.bjs-scam__head span { font-size: 12px; }
+.bjs-unknown { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(229, 83, 61, 0.12); color: #c2412d !important; font-weight: 700; }
+.bjs-scam__text { padding: 14px 16px; border-radius: 16px 16px 16px 5px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); font-size: 14px; line-height: 1.5; color: var(--bjs-ink-2); }
+.bjs-flag { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 11px; background: rgba(229, 83, 61, 0.1); color: #c2412d; font-size: 13px; font-weight: 600; }
+.bjs-warn { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.bjs-scam .bjs-btn { justify-self: start; }
+.bjs-shield { padding: 20px; display: grid; gap: 8px; justify-items: start; }
+.bjs-shield__icon { width: 42px; height: 42px; fill: rgba(47, 188, 63, 0.16); stroke: var(--bjs-green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.bjs-shield b { font-family: var(--bj-font-display); font-size: 17px; letter-spacing: -0.02em; }
+.bjs-shield span { font-size: 12.5px; line-height: 1.45; }
+
+/* 6 — grow */
+.bjs-cert { padding: 30px 30px 24px; display: grid; gap: 10px; justify-items: center; text-align: center; border-radius: 24px; }
+.bjs-cert > .bjs-spark { width: 28px; height: 28px; color: var(--bjs-green); margin-bottom: 2px; }
+.bjs-cert__kicker { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.bjs-cert__name { font-family: var(--bj-font-display); font-size: 27px; letter-spacing: -0.035em; }
+.bjs-cert__for { font-size: 12.5px; }
+.bjs-cert__sign { display: flex; gap: 22px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(12, 40, 20, 0.1); }
+.bjs-cert__sign > span { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--bjs-ink-2) !important; }
+.bjs-motto { left: 0; right: 0; text-align: center; font-family: var(--bj-font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.04em; }
+.bjs-motto .bj-em { color: var(--bjs-deep); }
+
+/* ---- cursor ---- */
+.bjs-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 10; pointer-events: none; }
+/* a soft spotlight that travels with the cursor */
+.bjs-cursor::before {
+  content: ""; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, rgba(47, 188, 63, 0.16), rgba(228, 245, 106, 0.08) 40%, transparent 70%);
+  pointer-events: none;
+}
+.bjs-cursor svg { position: relative; width: 26px; height: 26px; fill: #0c1a10; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.25)); }
+.bjs-cursor__ripple { position: absolute; left: -16px; top: -16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(47, 188, 63, 0.45); opacity: 0; }
+
+/* ---- replay ---- */
+.bjs-replay {
+  position: absolute; right: 16px; bottom: 16px; z-index: 6;
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(20, 30, 24, 0.1); color: var(--bjs-ink-2);
+  box-shadow: 0 6px 16px -10px rgba(20, 30, 24, 0.4);
+  transition: color 200ms, background-color 200ms;
+}
+.bjs-replay svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: rotate 500ms cubic-bezier(0.65, 0, 0.25, 1); }
+.bjs-replay:hover { color: var(--bjs-ink); background: #fff; }
+.bjs-replay:hover svg { rotate: -200deg; }
+.bjs-replay:focus-visible { outline: 2px solid var(--bjs-green); outline-offset: 2px; }
+html[data-theme="dark"] .bjs-replay { background: rgba(24, 28, 25, 0.8); border-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .bjs-replay:hover { background: #1f2420; }
+
+/* ---- reduced motion: one still station, fully shown ---- */
+.bjs__frame.is-still .bjs-cursor, .bjs__frame.is-still .bjs-replay { display: none; }
+.bjs__frame.is-still .bjs-ava__ring, .bjs__frame.is-still .bjs-ava__face img, .bjs__frame.is-still .bjs-ava__pulse, .bjs__frame.is-still .bjs-glow i, .bjs__frame.is-still .bjs-main::after, .bjs__frame.is-still .bjs-btn__shine::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bjs-main::after, .bjs-btn__shine::before { animation: none; } .bjs-btn__shine { display: none; } }
+
+/* ---- phones ---- */
+@media (max-width: 699px) {
+  .bjs__frame { height: 500px; }
+  .bjs__frame::after {
+    background:
+      linear-gradient(90deg, var(--canvas-a), transparent 5%, transparent 95%, var(--canvas-a)),
+      linear-gradient(180deg, var(--canvas-b), transparent 7%, transparent 93%, var(--canvas-a));
+  }
+  .bjs-glass { font-size: 15px; }
+}
+
+/* ---- dark theme ---- */
+html[data-theme="dark"] .bjs {
+  --art: rgba(236, 242, 236, 0.11);
+  --floor: rgba(236, 242, 236, 0.18);
+  --g-bg: rgba(30, 36, 32, 0.6);
+  --g-bg-2: rgba(18, 22, 19, 0.44);
+  --g-line: rgba(255, 255, 255, 0.1);
+  --g-edge: rgba(0, 0, 0, 0.3);
+  --g-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --g-hi: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --canvas-a: #050806;
+  --canvas-b: #0a100c;
+  --dot: rgba(236, 242, 236, 0.09);
+}
+html[data-theme="dark"] .bjs-glow i { opacity: 0.12; }
+html[data-theme="dark"] .bjs-path__lit, html[data-theme="dark"] .bjs-node.is-on i { stroke: var(--bj-green-400); background: var(--bj-green-400); border-color: var(--bj-green-400); }
+html[data-theme="dark"] .bjs-traveller i { background: var(--bj-green-400); }
+html[data-theme="dark"] .bjs-mark { color: var(--bj-green-400) !important; }
+html[data-theme="dark"] .bjs-plan, html[data-theme="dark"] .bjs-check, html[data-theme="dark"] .bjs-scam__text { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.07); }
+html[data-theme="dark"] .bjs-check.is-done { background: rgba(47, 188, 63, 0.1); }
+html[data-theme="dark"] .bjs-check .bjs-tick { border-color: rgba(255, 255, 255, 0.18); }
+html[data-theme="dark"] .bjs-grid { stroke: rgba(255, 255, 255, 0.07); }
+html[data-theme="dark"] .bjs-candle.is-down rect { fill: #e9efe8; } html[data-theme="dark"] .bjs-candle.is-down line { stroke: #e9efe8; }
+html[data-theme="dark"] .bjs-btn--dark, html[data-theme="dark"] .bjs-btn.is-done { --_bg: #f2f5f1; --_fg: #0c1a10; }
+html[data-theme="dark"] .bjs-btn--dark.is-done { --_bg: #16301c; }
+html[data-theme="dark"] .bjs-glass::before { mix-blend-mode: screen; opacity: 0.1; filter: invert(1); }
+html[data-theme="dark"] /* a soft spotlight that travels with the cursor */
+.bjs-cursor::before {
+  content: ""; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, rgba(47, 188, 63, 0.16), rgba(228, 245, 106, 0.08) 40%, transparent 70%);
+  pointer-events: none;
+}
+html[data-theme="dark"] .bjs-cursor svg { fill: #f2f5f1; stroke: #000; }
+html[data-theme="dark"] .bjs-ava__face { box-shadow: 0 0 0 calc(var(--ava) * 0.04) rgba(0, 0, 0, 0.7); }
+html[data-theme="dark"] .bjs-cert__sign { border-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .bjs__title .bj-em, html[data-theme="dark"] .bjs-motto .bj-em, html[data-theme="dark"] .bjs-result em,
+html[data-theme="dark"] .bjs-course__top b, html[data-theme="dark"] .bjs-plan i, html[data-theme="dark"] .bjs-search__icon { color: var(--bj-green-400); stroke: var(--bj-green-400); }
+html[data-theme="dark"] .bjs-pill, html[data-theme="dark"] .bjs-support-tag, html[data-theme="dark"] .bjs-btn--dark.is-done { color: var(--bj-green-400) !important; }
+html[data-theme="dark"] .bjs__frame { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+
+/* =====================================================================
+   Calm pass — no neon, softer depth, quiet edge light
+   ===================================================================== */
+.bjs { --g-shadow: 0 18px 40px -30px rgba(20, 30, 24, 0.2), 0 2px 6px -4px rgba(20, 30, 24, 0.08); }
+html[data-theme="dark"] .bjs { --g-shadow: 0 22px 50px -32px rgba(0, 0, 0, 0.7); }
+.bjs-glow i { opacity: 0.32; }
+html[data-theme="dark"] .bjs-glow i { opacity: 0.07; }
+
+/* edge light: a short, faint highlight that drifts slowly, no colour */
+.bjs-main::after {
+  background: conic-gradient(from var(--bjs-beam), transparent 0deg 300deg, rgba(12, 26, 16, 0.22) 340deg, transparent 360deg);
+  animation-duration: 12s; padding: 1px;
+}
+html[data-theme="dark"] .bjs-main::after { background: conic-gradient(from var(--bjs-beam), transparent 0deg 300deg, rgba(255, 255, 255, 0.35) 340deg, transparent 360deg); }
+
+/* cursor: no green halo */
+.bjs-cursor::before, html[data-theme="dark"] .bjs-cursor::before { display: none; }
+.bjs-cursor svg { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18)); }
+.bjs-cursor__ripple { background: rgba(12, 26, 16, 0.14); }
+html[data-theme="dark"] .bjs-cursor__ripple { background: rgba(255, 255, 255, 0.18); }
+
+/* avatars: a still hairline ring instead of a spinning green one */
+.bjs-ava__ring { animation: none; background: rgba(20, 30, 24, 0.14); }
+html[data-theme="dark"] .bjs-ava__ring { background: rgba(255, 255, 255, 0.16); }
+.bjs-ava__face { box-shadow: 0 0 0 calc(var(--ava) * 0.04) #fff; }
+.bjs-ava__pulse { border-color: rgba(20, 30, 24, 0.18); animation-duration: 3.6s; }
+html[data-theme="dark"] .bjs-ava__pulse { border-color: rgba(255, 255, 255, 0.18); }
+
+/* highlighted result, chat bubble, traveller: lighter touch */
+.bjs-result.is-hot { border-color: rgba(20, 30, 24, 0.22); box-shadow: var(--g-hi), var(--g-shadow); }
+html[data-theme="dark"] .bjs-result.is-hot { border-color: rgba(255, 255, 255, 0.22); }
+.bjs-msg--me p { box-shadow: none; }
+.bjs-traveller i { box-shadow: 0 0 0 4px var(--canvas-b), 0 0 0 5px rgba(20, 30, 24, 0.12); }
+
+/* button shine: slower and fainter */
+.bjs-btn__shine::before { opacity: 0.45; animation-duration: 7s; }

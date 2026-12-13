@@ -1,0 +1,103 @@
+/* =====================================================================
+   Testimonials: full-width, on the hero's dark moving mesh. A panel in the
+   course-card shape rises from the section's bottom edge; the reviewers
+   sit evenly along its top, and the one speaking is lit.
+   ===================================================================== */
+.bjt {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(80px, 9vw, 128px) var(--bj-gutter, 24px) 0;
+  font-family: var(--bj-font-body); color: #eef5ee; background: #020d05;
+}
+.bjt-mesh { position: absolute; inset: 0; z-index: -2; }
+.bjt::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(60, 160, 70, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(1, 8, 3, 0.55) 0%, transparent 26%);
+}
+
+.bjt-head { position: relative; z-index: 2; text-align: center; }
+.bjt-head h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -0.04em; color: #f4faf2; }
+.bjt-head h2 .bj-em {
+  display: inline-block; padding: 0.14em 0.06em 0.22em; margin: -0.14em -0.06em -0.22em;
+  background: linear-gradient(100deg, #9be04f 0%, #d7f36b 22%, #5fd36b 45%, #9be04f 62%, #e6f9a0 82%, #9be04f 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+.bjt-head > p { margin: 14px auto 0; font-size: 14.5px; color: rgba(230, 242, 232, 0.7); }
+
+/* ---- the stage: a 1080 × 560 frame resting on the bottom edge ---- */
+.bjt-stage {
+  --w: min(1080px, 94vw);
+  position: relative; width: var(--w); aspect-ratio: 1080 / 560; margin: clamp(80px, 8vw, 110px) auto 0;
+}
+.bjt-panel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #f4faea; filter: drop-shadow(0 -20px 60px rgba(155, 224, 79, 0.16)); }
+.bjt-ripples { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bjt-ripples path { fill: none; stroke: #9be04f; stroke-width: 1.3; opacity: 0.14; transform-box: view-box; transform-origin: 540px 400px; animation: bjt-ripple 7s ease-in-out infinite; }
+@keyframes bjt-ripple { 0%, 100% { opacity: 0.06; scale: 0.985; } 50% { opacity: 0.22; scale: 1.015; } }
+
+/* the guide light just inside the top edge */
+.bjt-pointer {
+  position: absolute; z-index: 2; width: 46px; height: 5px; margin-left: -23px; border-radius: 5px;
+  background: linear-gradient(90deg, #9be04f, #2fbc3f); box-shadow: 0 0 18px 2px rgba(47, 188, 63, 0.5);
+  transition: left 1.2s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+/* centre: face, stars, words, name */
+.bjt-center {
+  position: absolute; left: 18%; right: 18%; top: 22%; bottom: 6%; margin: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #0b120d;
+}
+.bjt-me { width: 88px; height: 88px; flex: none; border-radius: 50%; padding: 4px; background: linear-gradient(140deg, #d7f36b, #2fbc3f); box-shadow: 0 16px 30px -14px rgba(10, 60, 20, 0.6); animation: bjt-iris 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bjt-me img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #f4faea; }
+@keyframes bjt-iris { from { clip-path: circle(0% at 50% 50%); scale: 0.7; } to { clip-path: circle(60% at 50% 50%); scale: 1; } }
+
+.bjt-stars { margin-top: 16px; color: #2fbc3f; font-size: 13px; letter-spacing: 4px; animation: bjt-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both; }
+.bjt-center blockquote { margin: 12px 0 0; max-width: 560px; font-size: clamp(15px, 1.45vw, 19px); line-height: 1.55; letter-spacing: -0.012em; color: #0b120d; }
+.bjt-center blockquote span { display: inline-block; white-space: pre; animation: bjt-word 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(200ms + var(--i) * 22ms); }
+@keyframes bjt-word { from { opacity: 0; translate: 0 0.5em; filter: blur(6px); } }
+.bjt-center figcaption { margin-top: 18px; display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 14px; animation: bjt-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 500ms both; }
+.bjt-center figcaption b { font-weight: 600; }
+.bjt-center figcaption span { font-family: var(--bj-font-mono, ui-monospace, monospace); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #4a554d; background: #e1efd7; padding: 3px 7px; border-radius: 4px; }
+@keyframes bjt-in { from { opacity: 0; translate: 0 12px; filter: blur(6px); } }
+
+/* reviewers along the arc, on coloured discs like the reference */
+.bjt-arc { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.bjt-av {
+  --s: clamp(64px, 8.4vw, 100px);
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; pointer-events: auto;
+  /* the speaker rises a little above the edge */
+  translate: 0 calc(var(--lift, 0px) * -1);
+  transition: translate 900ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.bjt-av.is-on { --lift: 18px; }
+.bjt-av__in {
+  display: block; width: 100%; height: 100%; padding: 5px; border-radius: 50%; background: var(--tone, #d7f36b);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.6);
+  transition: scale 700ms cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 500ms, filter 500ms;
+  filter: saturate(0.85) brightness(0.92);
+}
+.bjt-av img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.bjt-av:hover .bjt-av__in { scale: 1.08; filter: none; }
+.bjt-av.is-on .bjt-av__in { scale: 1.16; filter: none; box-shadow: 0 0 0 6px rgba(215, 243, 107, 0.22), 0 0 50px 10px rgba(155, 224, 79, 0.4); }
+.bjt-av:focus { outline: none; }
+.bjt-av:focus-visible .bjt-av__in { box-shadow: 0 0 0 3px #d7f36b, 0 18px 34px -14px rgba(0, 0, 0, 0.6); }
+.bjt-timer { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); rotate: -90deg; overflow: visible; pointer-events: none; }
+.bjt-timer circle { fill: none; stroke: #d7f36b; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: bjt-count 7s linear forwards; }
+@keyframes bjt-count { to { stroke-dashoffset: 0; } }
+
+/* ---- phones: the words in a card, the reviewers in a row above ---- */
+@media (max-width: 760px) {
+  .bjt { padding-bottom: 56px; }
+  .bjt-stage { width: 100%; aspect-ratio: auto; margin-top: 32px; display: flex; flex-direction: column-reverse; gap: 28px; }
+  .bjt-panel, .bjt-ripples, .bjt-pointer { display: none; }
+  .bjt-center { position: relative; inset: auto; padding: 28px 22px; border-radius: 24px; background: #f4faea; }
+  .bjt-arc { position: relative; inset: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; }
+  .bjt-av { --s: 56px; position: relative; left: auto; top: auto; margin: 0; translate: none; }
+  .bjt-timer { inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjt *, .bjt *::before { animation: none !important; transition: none !important; }
+  .bjt-timer { display: none; }
+}
