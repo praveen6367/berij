@@ -2,6 +2,7 @@ import { fontVars } from "./fonts";
 import { SmoothScroll } from "./smooth-scroll";
 import { IntroLoader } from "./intro-loader";
 import { SiteHeader } from "@/components/brand/site-header";
+import { VideoReviews } from "@/components/brand/video-reviews";
 import { HeroCarousel } from "@/components/brand/hero-carousel";
 import { BerijStory } from "@/components/brand/berij-story";
 import { Programs } from "./programs";
@@ -51,6 +52,7 @@ export function Home() {
         <Numbers />
         <ServicesGrid />
         <Founders />
+        <VideoReviews />
         <Testimonials />
         <FaqList />
         <SocialWall />

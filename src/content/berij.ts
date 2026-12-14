@@ -356,3 +356,19 @@ export const ascent = {
     altitude: "Altitude on this map means depth of practice. It never represents returns.",
   },
 } as const;
+
+/**
+ * Video course reviews recorded with Berij students (cropped from the "Course Review"
+ * edits). Each quote is a close English rendering of what the student says in Marathi or
+ * Hindi; figures about profits are deliberately left out. Names are not shown until confirmed.
+ */
+export type VideoReview = { src: string; poster: string; duration: string; quote: string; name: string; course?: string };
+export const videoReviews: VideoReview[] = [
+  { src: "/media/testimonials/student-1.mp4", poster: "/media/testimonials/student-1.jpg", duration: "0:31", quote: "Ma'am and Sir taught the stock market very simply: price action, risk–reward and money management.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-2.mp4", poster: "/media/testimonials/student-2.jpg", duration: "0:29", quote: "I've learnt a lot from both the theory and the practical. The ambience is good and I enjoy learning here.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-3.mp4", poster: "/media/testimonials/student-3.jpg", duration: "0:30", quote: "I'd followed Ma'am's videos on Instagram for a long time, so I came from Mumbai to Kolhapur to learn here.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-4.mp4", poster: "/media/testimonials/student-4.jpg", duration: "0:47", quote: "From the very beginning we practised on charts: chart analysis, stock picking and fundamental analysis.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-5.mp4", poster: "/media/testimonials/student-5.jpg", duration: "0:56", quote: "The teachers explain everything. As a beginner, even my small doubts get cleared.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-6.mp4", poster: "/media/testimonials/student-6.jpg", duration: "0:34", quote: "I had no knowledge of the market. I started from the basics, then moved to advanced, with good guidance all the way.", name: "Berij student", course: "Course review, translated" },
+  { src: "/media/testimonials/student-7.mp4", poster: "/media/testimonials/student-7.jpg", duration: "1:08", quote: "Language was a problem for me at first. Here everything is explained in detail, and I feel very happy.", name: "Berij student", course: "Course review, translated" },
+];
