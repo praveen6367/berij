@@ -182,3 +182,15 @@ export const HOW_WE_WORK = [
   { title: "Options explained", body: "What we suggest, why, and what could go wrong, before you decide anything." },
   { title: "Review as you go", body: "We keep checking in as markets and your life change." },
 ];
+
+/* ---------------------------------------------------------- announcement */
+/** Change `id` whenever the message changes, so visitors who closed the old one see the new one. */
+export const ANNOUNCEMENT = {
+  id: "bad-tip-guide-2026-12",
+  tag: "New guide",
+  text: "Spot a bad tip before it costs you: the red flags behind most market frauds.",
+  short: "Spot a bad tip before it costs you",
+  href: "/learn/spot-a-bad-tip",
+  cta: "Read the guide",
+};
+export const ANN_KEY = "berij-ann-closed";

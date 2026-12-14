@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MENU, type MenuGroup } from "@/content/site";
+import { MENU, ANNOUNCEMENT, ANN_KEY, type MenuGroup } from "@/content/site";
 import { contact } from "@/content/berij";
 import { IsoArt } from "@/components/site/iso-art";
 import { Icon } from "@/components/site/icons";
@@ -41,6 +41,11 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // the announcement bar slides away once the page scrolls or the mobile menu opens
+  useEffect(() => {
+    document.documentElement.classList.toggle("ann-up", scrolled || open);
+  }, [scrolled, open]);
+
   useEffect(() => {
     document.documentElement.classList.toggle("bj-menu-open", open);
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMenu(null); } };
@@ -62,6 +67,8 @@ export function SiteHeader() {
   const here = (g: (typeof MENU)[number]) => g.links.some((l) => l.href.split("#")[0] !== "/" && path.startsWith(l.href.split("#")[0]));
 
   return (
+    <>
+    <AnnouncementBar />
     <header className={`bj-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""} ${group ? "has-mega" : ""}`}>
       <nav className="bj-header__bar" aria-label="Primary">
         <Link href="/" className="bj-header__brand" aria-label="Berij Financial Services home">
@@ -150,6 +157,7 @@ export function SiteHeader() {
         </Link>
       </div>
     </header>
+    </>
   );
 }
 
@@ -194,6 +202,29 @@ function MegaPanel({ group, close }: { group: MenuGroup; close: () => void }) {
           {pv.meta && <span className="mm-pv__meta">{pv.meta.join("  ·  ")}</span>}
         </span>
       </Link>
+    </div>
+  );
+}
+
+/** A slim, dismissible line above the header. */
+function AnnouncementBar() {
+  const a = ANNOUNCEMENT;
+  const close = () => {
+    try { localStorage.setItem(ANN_KEY, a.id); } catch {}
+    document.documentElement.classList.add("ann-off");
+  };
+  return (
+    <div className="bj-ann" role="region" aria-label="Announcement">
+      <Link href={a.href} className="bj-ann__link">
+        <span className="bj-ann__tag">{a.tag}</span>
+        <span className="bj-ann__sep" aria-hidden />
+        <span className="bj-ann__text"><span className="bj-ann__long">{a.text}</span><span className="bj-ann__short">{a.short}</span></span>
+        <span className="bj-ann__sep bj-ann__sep--2" aria-hidden />
+        <span className="bj-ann__cta">{a.cta}<span className="bj-ann__arrow" aria-hidden><ArrowIcon /></span></span>
+      </Link>
+      <button type="button" className="bj-ann__close" aria-label="Close announcement" onClick={close}>
+        <svg viewBox="0 0 16 16" aria-hidden><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
     </div>
   );
 }
