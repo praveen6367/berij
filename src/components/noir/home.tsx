@@ -5,13 +5,13 @@ import { SiteHeader } from "@/components/brand/site-header";
 import { VideoReviews } from "@/components/brand/video-reviews";
 import { Hero } from "@/components/brand/hero-carousel";
 import { MarketTape } from "@/components/brand/market-tape";
+import { ServicesBento } from "@/components/brand/services-bento";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
 import { Programs } from "./programs";
 import { DepthStatement } from "./depth-statement";
 import { WhyBento } from "@/components/brand/why-bento";
 import { Numbers } from "@/components/brand/numbers";
-import { ServicesGrid } from "@/components/brand/services-grid";
 import { Founders } from "@/components/brand/founders";
 import { Testimonials } from "@/components/brand/testimonials";
 import { FaqList } from "@/components/brand/faq-list";
@@ -50,12 +50,12 @@ export function Home() {
       <main>
         <Hero />
         <MarketTape />
+        <ServicesBento />
         <BerijStory />
         <Programs />
         <WhyBento />
         <DepthStatement />
         <Numbers />
-        <ServicesGrid />
         <Founders />
         <VideoReviews />
         <Testimonials />
