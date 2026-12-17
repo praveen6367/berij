@@ -413,9 +413,43 @@ function Cover() {
 
 /* ---------- the card ---------- */
 
+const POP: Scene[] = ["plan", "timeline4", "gauge-risk", "timeline12", "gauge-fraud", "flags", "cover"];
+
 function DeckCard({ card, front, step, live }: { card: Card; front: boolean; step: number; live: boolean }) {
-  const s = card.steps[front ? step : 0];
-  const pop = ["plan", "timeline4", "gauge-risk", "timeline12", "gauge-fraud", "flags", "cover"].includes(s.scene);
+  const cur = front ? step : 0;
+  // keep the outgoing screen for a moment so it can leave while the next one arrives
+  const [shown, setShown] = useState(cur);
+  const [prev, setPrev] = useState<number | null>(null);
+  if (shown !== cur) {
+    setPrev(live ? shown : null);
+    setShown(cur);
+  }
+  useEffect(() => {
+    if (prev === null) return;
+    const t = window.setTimeout(() => setPrev(null), 760);
+    return () => window.clearTimeout(t);
+  }, [prev]);
+
+  const s = card.steps[cur];
+  const out = prev !== null ? card.steps[prev] : null;
+
+  // the phone leans toward the pointer and a soft light follows it
+  const lean = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!live || e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", (x * 2 - 1).toFixed(3));
+    el.style.setProperty("--my", (y * 2 - 1).toFixed(3));
+    el.style.setProperty("--px", `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty("--py", `${(y * 100).toFixed(1)}%`);
+  };
+  const settle = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    ["--mx", "--my", "--px", "--py"].forEach((k) => el.style.removeProperty(k));
+  };
+
   return (
     <>
       <div className="hd-main">
@@ -427,13 +461,23 @@ function DeckCard({ card, front, step, live }: { card: Card; front: boolean; ste
           <h3><b>{card.bold}</b> {card.rest}</h3>
           <p>{card.body}</p>
         </div>
-        <div className="hd-art" style={{ "--g1": card.glow[0], "--g2": card.glow[1] } as React.CSSProperties}>
-          <div className="hd-cap" key={`c${s.caption}`}>{live ? <Letters text={s.caption} /> : s.caption}</div>
-          <div className={`hd-phone ${pop ? "has-pop" : ""} ${s.scene === "orbit" ? "is-bare" : ""}`}>
-            <div className="hd-phone__screen" key={`s${step}${s.scene}`}>
-              <Screen scene={s.scene} live={live} />
+        <div className="hd-art" style={{ "--g1": card.glow[0], "--g2": card.glow[1] } as React.CSSProperties} onPointerMove={lean} onPointerLeave={settle}>
+          <div className="hd-cap">
+            {out && <span className="hd-cap__out" key={`o${prev}`} aria-hidden>{out.caption}</span>}
+            <span className="hd-cap__in" key={`i${cur}`}>{live ? <Letters text={s.caption} delay={out ? 220 : 0} step={18} /> : s.caption}</span>
+          </div>
+          <div className={`hd-phone ${POP.includes(s.scene) ? "has-pop" : ""} ${s.scene === "orbit" ? "is-bare" : ""}`}>
+            <div className="hd-phone__float">
+              {out && (
+                <div className="hd-phone__screen is-out" key={`o${prev}`} aria-hidden>
+                  <Screen scene={out.scene} live={false} />
+                </div>
+              )}
+              <div className="hd-phone__screen is-in" key={`i${cur}`}>
+                <Screen scene={s.scene} live={live} />
+              </div>
             </div>
-            {live && <span className="hd-glitch" key={`g${step}`} aria-hidden />}
+            {live && <span className="hd-sheen" key={`sh${cur}`} aria-hidden />}
           </div>
         </div>
       </div>

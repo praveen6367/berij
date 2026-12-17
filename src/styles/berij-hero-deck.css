@@ -101,13 +101,6 @@
   border-radius: 20px;
   background: linear-gradient(180deg, #1c2336, #121829);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 44px -20px #000;
-  animation: hd-screen-in 600ms var(--ease-out) both;
-}
-@keyframes hd-screen-in {
-  0% { opacity: 0; filter: blur(8px) contrast(1.6) grayscale(1); transform: scaleY(1.07) translateX(-5px); }
-  22% { opacity: 0.7; transform: scaleY(1.02) translateX(4px); }
-  45% { filter: blur(1px) grayscale(0.4); transform: translateX(-2px); }
-  100% { opacity: 1; filter: none; transform: none; }
 }
 /* pop-up scenes: the phone dims and the white card spills out wider than it */
 .hd-phone.has-pop .hd-phone__screen { background: linear-gradient(180deg, rgba(64, 74, 102, 0.6), rgba(38, 45, 66, 0.5)); }
@@ -116,26 +109,6 @@
 .hd-phone.is-bare { width: 100%; margin-top: 8px; }
 .hd-phone.is-bare::before, .hd-phone.is-bare::after { display: none; }
 .hd-phone.is-bare .hd-phone__screen { background: none; box-shadow: none; padding: 0; }
-
-/* digital glitch wipe between screens */
-.hd-glitch {
-  position: absolute; z-index: 5; inset: -10px -16% auto; height: 250px; pointer-events: none; opacity: 0;
-  background: repeating-linear-gradient(90deg,
-    rgba(214, 226, 255, 0.8) 0 1px, transparent 1px 3px,
-    rgba(110, 145, 240, 0.55) 3px 5px, transparent 5px 9px,
-    rgba(255, 255, 255, 0.4) 9px 10px, transparent 10px 16px);
-  mix-blend-mode: screen;
-  animation: hd-glitch 520ms linear both;
-}
-@keyframes hd-glitch {
-  0% { opacity: 0.95; clip-path: inset(0 0 62% 0); transform: translateX(-6px) scaleY(1.25); }
-  14% { clip-path: inset(22% 0 30% 0); transform: translateX(5px); }
-  28% { clip-path: inset(48% 0 8% 0); transform: translateX(-3px); }
-  44% { opacity: 0.8; clip-path: inset(8% 0 58% 0); transform: translateX(2px); }
-  60% { opacity: 0.55; clip-path: inset(62% 0 0 0); transform: translateX(4px); }
-  80% { opacity: 0.25; clip-path: inset(30% 0 42% 0); }
-  100% { opacity: 0; clip-path: inset(50% 0 50% 0); }
-}
 
 /* ---- shared screen parts ---- */
 .hd-scr__k { font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(200, 212, 244, 0.6); }
@@ -331,4 +304,144 @@
 @media (prefers-reduced-motion: reduce) {
   .hd-card { transition: none; }
   .hd-art::before, .hd-orbit__spin, .hd-orbit__item b { animation: none; }
+}
+
+/* ==========================================================================
+   v2: smooth hand-offs, richer colour, more life
+   ========================================================================== */
+
+/* ---- colour: deep navy, lit edges ---- */
+.hd-card {
+  background: #0a1124;
+  box-shadow:
+    inset 0 1px 0 rgba(170, 196, 255, 0.16),
+    0 0 0 1px rgba(120, 150, 255, 0.14),
+    0 50px 90px -40px rgba(0, 4, 20, 0.9),
+    0 18px 40px -24px rgba(0, 4, 20, 0.7);
+  filter: brightness(calc(1 - var(--a) * 0.36)) saturate(calc(1 - var(--a) * 0.15));
+  transition: transform 1150ms cubic-bezier(0.76, 0, 0.24, 1), filter 1150ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.hd-main { box-shadow: 0 0 0 1px rgba(140, 170, 255, 0.1), 0 20px 40px -20px rgba(0, 0, 0, 0.6); }
+.hd-text {
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(78, 120, 255, 0.24), transparent 62%),
+    linear-gradient(180deg, #14204a 0%, #0b1330 52%, #060a1c 100%);
+}
+.hd-label { color: #9fc2ff; }
+.hd-ic {
+  background: linear-gradient(155deg, #2f4ba3 0%, #15245a 55%, #0c1638 100%);
+  box-shadow: inset 0 1px 0 rgba(200, 220, 255, 0.35), inset 0 0 0 1px rgba(150, 180, 255, 0.22), 0 10px 22px -10px rgba(40, 90, 255, 0.7);
+  color: #e3edff;
+}
+.hd-text h3 b { background: linear-gradient(92deg, #ffffff 0%, #ffffff 40%, #b8d0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hd-text p { color: rgba(214, 226, 255, 0.72); }
+.hd-art {
+  background:
+    radial-gradient(220px circle at var(--px, 50%) var(--py, 42%), rgba(120, 160, 255, 0.13), transparent 70%),
+    linear-gradient(180deg, #050a1d, #03061a);
+}
+.hd-art::before { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -10px); transition: translate 900ms var(--ease-out); }
+.hd-art::after { /* a quiet dot field behind the phone */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(160, 190, 255, 0.2) 1px, transparent 1.3px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 56%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(62% 58% at 50% 56%, #000 10%, transparent 75%);
+  opacity: 0.6;
+}
+.hd-stats { background: linear-gradient(180deg, #0b1330, #080e24); }
+.hd-stats > div + div { border-left-color: rgba(150, 180, 255, 0.12); }
+.hd-stats span { color: rgba(196, 212, 250, 0.62); }
+.hd-phone::before { background: linear-gradient(180deg, #3a4a7c, #1e2a52); }
+.hd-phone::after { background: #16204a; box-shadow: 0 0 0 1px rgba(150, 180, 255, 0.08); }
+.hd-phone__screen {
+  background: linear-gradient(180deg, #1a2651 0%, #101938 100%);
+  box-shadow: inset 0 1px 0 rgba(190, 210, 255, 0.14), 0 0 0 1px rgba(140, 170, 255, 0.12), 0 26px 48px -20px rgba(0, 2, 16, 0.95);
+}
+.hd-phone.has-pop .hd-phone__screen { background: linear-gradient(180deg, rgba(76, 96, 160, 0.5), rgba(36, 50, 100, 0.45)); }
+.hd-phone.is-bare .hd-phone__screen { background: none; box-shadow: none; }
+
+/* a slow light travels round the front card's edge */
+@property --hd-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.hd-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--hd-ang), transparent 0deg, transparent 200deg, rgba(120, 165, 255, 0.0) 230deg, rgba(170, 205, 255, 0.95) 290deg, rgba(110, 150, 255, 0) 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 800ms;
+  animation: hd-edge-light 8s linear infinite;
+}
+.hd-card.is-front::after { opacity: 0.9; }
+@keyframes hd-edge-light { to { --hd-ang: 360deg; } }
+
+/* ---- the card's copy arrives line by line as it comes forward ---- */
+.hd-card.is-front .hd-label,
+.hd-card.is-front .hd-text h3,
+.hd-card.is-front .hd-text p,
+.hd-card.is-front .hd-stats > div { animation: hd-text-in 900ms var(--ease-out) both; }
+.hd-card.is-front .hd-label { animation-delay: 420ms; }
+.hd-card.is-front .hd-text h3 { animation-delay: 500ms; }
+.hd-card.is-front .hd-text p { animation-delay: 590ms; }
+.hd-card.is-front .hd-stats > div:nth-child(1) { animation-delay: 660ms; }
+.hd-card.is-front .hd-stats > div:nth-child(2) { animation-delay: 740ms; }
+@keyframes hd-text-in { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } }
+.hd-card.is-front .hd-ic { animation: hd-ic-glow 3.6s ease-in-out 1.2s infinite; }
+@keyframes hd-ic-glow { 50% { box-shadow: inset 0 1px 0 rgba(200, 220, 255, 0.45), inset 0 0 0 1px rgba(170, 200, 255, 0.4), 0 10px 30px -6px rgba(60, 110, 255, 0.9); } }
+
+/* ---- captions: the old line dissolves upward, the new one forms ---- */
+.hd-cap { display: grid; justify-items: center; }
+.hd-cap > span { grid-area: 1 / 1; }
+.hd-cap__out { animation: hd-cap-out 420ms ease-in both; }
+@keyframes hd-cap-out { to { opacity: 0; transform: translateY(-9px); filter: blur(6px); } }
+@keyframes hd-letter {
+  0% { opacity: 0; transform: translateY(8px); filter: blur(7px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.hd-letters .hd-word > span { animation-duration: 640ms; }
+
+/* ---- screens: the old one lifts away, the new one rises into focus ---- */
+.hd-phone__float { position: relative; z-index: 1; display: grid; animation: hd-float 6.5s ease-in-out infinite; }
+.hd-phone__float > .hd-phone__screen { grid-area: 1 / 1; }
+@keyframes hd-float { 50% { translate: 0 -7px; } }
+.hd-phone__screen.is-in { animation: hd-in 820ms var(--ease-out) 160ms both; }
+.hd-phone__screen.is-out { z-index: 0; pointer-events: none; animation: hd-out 520ms cubic-bezier(0.4, 0, 1, 1) both; }
+.hd-phone__screen.is-out * { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+@keyframes hd-in {
+  0% { opacity: 0; transform: translateY(22px) scale(0.955); filter: blur(10px); }
+  55% { filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hd-out { to { opacity: 0; transform: translateY(-18px) scale(0.94); filter: blur(10px); } }
+
+/* a band of light sweeps across as the new screen lands */
+.hd-sheen {
+  position: absolute; z-index: 6; inset: -24px -34%; pointer-events: none;
+  background: linear-gradient(104deg, transparent 38%, rgba(190, 214, 255, 0.0) 42%, rgba(205, 225, 255, 0.3) 50%, rgba(190, 214, 255, 0) 58%, transparent 62%);
+  mix-blend-mode: screen;
+  animation: hd-sheen 1200ms cubic-bezier(0.45, 0, 0.2, 1) 260ms both;
+}
+@keyframes hd-sheen { 0% { opacity: 0; transform: translateX(-65%); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateX(65%); } }
+
+/* the phone leans toward the pointer */
+.hd-phone {
+  transform: perspective(900px) rotateX(calc(var(--my, 0) * -6deg)) rotateY(calc(var(--mx, 0) * 8deg)) translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px), 0);
+  transition: transform 700ms var(--ease-out);
+}
+
+/* white cards catch a soft sweep of light once they land */
+.hd-pop { overflow: hidden; }
+.hd-pop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(43, 90, 213, 0.09) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: hd-pop-sheen 1200ms ease-in-out 900ms both;
+}
+@keyframes hd-pop-sheen { to { transform: translateX(100%); } }
+
+/* chart: a soft glow pulses at the end of the trend line */
+.hd-trend { filter: drop-shadow(0 0 6px rgba(130, 180, 255, 0.9)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hd-phone__float, .hd-card::after, .hd-sheen, .hd-card.is-front .hd-ic { animation: none; }
+  .hd-phone { transform: none; }
 }
