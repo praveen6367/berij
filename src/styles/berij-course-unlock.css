@@ -1,8 +1,8 @@
 /* ==========================================================================
    Courses (components/brand/course-unlock.tsx)
-   The chosen card sits in the centre, unlocked; the others wait at the sides,
-   blurred and padlocked. Hover a locked card and a key slides into its lock;
-   choose it and the cards trade places.
+   The chosen card sits in the centre, open; the others wait at the sides,
+   frosted under a Berij seal. Hover one to peek; choose it and the cards
+   trade places.
    ========================================================================== */
 .cu {
   --e: cubic-bezier(0.65, 0, 0.25, 1);
@@ -88,31 +88,34 @@
 .cu-card.is-on .cu-row { animation: cu-row 520ms var(--out) both; animation-delay: calc(330ms + var(--i) * 75ms); }
 @keyframes cu-row { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---- padlock and key ---- */
-.cu-lock {
-  position: absolute; left: 50%; top: 340px; width: 48px; height: 60px; translate: -50% 0;
-  pointer-events: none; transition: opacity 500ms ease, scale 500ms var(--e);
+/* ---- the Berij seal on locked cards ---- */
+.cu-seal {
+  position: absolute; left: 50%; top: 352px; width: 52px; height: 52px; translate: -50% 0;
+  display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(48, 54, 74, 0.92), rgba(24, 28, 40, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 0 6px rgba(123, 155, 255, 0.06), 0 16px 30px -14px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: opacity 450ms ease, scale 500ms var(--e), translate 600ms var(--e), rotate 600ms var(--e);
 }
-.cu-card.is-on .cu-lock { opacity: 0; scale: 0.8; }
-.cu-lock__svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.cu-lock__shackle { fill: none; stroke: #a3a8b6; stroke-width: 5; stroke-linecap: round; transition: transform 500ms var(--e); }
-.cu-card.is-on .cu-lock__shackle { transform: translateY(-7px); }
-.cu-lock__body { fill: #2a2d37; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; }
-.cu-lock__hole { fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; }
-.cu-key {
-  position: absolute; left: 12px; top: -8px; width: 24px; height: 60px; overflow: visible; opacity: 0;
-  fill: none; stroke: var(--acc); stroke-width: 3.4; stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(123, 155, 255, 0.75));
-  transform-origin: 50% 80%;
-}
-.cu-key__eye { stroke-width: 2; }
-.cu-card.is-side:hover .cu-key { animation: cu-key 1150ms var(--out) forwards; }
-@keyframes cu-key {
-  0% { opacity: 0; transform: translate(-72px, -84px) rotate(-42deg); }
-  38% { opacity: 1; transform: translate(-20px, -36px) rotate(-14deg); }
-  68% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
-  86%, 100% { opacity: 1; transform: translate(0, 0) scaleX(0.35); }
-}
+.cu-seal__spark { width: 18px; height: 24px; color: var(--acc); }
+.cu-card.is-on .cu-seal { opacity: 0; scale: 0.6; }
+/* peek: the seal steps aside and the details sharpen, top row first */
+.cu-card.is-side:hover .cu-seal { translate: calc(-50% + 134px) -318px; rotate: 18deg; scale: 0.7; }
+.cu-card.is-side:hover .cu-row__v { filter: blur(0); opacity: 1; transition-delay: calc(var(--i) * 70ms); }
+.cu-card.is-side:hover .cu-row__lock { opacity: 0; }
+.cu-card.is-side:hover .cu-chips span { filter: blur(0); opacity: 1; }
+
+/* ---- journey bar: theory, then live practice ---- */
+.cu-journey { margin-top: 16px; }
+.cu-journey__bar { display: flex; gap: 3px; height: 5px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+.cu-journey__bar i { display: block; border-radius: 3px; transform-origin: left; }
+.cu-journey__t { flex: var(--t) 0 0; background: var(--acc); }
+.cu-journey__p { flex: calc(1 - var(--t)) 0 0; background: rgba(123, 155, 255, 0.4); }
+.cu-card.is-side .cu-journey__bar i { background: rgba(255, 255, 255, 0.18); }
+.cu-card.is-on .cu-journey__t { animation: cu-fill 600ms var(--e) 250ms both; }
+.cu-card.is-on .cu-journey__p { animation: cu-fill 800ms var(--e) 650ms both; }
+@keyframes cu-fill { from { transform: scaleX(0); } }
+.cu-journey__keys { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11.5px; color: #a6aab8; }
 
 /* ---- footer ---- */
 .cu-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding: 16px 6px 6px; }
@@ -153,9 +156,11 @@ html:not([data-theme="dark"]) .cu-chips span { background: #fff; box-shadow: ins
 html:not([data-theme="dark"]) .cu-row { border-bottom-color: rgba(15, 25, 60, 0.08); }
 html:not([data-theme="dark"]) .cu-row__k { color: #4a4f63; }
 html:not([data-theme="dark"]) .cu-info { stroke: #9a9fb2; }
-html:not([data-theme="dark"]) .cu-lock__shackle { stroke: #9aa0b4; }
-html:not([data-theme="dark"]) .cu-lock__body { fill: #eef0f5; stroke: rgba(15, 25, 60, 0.14); }
-html:not([data-theme="dark"]) .cu-key { filter: drop-shadow(0 0 5px rgba(47, 91, 216, 0.45)); }
+html:not([data-theme="dark"]) .cu-seal { background: linear-gradient(180deg, #ffffff, #f2f4f9); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(15, 25, 60, 0.1), 0 0 0 6px rgba(47, 91, 216, 0.06), 0 16px 30px -16px rgba(15, 25, 80, 0.4); }
+html:not([data-theme="dark"]) .cu-journey__bar { background: #e9ecf3; }
+html:not([data-theme="dark"]) .cu-journey__p { background: rgba(47, 91, 216, 0.3); }
+html:not([data-theme="dark"]) .cu-card.is-side .cu-journey__bar i { background: #cfd4e0; }
+html:not([data-theme="dark"]) .cu-journey__keys { color: #6b7085; }
 html:not([data-theme="dark"]) .cu-btn--unlock { background: #111526; color: #fff; }
 html:not([data-theme="dark"]) .cu-btn--unlock:hover { background: #262b40; }
 html:not([data-theme="dark"]) .cu-more { color: #2f5bd8; }
@@ -179,6 +184,6 @@ html:not([data-theme="dark"]) .cu-risk { color: #6b7085; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cu-card, .cu-tabs__pill, .cu-lock, .cu-lock__shackle { transition: none; }
-  .cu-card.is-on .cu-row, .cu-card.is-side:hover .cu-key, .cu-headline .bj-em { animation: none; }
+  .cu-card, .cu-tabs__pill, .cu-seal { transition: none; }
+  .cu-card.is-on .cu-row, .cu-card.is-on .cu-journey__bar i, .cu-headline .bj-em { animation: none; }
 }
