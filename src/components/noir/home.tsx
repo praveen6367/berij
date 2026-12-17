@@ -7,9 +7,9 @@ import { Hero } from "@/components/brand/hero-carousel";
 import { MarketTape } from "@/components/brand/market-tape";
 import { ServicesBento } from "@/components/brand/services-bento";
 import { StatsStrip } from "@/components/brand/stats-strip";
+import { CourseUnlock } from "@/components/brand/course-unlock";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
-import { Programs } from "./programs";
 import { DepthStatement } from "./depth-statement";
 import { WhyBento } from "@/components/brand/why-bento";
 import { Numbers } from "@/components/brand/numbers";
@@ -53,8 +53,8 @@ export function Home() {
         <MarketTape />
         <StatsStrip />
         <ServicesBento />
+        <CourseUnlock />
         <BerijStory />
-        <Programs />
         <WhyBento />
         <DepthStatement />
         <Numbers />

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Courses (components/brand/course-unlock.tsx)
+   The chosen card sits in the centre, unlocked; the others wait at the sides,
+   blurred and padlocked. Hover a locked card and a key slides into its lock;
+   choose it and the cards trade places.
+   ========================================================================== */
+.cu {
+  --e: cubic-bezier(0.65, 0, 0.25, 1);
+  --out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --acc: #7b9bff;
+  position: relative; padding: clamp(56px, 8vw, 110px) 0 clamp(56px, 8vw, 100px);
+  font-family: var(--bj-font-body), sans-serif;
+}
+.cu-headline { max-width: 680px; margin: 0 auto 28px; padding: 0 24px; text-align: center; }
+.cu-headline h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-size: clamp(32px, 4.4vw, 60px); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: #eef2ff; }
+.cu-headline p { margin: 16px auto 0; font-size: 15.5px; line-height: 1.6; color: rgba(214, 226, 255, 0.7); }
+.cu-headline .bj-em {
+  background: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+@keyframes bj-em-flow { to { background-position: -250% 50%; } }
+
+/* ---- tabs with a sliding pill ---- */
+.cu-tabs {
+  position: relative; display: flex; width: min(560px, calc(100% - 32px)); margin: 0 auto clamp(36px, 5vw, 56px); padding: 5px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.cu-tabs__pill {
+  position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px;
+  background: #fff; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  transform: translateX(calc(var(--idx) * 100%));
+  transition: transform 560ms var(--e);
+}
+.cu-tabs button {
+  position: relative; z-index: 1; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 14px/1 var(--bj-font-body), sans-serif; color: #c9ccd6; white-space: nowrap;
+  transition: color 400ms ease;
+}
+.cu-tabs button small { font-size: 12px; color: #858a99; transition: color 400ms ease; }
+.cu-tabs button svg { width: 14px; height: 14px; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cu-tabs button.is-on { color: #0c0f1a; }
+.cu-tabs button.is-on small { color: #4b5163; }
+.cu-tabs button.is-on svg { stroke: #2b5ad5; }
+.cu-tabs button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* ---- the stage and the three slots ---- */
+.cu-stage { position: relative; width: min(1180px, 100%); height: 640px; margin: 0 auto; }
+.cu-card {
+  position: absolute; left: 50%; top: 0; width: 380px;
+  display: flex; flex-direction: column; padding: 12px; border-radius: 26px;
+  background: linear-gradient(180deg, #1a1d26 0%, #101219 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 50px 80px -46px rgba(0, 0, 0, 0.9);
+  color: #f1f2f5;
+  transition: transform 720ms var(--e), filter 720ms var(--e), box-shadow 400ms ease;
+}
+.cu-card[data-slot="centre"] { z-index: 3; transform: translateX(-50%); }
+.cu-card[data-slot="left"] { z-index: 1; transform: translateX(calc(-50% - 410px)) translateY(56px) scale(0.9); }
+.cu-card[data-slot="right"] { z-index: 1; transform: translateX(calc(-50% + 410px)) translateY(56px) scale(0.9); }
+.cu-card.is-side { cursor: pointer; filter: brightness(0.82); }
+.cu-card.is-side:hover { filter: brightness(0.95); }
+
+/* header panel; the chosen card's header takes on the accent */
+.cu-head { position: relative; isolation: isolate; overflow: hidden; padding: 22px 22px 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.cu-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(172deg, #1f2436 0%, #1c3576 100%); opacity: 0; transition: opacity 700ms ease; }
+.cu-card.is-on .cu-head::before { opacity: 1; }
+.cu-k { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #b8bccb; }
+.cu-price { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.cu-price b { font-family: var(--bj-font-display), sans-serif; font-size: clamp(36px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.cu-price span { font-size: 13px; color: #a6aab8; }
+.cu-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cu-chips span { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); font-size: 13px; font-weight: 500; }
+.cu-chips svg { width: 15px; height: 15px; fill: none; stroke: var(--acc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cu-card.is-side .cu-chips span { filter: blur(6px); opacity: 0.55; }
+.cu-chips span { transition: filter 600ms ease, opacity 600ms ease; }
+
+/* detail rows */
+.cu-rows { list-style: none; margin: 8px 0 0; padding: 0 10px; }
+.cu-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.cu-row:last-child { border-bottom: 0; }
+.cu-row__k { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: #c9ccd6; }
+.cu-info { width: 13px; height: 13px; fill: none; stroke: #6f7382; stroke-width: 1.3; stroke-linecap: round; }
+.cu-row__v { font-size: 14px; font-weight: 600; text-align: right; transition: filter 600ms ease, opacity 600ms ease; }
+.cu-row__lock { width: 11px; height: 13px; fill: none; stroke: #7d8190; stroke-width: 1.3; opacity: 0; transition: opacity 400ms ease; }
+.cu-card.is-side .cu-row__v { filter: blur(5px); opacity: 0.5; user-select: none; }
+.cu-card.is-side .cu-row__lock { opacity: 1; }
+.cu-card.is-on .cu-row { animation: cu-row 520ms var(--out) both; animation-delay: calc(330ms + var(--i) * 75ms); }
+@keyframes cu-row { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---- padlock and key ---- */
+.cu-lock {
+  position: absolute; left: 50%; top: 340px; width: 48px; height: 60px; translate: -50% 0;
+  pointer-events: none; transition: opacity 500ms ease, scale 500ms var(--e);
+}
+.cu-card.is-on .cu-lock { opacity: 0; scale: 0.8; }
+.cu-lock__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cu-lock__shackle { fill: none; stroke: #a3a8b6; stroke-width: 5; stroke-linecap: round; transition: transform 500ms var(--e); }
+.cu-card.is-on .cu-lock__shackle { transform: translateY(-7px); }
+.cu-lock__body { fill: #2a2d37; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; }
+.cu-lock__hole { fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; }
+.cu-key {
+  position: absolute; left: 12px; top: -8px; width: 24px; height: 60px; overflow: visible; opacity: 0;
+  fill: none; stroke: var(--acc); stroke-width: 3.4; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(123, 155, 255, 0.75));
+  transform-origin: 50% 80%;
+}
+.cu-key__eye { stroke-width: 2; }
+.cu-card.is-side:hover .cu-key { animation: cu-key 1150ms var(--out) forwards; }
+@keyframes cu-key {
+  0% { opacity: 0; transform: translate(-72px, -84px) rotate(-42deg); }
+  38% { opacity: 1; transform: translate(-20px, -36px) rotate(-14deg); }
+  68% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  86%, 100% { opacity: 1; transform: translate(0, 0) scaleX(0.35); }
+}
+
+/* ---- footer ---- */
+.cu-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding: 16px 6px 6px; }
+.cu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; border: 0; border-radius: 14px; cursor: pointer; font: 600 15.5px/1 var(--bj-font-body), sans-serif; text-decoration: none; transition: background-color 300ms ease, transform 300ms ease; }
+.cu-btn svg { width: 15px; height: 15px; }
+.vm a.cu-btn--go, .cu-btn--go { background: #2b5ad5; color: #fff; }
+.cu-btn--go:hover { background: #3a68e6; }
+.cu-btn--unlock { height: 48px; background: #d9dce3; color: #111526; }
+.cu-btn--unlock:hover { background: #eceef3; }
+.cu-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.vm a.cu-more, .cu-more { font-size: 13px; font-weight: 500; color: #a9bcff; text-decoration: none; }
+.cu-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cu-note { font-size: 12px; color: #7d8190; text-align: center; }
+.cu-risk { margin: 8px auto 0; padding: 0 24px; text-align: center; font-size: 13px; color: rgba(214, 226, 255, 0.5); }
+
+/* ==========================================================================
+   Light mode
+   ========================================================================== */
+html:not([data-theme="dark"]) .cu { --acc: #2f5bd8; }
+html:not([data-theme="dark"]) .cu-headline h2 { color: #0c1430; }
+html:not([data-theme="dark"]) .cu-headline p { color: #4a5578; }
+html:not([data-theme="dark"]) .cu-headline .bj-em { background-image: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%); }
+html:not([data-theme="dark"]) .cu-tabs { background: rgba(15, 25, 60, 0.05); box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.08); }
+html:not([data-theme="dark"]) .cu-tabs__pill { background: #111526; }
+html:not([data-theme="dark"]) .cu-tabs button { color: #4a4f63; }
+html:not([data-theme="dark"]) .cu-tabs button small { color: #7b8094; }
+html:not([data-theme="dark"]) .cu-tabs button.is-on { color: #fff; }
+html:not([data-theme="dark"]) .cu-tabs button.is-on small { color: #b8bccb; }
+html:not([data-theme="dark"]) .cu-tabs button.is-on svg { stroke: #9fb4ff; }
+html:not([data-theme="dark"]) .cu-card { background: linear-gradient(180deg, #ffffff, #f7f8fb); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(15, 25, 60, 0.09), 0 50px 80px -48px rgba(15, 25, 80, 0.4); color: #111526; }
+html:not([data-theme="dark"]) .cu-card.is-side { filter: brightness(0.97); }
+html:not([data-theme="dark"]) .cu-card.is-side:hover { filter: none; }
+html:not([data-theme="dark"]) .cu-head { background: #f3f5fa; box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.06); }
+html:not([data-theme="dark"]) .cu-head::before { background: linear-gradient(172deg, #f3f5fb 0%, #dbe5ff 100%); }
+html:not([data-theme="dark"]) .cu-k { color: #5b6077; }
+html:not([data-theme="dark"]) .cu-price span { color: #6b7085; }
+html:not([data-theme="dark"]) .cu-chips span { background: #fff; box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.08); }
+html:not([data-theme="dark"]) .cu-row { border-bottom-color: rgba(15, 25, 60, 0.08); }
+html:not([data-theme="dark"]) .cu-row__k { color: #4a4f63; }
+html:not([data-theme="dark"]) .cu-info { stroke: #9a9fb2; }
+html:not([data-theme="dark"]) .cu-lock__shackle { stroke: #9aa0b4; }
+html:not([data-theme="dark"]) .cu-lock__body { fill: #eef0f5; stroke: rgba(15, 25, 60, 0.14); }
+html:not([data-theme="dark"]) .cu-key { filter: drop-shadow(0 0 5px rgba(47, 91, 216, 0.45)); }
+html:not([data-theme="dark"]) .cu-btn--unlock { background: #111526; color: #fff; }
+html:not([data-theme="dark"]) .cu-btn--unlock:hover { background: #262b40; }
+html:not([data-theme="dark"]) .cu-more { color: #2f5bd8; }
+html:not([data-theme="dark"]) .cu-note { color: #7b8094; }
+html:not([data-theme="dark"]) .cu-risk { color: #6b7085; }
+
+/* ==========================================================================
+   Tablets and phones: the chosen card alone, tabs to switch
+   ========================================================================== */
+@media (max-width: 1240px) {
+  .cu-card[data-slot="left"] { transform: translateX(calc(-50% - 370px)) translateY(56px) scale(0.86); }
+  .cu-card[data-slot="right"] { transform: translateX(calc(-50% + 370px)) translateY(56px) scale(0.86); }
+}
+@media (max-width: 980px) {
+  .cu-stage { height: auto; width: calc(100% - 32px); display: grid; }
+  .cu-card { position: relative; left: auto; grid-area: 1 / 1; width: min(440px, 100%); margin: 0 auto; }
+  .cu-card[data-slot="centre"] { transform: none; }
+  .cu-card[data-slot="left"], .cu-card[data-slot="right"] { transform: translateY(16px) scale(0.96); opacity: 0; pointer-events: none; visibility: hidden; transition: transform 500ms var(--e), opacity 300ms ease, visibility 0s 300ms; }
+  .cu-card[data-slot="centre"] { transition: transform 500ms var(--e), opacity 400ms ease; }
+  .cu-tabs button small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-card, .cu-tabs__pill, .cu-lock, .cu-lock__shackle { transition: none; }
+  .cu-card.is-on .cu-row, .cu-card.is-side:hover .cu-key, .cu-headline .bj-em { animation: none; }
+}
