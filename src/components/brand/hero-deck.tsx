@@ -7,13 +7,15 @@ import "@/styles/berij-hero-deck.css";
 
 /* ==========================================================================
    Hero deck: overlapped cards. The front card plays a short motion sequence
-   on its phone (screens swap through a glitch wipe, pop-ups spring out, the
-   caption retypes); when it ends, the deck turns to the next card.
+   on its phone, modelled on the reference: widgets scroll like a feed with a
+   vertical motion blur, white pop-ups grow out over a glass phone and type in,
+   and the caption peels off and types back on along a curl. When the
+   sequence ends, the deck turns to the next card.
    Facts come from content/berij.ts and the "spot a bad tip" guide; every
    chart, figure and gauge inside a phone is an illustration and says so.
    ========================================================================== */
 
-const STEP_MS = 2900;
+const STEP_MS = 2400;
 const fee = (k: "offline" | "online" | "mentorship") => programs.find((p) => p.key === k)?.fee ?? "";
 
 type Scene =
@@ -139,21 +141,25 @@ function useCount(to: number, ms = 1400, delay = 0, live = true) {
   return v;
 }
 
-/** letters fall into place along a curve, one after another */
-function Letters({ text, step = 22, delay = 0, className = "" }: { text: string; step?: number; delay?: number; className?: string }) {
+/** split text into letters; `reverse` numbers them from the end, for peeling a line off */
+function Letters({ text, step = 22, delay = 0, className = "", reverse = false }: { text: string; step?: number; delay?: number; className?: string; reverse?: boolean }) {
   const words = text.split(" ");
   const starts = words.map((_, wi) => words.slice(0, wi).reduce((n, w) => n + w.length + 1, 0));
+  const total = text.length;
   return (
     <span className={`hd-letters ${className}`}>
       <span className="sr-only">{text}</span>
       {words.map((w, wi) => (
         <Fragment key={wi}>
           <span className="hd-word" aria-hidden>
-            {[...w].map((ch, ci) => (
-              <span key={ci} style={{ "--i": starts[wi] + ci, "--d": `${delay}ms`, "--s": `${step}ms` } as React.CSSProperties}>
-                {ch}
-              </span>
-            ))}
+            {[...w].map((ch, ci) => {
+              const n = starts[wi] + ci;
+              return (
+                <span key={ci} style={{ "--i": reverse ? total - 1 - n : n, "--d": `${delay}ms`, "--s": `${step}ms` } as React.CSSProperties}>
+                  {ch}
+                </span>
+              );
+            })}
           </span>
           {wi < words.length - 1 ? " " : null}
         </Fragment>
@@ -414,41 +420,52 @@ function Cover() {
 /* ---------- the card ---------- */
 
 const POP: Scene[] = ["plan", "timeline4", "gauge-risk", "timeline12", "gauge-fraud", "flags", "cover"];
+type Kind = "feed" | "pop" | "bare";
+const kindOf = (sc: Scene): Kind => (POP.includes(sc) ? "pop" : sc === "orbit" ? "bare" : "feed");
 
-function DeckCard({ card, front, step, live }: { card: Card; front: boolean; step: number; live: boolean }) {
-  const cur = front ? step : 0;
-  // keep the outgoing screen for a moment so it can leave while the next one arrives
-  const [shown, setShown] = useState(cur);
+/** a placeholder widget: the top of the next screen, peeking below the current one */
+function Peek({ anim }: { anim: string }) {
+  return (
+    <div className={`hd-w hd-w--peek ${anim}`} aria-hidden>
+      <i /><i /><i />
+    </div>
+  );
+}
+
+function DeckCard({ card, front, step: at, live }: { card: Card; front: boolean; step: number; live: boolean }) {
+  const step = front ? at : 0;
+  // keep the outgoing step for one transition so both can move together
+  const [shown, setShown] = useState(step);
   const [prev, setPrev] = useState<number | null>(null);
-  if (shown !== cur) {
+  // how the current screen arrived; kept after the outgoing one is cleared so the entrance never replays
+  const [from, setFrom] = useState<Kind | "first" | null>(live ? "first" : null);
+  const [wasLive, setWasLive] = useState(live);
+  if (live !== wasLive) {
+    // a card coming to the front plays its first screen in; one going back stops
+    setWasLive(live);
+    setFrom(live ? "first" : null);
+    setPrev(null);
+    setShown(step);
+  } else if (shown !== step) {
     setPrev(live ? shown : null);
-    setShown(cur);
+    setFrom(live ? kindOf(card.steps[shown].scene) : null);
+    setShown(step);
   }
   useEffect(() => {
     if (prev === null) return;
-    const t = window.setTimeout(() => setPrev(null), 760);
+    const t = window.setTimeout(() => setPrev(null), 700);
     return () => window.clearTimeout(t);
   }, [prev]);
 
-  const s = card.steps[cur];
-  const out = prev !== null ? card.steps[prev] : null;
+  const s = card.steps[step];
+  const ks = kindOf(s.scene);
+  const o = prev !== null ? card.steps[prev] : null;
+  const ko = o ? kindOf(o.scene) : null;
 
-  // the phone leans toward the pointer and a soft light follows it
-  const lean = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!live || e.pointerType !== "mouse") return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--mx", (x * 2 - 1).toFixed(3));
-    el.style.setProperty("--my", (y * 2 - 1).toFixed(3));
-    el.style.setProperty("--px", `${(x * 100).toFixed(1)}%`);
-    el.style.setProperty("--py", `${(y * 100).toFixed(1)}%`);
-  };
-  const settle = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    ["--mx", "--my", "--px", "--py"].forEach((k) => el.style.removeProperty(k));
-  };
+  const feedOut = o && ko === "feed" ? (ks === "feed" ? "is-scroll-out" : "is-fade-out") : null;
+  const feedIn = ks === "feed" ? (from === "feed" ? "is-scroll-in" : from ? "is-rise-in" : "") : null;
+  const popOut = o && ko === "pop" ? (ks === "pop" ? "is-swap-out" : "is-pop-out") : null;
+  const popIn = ks === "pop" ? (from === "pop" ? "is-swap-in" : from ? "is-pop-in" : "") : null;
 
   return (
     <>
@@ -461,23 +478,27 @@ function DeckCard({ card, front, step, live }: { card: Card; front: boolean; ste
           <h3><b>{card.bold}</b> {card.rest}</h3>
           <p>{card.body}</p>
         </div>
-        <div className="hd-art" style={{ "--g1": card.glow[0], "--g2": card.glow[1] } as React.CSSProperties} onPointerMove={lean} onPointerLeave={settle}>
+        <div className="hd-art" style={{ "--g1": card.glow[0], "--g2": card.glow[1] } as React.CSSProperties}>
           <div className="hd-cap">
-            {out && <span className="hd-cap__out" key={`o${prev}`} aria-hidden>{out.caption}</span>}
-            <span className="hd-cap__in" key={`i${cur}`}>{live ? <Letters text={s.caption} delay={out ? 220 : 0} step={18} /> : s.caption}</span>
+            {o && <span className="hd-cap__line" key={`o${prev}`} aria-hidden><Letters text={o.caption} reverse step={9} className="hd-letters--off" /></span>}
+            <span className="hd-cap__line" key={`i${step}`}>
+              {live ? <Letters text={s.caption} step={24} delay={o ? 240 : 0} className="hd-letters--curl" /> : s.caption}
+            </span>
           </div>
-          <div className={`hd-phone ${POP.includes(s.scene) ? "has-pop" : ""} ${s.scene === "orbit" ? "is-bare" : ""}`}>
-            <div className="hd-phone__float">
-              {out && (
-                <div className="hd-phone__screen is-out" key={`o${prev}`} aria-hidden>
-                  <Screen scene={out.scene} live={false} />
-                </div>
-              )}
-              <div className="hd-phone__screen is-in" key={`i${cur}`}>
-                <Screen scene={s.scene} live={live} />
-              </div>
+          <div className={`hd-phone is-${ks}`}>
+            <div className="hd-feed">
+              {feedOut && <div className={`hd-w ${feedOut}`} key={`fo${prev}`} aria-hidden><Screen scene={o!.scene} live={false} /></div>}
+              {feedIn !== null && <div className={`hd-w ${feedIn}`} key={`fi${step}`}><Screen scene={s.scene} live={live} /></div>}
+              {ks === "feed" && <Peek anim={from === "feed" ? "is-peek-scroll" : ""} key={`pk${step}`} />}
             </div>
-            {live && <span className="hd-sheen" key={`sh${cur}`} aria-hidden />}
+            <div className="hd-popl">
+              {popOut && <div className={`hd-popw ${popOut}`} key={`po${prev}`} aria-hidden><Screen scene={o!.scene} live={false} /></div>}
+              {popIn && <div className={`hd-popw ${popIn}`} key={`pi${step}`}><Screen scene={s.scene} live={live} /></div>}
+            </div>
+            <div className="hd-barel">
+              {o && ko === "bare" && <div className="hd-bare is-fade-out" key={`bo${prev}`} aria-hidden><Screen scene={o.scene} live={false} /></div>}
+              {ks === "bare" && <div className={`hd-bare ${from ? "is-rise-in" : ""}`} key={`bi${step}`}><Screen scene={s.scene} live={live} /></div>}
+            </div>
           </div>
         </div>
       </div>
@@ -552,6 +573,12 @@ export function HeroDeck() {
         if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
       }}
     >
+      {/* vertical motion blur for the feed scroll */}
+      <svg className="hd-svg" aria-hidden focusable="false">
+        <filter id="hd-mblur" x="-5%" y="-40%" width="110%" height="180%">
+          <feGaussianBlur stdDeviation="0 7" />
+        </filter>
+      </svg>
       {CARDS.map((c, i) => {
         let d = i - active;
         if (d > n / 2) d -= n;
