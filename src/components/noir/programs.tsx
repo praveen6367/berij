@@ -28,8 +28,8 @@ const CARD: Record<(typeof ORDER)[number], { photo: string; size: [number, numbe
     place: "Classroom · Kolhapur",
     heading: ["Stock market,", "basic to advanced"],
     line: "In the classroom with your mentors: theory first, then practice in the live market, face to face.",
-    inner: ["#f7f06e", "#d4ef5c"],
-    outer: ["#9be04f", "#3cc04a", "#14843f"],
+    inner: ["#f7f06e", "#63d9f8"],
+    outer: ["#57b4eb", "#446bce", "#0e2097"],
   },
   online: {
     photo: "/media/courses/stock/online-v2.webp",
@@ -39,8 +39,8 @@ const CARD: Record<(typeof ORDER)[number], { photo: string; size: [number, numbe
     place: "Live online · anywhere",
     heading: ["Stock market,", "basic to advanced"],
     line: "The same curriculum and the same mentors, live online, so you can learn from any city.",
-    inner: ["#c4f6e8", "#8ee6d0"],
-    outer: ["#4fd3b0", "#22a98a", "#13705f"],
+    inner: ["#cac7fa", "#9a93ed"],
+    outer: ["#6058de", "#2a1cc1", "#1b0f80"],
   },
   mentorship: {
     photo: "/media/courses/stock/mentorship-v2.webp",
@@ -51,7 +51,7 @@ const CARD: Record<(typeof ORDER)[number], { photo: string; size: [number, numbe
     heading: ["One-to-one", "mentorship"],
     line: "A full year with a personal mentor, with practice built around your goals and your risk.",
     inner: ["#ffe470", "#ffcf4a"],
-    outer: ["#c3e45e", "#5fcb4c", "#1f9a45"],
+    outer: ["#65ccee", "#558cd7", "#1a33b0"],
   },
 };
 

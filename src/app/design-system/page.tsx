@@ -9,23 +9,23 @@ export const metadata: Metadata = {
 };
 
 const GREENS = [
-  ["50", "#EEFBEF"], ["100", "#D6F5D9"], ["200", "#ACEAB3"], ["300", "#77D983"], ["400", "#4BC958"],
-  ["500", "#2FBC3F"], ["600", "#22A033"], ["700", "#1A7F2A"], ["800", "#166424"], ["900", "#13501F"], ["950", "#0A2C11"],
+  ["50", "#eff3fc"], ["100", "#d8e1f8"], ["200", "#b0c2ef"], ["300", "#7e99e2"], ["400", "#5478d5"],
+  ["500", "#2b5ad5"], ["600", "#1d45b7"], ["700", "#163591"], ["800", "#132a72"], ["900", "#11225b"], ["950", "#091232"],
 ] as const;
 
 const NEUTRALS = [
-  { name: "Ink", token: "--bj-ink", hex: "#0C1A10", use: "Headings, dark panels", dark: true },
-  { name: "Forest", token: "--bj-forest", hex: "#10261A", use: "Raised dark surface", dark: true },
-  { name: "Ink 2", token: "--bj-ink-2", hex: "#3A4A3E", use: "Body text", dark: true },
+  { name: "Ink", token: "--bj-ink", hex: "#0c0f1d", use: "Headings, dark panels", dark: true },
+  { name: "Forest", token: "--bj-forest", hex: "#10122b", use: "Raised dark surface", dark: true },
+  { name: "Ink 2", token: "--bj-ink-2", hex: "#3f4351", use: "Body text", dark: true },
   { name: "Ink 3", token: "--bj-ink-3", hex: "#66736A", use: "Captions, meta", dark: true },
   { name: "Paper", token: "--bj-paper", hex: "#F6F4EF", use: "Page background" },
   { name: "Paper 2", token: "--bj-paper-2", hex: "#EEEBE3", use: "Alternate band" },
-  { name: "Mist", token: "--bj-mist", hex: "#E9F0E6", use: "Green-tinted band" },
+  { name: "Mist", token: "--bj-mist", hex: "#e8edf1", use: "Green-tinted band" },
   { name: "White", token: "--bj-white", hex: "#FFFFFF", use: "Cards on paper" },
 ];
 
 const ACCENTS = [
-  { name: "Lime", token: "--bj-lime", hex: "#D7F36B", use: "Highlighter, stickers" },
+  { name: "Lime", token: "--bj-lime", hex: "#71dcfc", use: "Highlighter, stickers" },
   { name: "Amber", token: "--bj-amber", hex: "#F4B53F", use: "Ratings, ₹ callouts" },
   { name: "Sky", token: "--bj-sky", hex: "#A9D3F2", use: "Info, illustration" },
   { name: "Coral", token: "--bj-coral", hex: "#E5533D", use: "Risk notes, errors" },
@@ -84,7 +84,7 @@ export default function DesignSystemPage() {
         </div>
         <div className="ds-cover__ratio" aria-label="Colour usage ratio">
           <span style={{ flex: 60, background: "var(--bj-paper)" }}><b>Paper 60%</b></span>
-          <span style={{ flex: 25, background: "#1c3324", color: "var(--bj-paper)" }}><b>Ink 25%</b></span>
+          <span style={{ flex: 25, background: "#1d2139", color: "var(--bj-paper)" }}><b>Ink 25%</b></span>
           <span style={{ flex: 10, background: "var(--bj-green-500)" }}><b>Green 10%</b></span>
           <span style={{ flex: 5, background: "var(--bj-lime)" }} title="Accents 5%"><b>5%</b></span>
         </div>
@@ -126,7 +126,7 @@ export default function DesignSystemPage() {
               <div>
                 <span className="bj-label">Primary</span>
                 <h3 className="bj-h3">Berij Green</h3>
-                <code>#2FBC3F · --bj-green-500</code>
+                <code>#2b5ad5 · --bj-green-500</code>
               </div>
             </div>
             <div className="ds-hero-swatch__notes">

@@ -12,12 +12,12 @@
 .bjc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px); max-width: 1440px; margin: clamp(36px, 4.4vw, 64px) auto 0; padding: 0 var(--bj-gutter, 24px); perspective: 1400px; }
 
 .bjc {
-  --i1: #f7f06e; --i2: #d4ef5c; --o1: #9be04f; --o2: #3cc04a; --o3: #14843f; --cut: 0px; min-width: 0; position: relative; left: var(--shift, 0px);
+  --i1: #f7f06e; --i2: #63d9f8; --o1: #57b4eb; --o2: #446bce; --o3: #0e2097; --cut: 0px; min-width: 0; position: relative; left: var(--shift, 0px);
   /* the card is clipped to its slanted shape, so its shadow is a drop-shadow that follows it */
-  filter: drop-shadow(0 2px 3px rgba(20, 30, 24, 0.08)) drop-shadow(0 26px 34px rgba(20, 30, 24, 0.2));
+  filter: drop-shadow(0 2px 3px rgba(22, 23, 33, 0.08)) drop-shadow(0 26px 34px rgba(22, 23, 33, 0.2));
   transition: filter 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.bjc:hover { filter: drop-shadow(0 3px 4px rgba(20, 30, 24, 0.1)) drop-shadow(0 38px 46px rgba(20, 30, 24, 0.28)); }
+.bjc:hover { filter: drop-shadow(0 3px 4px rgba(22, 23, 33, 0.1)) drop-shadow(0 38px 46px rgba(22, 23, 33, 0.28)); }
 /* keep content clear of the slanted sides */
 .bjc[data-sl] .bjc__top { padding-left: calc(5.5% + var(--cut) * 0.92); }
 .bjc[data-sr] .bjc__top { padding-right: calc(5.5% + var(--cut) * 0.1); }
@@ -26,7 +26,7 @@
 
 /* the page */
 .bjc__card {
-  --ink: #0b120d; --ink-2: #4a554d; --ink-3: #7c867f;
+  --ink: #0c0d14; --ink-2: #4a554d; --ink-3: #7c867f;
   position: relative; display: block; aspect-ratio: 1 / 1.12; overflow: hidden; isolation: isolate;
   border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none;
   transform: perspective(1100px) rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 9deg)) translateY(calc(var(--bjc-grow) * -8px));
@@ -42,7 +42,7 @@
 .bjc__mark {
   position: relative; width: 38px; height: 38px; flex: none; border-radius: 50%;
   background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 16px -8px rgba(10, 20, 14, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 16px -8px rgba(10, 12, 22, 0.35);
 }
 .bjc__mark::before {
   content: ""; position: absolute; inset: 9px; background: var(--ink);
@@ -55,7 +55,7 @@
 }
 .bjc__place::before, .bjc__place::after {
   content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; border-radius: var(--_r);
-  background: #f3f6f1;
+  background: #f2f5f7;
 }
 .bjc__place::before { left: var(--_kx); right: 40%; transform: skewX(var(--_k)); }
 .bjc__place::after { left: 40%; right: 0; }
@@ -112,7 +112,7 @@
 /* a deep tint in the card's own colour so white type reads */
 .bjc__blur {
   position: absolute; left: 0; right: 0; bottom: 0; height: 66%; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 24%, rgba(8, 18, 12, 0.34)) 44%, color-mix(in srgb, var(--o3) 32%, rgba(6, 14, 9, 0.74)) 100%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 24%, rgba(8, 10, 20, 0.34)) 44%, color-mix(in srgb, var(--o3) 32%, rgba(6, 7, 16, 0.74)) 100%);
 }
 /* film grain over the blur */
 .bjc__blur::after {
@@ -138,7 +138,7 @@
 .bjc__pair .bj-btn + .bj-btn { margin-left: calc(var(--_kx) * -2 + 5px); }
 .bjc__pair .bj-btn { height: 38px; font-size: 13.5px; }
 .bjc__price { flex: 1 1 auto; min-width: 0; justify-content: flex-start; padding: 0 20px 0 16px; }
-.bjc__price .bjc__fee { color: var(--bj-ink, #0b120d); font-size: 15px; }
+.bjc__price .bjc__fee { color: var(--bj-ink, #0c0d14); font-size: 15px; }
 .bjc__enrol { flex: none; padding: 0 16px 0 20px; }
 .bjc__card:hover .bjc__enrol::before, .bjc__card:hover .bjc__enrol::after { background: var(--_bg-h); }
 .bjc__card:hover .bjc__enrol .bj-btn__icon { translate: 3px 0; }
@@ -175,22 +175,22 @@ html[data-theme="dark"] .bjc__card .bjc__place { color: var(--ink); }
 
 
 /* ---- dark theme: dark card, dimmer photo, colours that glow instead of multiply ---- */
-html[data-theme="dark"] .bjc__card { background: #0c110e; }
+html[data-theme="dark"] .bjc__card { background: #0d0e13; }
 html[data-theme="dark"] .bjc__photo img,
 html[data-theme="dark"] .bjc--invert .bjc__photo img { filter: grayscale(1) brightness(0.72) contrast(1.08); }
 html[data-theme="dark"] .bjc__arc { mix-blend-mode: normal; }
 html[data-theme="dark"] .bjc__arc--outer { opacity: 0.92; }
 html[data-theme="dark"] .bjc__arc--inner { opacity: 0.42; mix-blend-mode: screen; }
-html[data-theme="dark"] .bjc__blur { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 18%, rgba(4, 8, 6, 0.5)) 44%, color-mix(in srgb, var(--o3) 22%, rgba(3, 6, 4, 0.86)) 100%); }
+html[data-theme="dark"] .bjc__blur { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--o3) 18%, rgba(4, 4, 9, 0.5)) 44%, color-mix(in srgb, var(--o3) 22%, rgba(3, 4, 7, 0.86)) 100%); }
 /* chips */
-html[data-theme="dark"] .bjc__mark { background: rgba(14, 19, 16, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.6); }
-html[data-theme="dark"] .bjc__mark::before { background: #f2f5f1; }
-html[data-theme="dark"] .bjc__card .bjc__place { color: #e3eae3; }
-html[data-theme="dark"] .bjc__place::before, html[data-theme="dark"] .bjc__place::after { background: #19201b; }
+html[data-theme="dark"] .bjc__mark { background: rgba(15, 16, 21, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .bjc__mark::before { background: #f2f4f6; }
+html[data-theme="dark"] .bjc__card .bjc__place { color: #e6e8ec; }
+html[data-theme="dark"] .bjc__place::before, html[data-theme="dark"] .bjc__place::after { background: #1b1d23; }
 /* footer tabs: dark price tab, green Enrol stays */
-html[data-theme="dark"] .bjc__pair .bj-btn.bjc__price { --_bg: #19201b; --_bg-h: #222a24; --_fg: #f2f5f1; }
-html[data-theme="dark"] .bjc__card .bjc__price .bjc__fee { color: #f2f5f1; }
-html[data-theme="dark"] .bjc__body p { color: rgba(242, 245, 241, 0.74); }
+html[data-theme="dark"] .bjc__pair .bj-btn.bjc__price { --_bg: #1b1d23; --_bg-h: #25272e; --_fg: #f2f4f6; }
+html[data-theme="dark"] .bjc__card .bjc__price .bjc__fee { color: #f2f4f6; }
+html[data-theme="dark"] .bjc__body p { color: rgba(242, 244, 246, 0.74); }
 
 /* no film grain: the photo stays clean and sharp; the soft blur stays only behind the type */
 .bjc__blur::after { content: none; }

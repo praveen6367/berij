@@ -83,7 +83,7 @@
 /* dark: forest ink, paper text */
 .bj-btn--dark  { --_bg: var(--bj-ink); --_bg-h: var(--bj-forest); --_fg: var(--bj-paper); }
 /* ghost: soft green-grey fill, ink text (the quiet partner of a primary) */
-.bj-btn--ghost { --_bg: #e3eadf; --_bg-h: #d6e0d1; --_fg: var(--bj-ink); }
+.bj-btn--ghost { --_bg: #e2e7ec; --_bg-h: #d5dce3; --_fg: var(--bj-ink); }
 /* light: for dark panels */
 .bj-btn--light { --_bg: var(--bj-paper); --_bg-h: #ffffff; --_fg: var(--bj-ink); }
 
@@ -144,7 +144,7 @@
   transition: border-color var(--bj-dur-1), box-shadow var(--bj-dur-1);
 }
 .bj-input::placeholder { color: var(--bj-ink-4); }
-.bj-input:focus { outline: none; border-color: var(--bj-green-500); box-shadow: 0 0 0 4px rgba(47, 188, 63, 0.18); }
+.bj-input:focus { outline: none; border-color: var(--bj-green-500); box-shadow: 0 0 0 4px rgba(43, 90, 213, 0.18); }
 
 /* ---- Divider ---- */
 .bj-rule { height: 1px; border: 0; background: var(--bj-line); margin: 0; }

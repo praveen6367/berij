@@ -4,9 +4,9 @@ import { MeshGradient } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme";
 
-/** the hero's "Mission" palette, now behind the whole homepage */
-const MESH = ["#f5f4ea", "#e0f3b0", "#f3f7e2", "#c4e98a", "#eaf5cf"];
-const MESH_DARK = ["#000000", "#1c3a06", "#020601", "#3c6b0c", "#050d02"];
+/** deep navy and royal blue, behind the whole homepage */
+const MESH = ["#f4f6fb", "#c7d6ff", "#edf1fa", "#a3bcff", "#dbe4fb"];
+const MESH_DARK = ["#000000", "#0b2266", "#01030b", "#1c43b8", "#020a1f"];
 /** how far the gradient drifts over the full page, as a share of the screen height */
 const DRIFT = 0.18;
 

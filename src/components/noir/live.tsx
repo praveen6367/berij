@@ -49,9 +49,9 @@ export function Live() {
         gsap.utils.toArray<HTMLElement>("[data-live-em]").forEach((w) => {
           gsap.fromTo(
             w,
-            { color: "rgba(242,245,241,0.18)" },
+            { color: "rgba(242, 244, 246,0.18)" },
             {
-              color: "#6be27a",
+              color: "#7292eb",
               ease: "none",
               scrollTrigger: {
                 trigger: w,

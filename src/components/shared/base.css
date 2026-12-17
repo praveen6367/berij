@@ -2,21 +2,21 @@
 :root {
   --paper: #f4f2ec;
   --surface: #ebe9e2;
-  --surface-2: #e2e6dd;
-  --mint: #d6ecd3;
-  --mint-2: #b9dcb7;
-  --forest: #0f3a28;
-  --forest-2: #175236;
-  --forest-3: #0a281b;
-  --spark: #2fbf3e;
+  --surface-2: #e0e5e8;
+  --mint: #d6e0ef;
+  --mint-2: #bbc9e1;
+  --forest: #0e0f42;
+  --forest-2: #15195d;
+  --forest-3: #090a2e;
+  --spark: #2d5dd7;
   --marigold: #f1b23a;
-  --ink: #101813;
+  --ink: #11131a;
   --ink-2: #4a544e;
   --ink-3: #8a928d;
-  --cream: #f1f2ea;
-  --cream-2: #b3c0b6;
-  --line: rgba(16, 24, 19, 0.12);
-  --line-light: rgba(241, 242, 234, 0.16);
+  --cream: #ecf2f3;
+  --cream-2: #babcc6;
+  --line: rgba(17, 19, 26, 0.12);
+  --line-light: rgba(236, 242, 243, 0.16);
   --gutter: clamp(16px, 3.2vw, 48px);
   --radius: 24px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,7 +54,7 @@ main { overflow-x: clip; }
 /* ---- badge / buttons ----------------------------------------------------- */
 .badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 14px; line-height: 1; white-space: nowrap; }
 .badge i { width: 8px; height: 8px; border-radius: 3px; background: var(--spark); }
-.badge--dark { background: rgba(241, 242, 234, 0.12); color: var(--cream); }
+.badge--dark { background: rgba(236, 242, 243, 0.12); color: var(--cream); }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
 .btn svg { transition: transform 0.3s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
@@ -64,8 +64,8 @@ main { overflow-x: clip; }
 .btn--line:hover { background: var(--surface); }
 .btn--light { background: var(--cream); color: var(--forest-3); }
 .btn--light:hover { background: #fff; }
-.btn--ghost-light { color: var(--cream); box-shadow: inset 0 0 0 1px rgba(241, 242, 234, 0.35); }
-.btn--ghost-light:hover { background: rgba(241, 242, 234, 0.1); }
+.btn--ghost-light { color: var(--cream); box-shadow: inset 0 0 0 1px rgba(236, 242, 243, 0.35); }
+.btn--ghost-light:hover { background: rgba(236, 242, 243, 0.1); }
 
 /* ---- wordmark ------------------------------------------------------------ */
 .wm { display: inline-flex; align-items: flex-end; gap: 3px; font-family: var(--f-display); font-weight: 600; font-size: 22px; letter-spacing: -0.04em; line-height: 1; }
@@ -74,7 +74,7 @@ main { overflow-x: clip; }
 /* ---- nav (Marco capsule) --------------------------------------------------- */
 .nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 var(--gutter); transition: transform 0.5s var(--ease); pointer-events: none; }
 .nav.is-hidden { transform: translateY(calc(-100% - 30px)); }
-.nav__pill { pointer-events: auto; width: 100%; max-width: 1080px; display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 8px 0 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(16, 24, 19, 0.04), 0 10px 30px -12px rgba(16, 24, 19, 0.18); }
+.nav__pill { pointer-events: auto; width: 100%; max-width: 1080px; display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 8px 0 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(17, 19, 26, 0.04), 0 10px 30px -12px rgba(17, 19, 26, 0.18); }
 .nav__brand { display: inline-flex; }
 .nav__links { display: flex; gap: 4px; margin: 0 auto; }
 .nav__links a { padding: 8px 12px; border-radius: 10px; font-size: 15px; color: var(--ink-2); transition: background 0.25s, color 0.25s; }

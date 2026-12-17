@@ -4,10 +4,10 @@
    linked; a spotlight walks through them and the card names it.
    ===================================================================== */
 .bjs { position: relative; padding: var(--bj-sec, 120px) var(--bj-gutter, 24px); font-family: var(--bj-font-body); max-width: 1264px; margin: 0 auto; }
-.bjs-head h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -0.04em; color: #0b120d; }
+.bjs-head h2 { margin: 0; font-family: var(--bj-font-display), sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -0.04em; color: #0c0d14; }
 .bjs-head h2 .bj-em {
   display: inline-block; padding: 0.14em 0.06em 0.22em; margin: -0.14em -0.06em -0.22em;
-  background: linear-gradient(100deg, #1a7f2a 0%, #2fbc3f 22%, #6bb51c 45%, #1a7f2a 62%, #2fbc3f 82%, #1a7f2a 100%) 0 50% / 250% 100%;
+  background: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%) 0 50% / 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   animation: bj-em-flow 7s linear infinite;
 }
@@ -19,7 +19,7 @@
 
 /* the card */
 .bjs-card { position: absolute; left: 0; top: 0; z-index: 2; color: #fff; }
-.bjs-card__bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 24px 40px rgba(20, 110, 40, 0.16)); }
+.bjs-card__bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 24px 40px rgba(16, 40, 126, 0.16)); }
 .bjs-card__in { position: relative; height: 100%; box-sizing: border-box; padding: 52px 40px 44px 54px; display: flex; flex-direction: column; justify-content: space-between; }
 .bjs-badge { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 16px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
 .bjs-badge svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
@@ -30,10 +30,10 @@
 .bjs-talk {
   position: absolute; left: 0; height: 92px; box-sizing: border-box; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 22px 0 32px;
-  border: 1.5px dashed rgba(26, 127, 42, 0.32); border-radius: 22px; background: #fff;
+  border: 1.5px dashed rgba(22, 53, 145, 0.32); border-radius: 22px; background: #fff;
 }
-.bjs-talk p { margin: 0; font-size: 15px; line-height: 1.45; color: #2b342e; }
-.bjs-talk p a { color: #1a7f2a; font-weight: 600; text-decoration: none; }
+.bjs-talk p { margin: 0; font-size: 15px; line-height: 1.45; color: #2f3039; }
+.bjs-talk p a { color: #163591; font-weight: 600; text-decoration: none; }
 .bjs-talk p a:hover { text-decoration: underline; }
 
 /* the wall */
@@ -45,20 +45,20 @@
 }
 .bjs-tile {
   position: absolute; display: grid; place-items: center; border-radius: 26px; background: #fff;
-  box-shadow: inset 0 0 0 1px #edf1ea;
+  box-shadow: inset 0 0 0 1px #ecf0f2;
 }
 .bjs-tile > svg { width: 34px; height: 34px; fill: #cbd2cc; animation: bjs-float 8s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes bjs-float { 50% { translate: 0 -3px; } }
 
 /* Berij's own: full colour and linked; the spotlit one lifts */
 .bjs-tile.is-ours {
-  z-index: 2; box-shadow: inset 0 0 0 1px #e6ece2, 0 12px 26px -20px rgba(12, 40, 20, 0.35);
+  z-index: 2; box-shadow: inset 0 0 0 1px #e5eaee, 0 12px 26px -20px rgba(11, 17, 45, 0.35);
   transition: translate 700ms cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 600ms;
 }
 .bjs-tile.is-ours a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; }
 .bjs-tile.is-ours a svg { width: 38px; height: 38px; transition: scale 600ms cubic-bezier(0.3, 1.4, 0.5, 1); }
-.bjs-tile.is-ours a:focus-visible { outline: 2px solid #2fbc3f; outline-offset: 4px; }
-.bjs-tile.is-lit { translate: 0 -8px; box-shadow: inset 0 0 0 1px #e6ece2, 0 26px 40px -22px color-mix(in srgb, var(--c) 70%, transparent); }
+.bjs-tile.is-ours a:focus-visible { outline: 2px solid #2b5ad5; outline-offset: 4px; }
+.bjs-tile.is-lit { translate: 0 -8px; box-shadow: inset 0 0 0 1px #e5eaee, 0 26px 40px -22px color-mix(in srgb, var(--c) 70%, transparent); }
 .bjs-tile.is-lit a svg { scale: 1.1; }
 
 /* the channel in the spotlight, named inside the card */
@@ -72,20 +72,20 @@
 @keyframes bjs-now { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
 
 /* ---- dark ---- */
-html[data-theme="dark"] .bjs-head h2 { color: #eef5ee; }
+html[data-theme="dark"] .bjs-head h2 { color: #eff2f6; }
 html[data-theme="dark"] .bjs-head > p { color: #a7b3aa; }
-html[data-theme="dark"] .bjs-talk { background: #0f1a13; border-color: rgba(155, 224, 79, 0.3); }
-html[data-theme="dark"] .bjs-talk p { color: #d3ddd5; }
-html[data-theme="dark"] .bjs-talk p a { color: #9be04f; }
-html[data-theme="dark"] .bjs-tile { background: #121d16; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
-html[data-theme="dark"] .bjs-tile > svg { fill: #3a473e; }
-html[data-theme="dark"] .bjs-tile.is-ours { background: #f4faf2; }
+html[data-theme="dark"] .bjs-talk { background: #10111d; border-color: rgba(87, 180, 235, 0.3); }
+html[data-theme="dark"] .bjs-talk p { color: #d7d9e0; }
+html[data-theme="dark"] .bjs-talk p a { color: #57b4eb; }
+html[data-theme="dark"] .bjs-tile { background: #141520; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .bjs-tile > svg { fill: #3f424d; }
+html[data-theme="dark"] .bjs-tile.is-ours { background: #f3f7fb; }
 
 /* ---- phones and small tablets: card, box, then the wall as a wrap ---- */
 @media (max-width: 860px) {
   .bjs-wrap { height: auto; }
   .bjs-stage { position: static; width: auto; height: auto; transform: none; display: flex; flex-direction: column; gap: 16px; }
-  .bjs-card { position: relative; width: auto !important; height: auto !important; border-radius: 26px; background: linear-gradient(135deg, #1a8a3a, #2fbc3f); }
+  .bjs-card { position: relative; width: auto !important; height: auto !important; border-radius: 26px; background: linear-gradient(135deg, #152e9e, #2b5ad5); }
   .bjs-card__bg { display: none; }
   .bjs-card__in { width: auto !important; gap: 22px; padding: 30px 26px; }
   .bjs-card__in p { font-size: 17px; }

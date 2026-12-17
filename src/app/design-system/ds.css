@@ -15,7 +15,7 @@
 .ds-cover__in { position: relative; max-width: 1080px; display: grid; gap: 28px; justify-items: start; }
 .ds-cover__lead { color: rgba(246, 244, 239, 0.72); max-width: 560px; }
 .ds-cover__glow { position: absolute; inset: auto -10% -40% auto; width: 70vw; height: 70vw; border-radius: 50%;
-  background: radial-gradient(circle, rgba(47, 188, 63, 0.35), rgba(47, 188, 63, 0) 62%); pointer-events: none; }
+  background: radial-gradient(circle, rgba(43, 90, 213, 0.35), rgba(43, 90, 213, 0) 62%); pointer-events: none; }
 .ds-cover__ratio { position: relative; display: flex; height: 64px; border-radius: var(--bj-r-md); overflow: hidden; box-shadow: 0 0 0 1px var(--bj-line-inv); }
 .ds-cover__ratio span { display: flex; align-items: flex-end; padding: 10px 14px; color: var(--bj-ink); font-size: 12px; }
 .ds-cover__ratio b { font-weight: 600; white-space: nowrap; }
@@ -39,7 +39,7 @@
 /* colour */
 .ds-hero-swatch { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
 .ds-hero-swatch__chip { position: relative; overflow: hidden; background: var(--bj-green-500); border-radius: var(--bj-r-xl); padding: 36px; min-height: 260px; display: flex; align-items: flex-end; }
-.ds-hero-swatch__chip code { color: rgba(12, 26, 16, 0.7); font-size: 13px; }
+.ds-hero-swatch__chip code { color: rgba(12, 15, 29, 0.7); font-size: 13px; }
 .ds-hero-swatch__chip .bj-h3 { font-size: 40px; margin: 6px 0 4px; }
 .ds-hero-swatch__spark { position: absolute; right: 28px; top: 20px; width: 120px; height: 160px; color: var(--bj-ink); opacity: 0.12; }
 .ds-hero-swatch__notes { background: var(--bj-white); border: 1px solid var(--bj-line); border-radius: var(--bj-r-xl); padding: 32px; display: grid; align-content: center; gap: 16px; }

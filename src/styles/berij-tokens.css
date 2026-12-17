@@ -6,37 +6,37 @@
    ========================================================================== */
 
 :root {
-  /* ---- Brand green (anchored on the logo spark #2FBC3F = green-500) ---- */
-  --bj-green-50:  #eefbef;
-  --bj-green-100: #d6f5d9;
-  --bj-green-200: #aceab3;
-  --bj-green-300: #77d983;
-  --bj-green-400: #4bc958;
-  --bj-green-500: #2fbc3f; /* PRIMARY — logo green */
-  --bj-green-600: #22a033;
-  --bj-green-700: #1a7f2a; /* green text on light (AA 4.6:1 on paper) */
-  --bj-green-800: #166424;
-  --bj-green-900: #13501f;
-  --bj-green-950: #0a2c11;
+  /* ---- Brand green (anchored on the logo spark #2b5ad5 = green-500) ---- */
+  --bj-green-50:  #eff3fc;
+  --bj-green-100: #d8e1f8;
+  --bj-green-200: #b0c2ef;
+  --bj-green-300: #7e99e2;
+  --bj-green-400: #5478d5;
+  --bj-green-500: #2b5ad5; /* PRIMARY — logo green */
+  --bj-green-600: #1d45b7;
+  --bj-green-700: #163591; /* green text on light (AA 4.6:1 on paper) */
+  --bj-green-800: #132a72;
+  --bj-green-900: #11225b;
+  --bj-green-950: #091232;
 
   /* ---- Forest ink (near-black with a green undertone) ---- */
-  --bj-ink:    #0c1a10; /* headings, primary text, inverse surfaces */
-  --bj-ink-2:  #3a4a3e; /* body text */
+  --bj-ink:    #0c0f1d; /* headings, primary text, inverse surfaces */
+  --bj-ink-2:  #3f4351; /* body text */
   --bj-ink-3:  #66736a; /* captions, meta (AA 4.5:1 on paper) */
   --bj-ink-4:  #a3ada6; /* disabled, placeholders */
-  --bj-forest: #10261a; /* raised inverse surface */
+  --bj-forest: #10122b; /* raised inverse surface */
 
   /* ---- Neutrals (warm paper, not pure white) ---- */
   --bj-paper:   #f6f4ef; /* page canvas */
   --bj-paper-2: #eeebe3; /* sunken / alternate band */
-  --bj-mist:    #e9f0e6; /* green-tinted band */
+  --bj-mist:    #e8edf1; /* green-tinted band */
   --bj-white:   #ffffff; /* cards on paper */
-  --bj-line:    rgba(12, 26, 16, 0.10);
-  --bj-line-2:  rgba(12, 26, 16, 0.18);
+  --bj-line:    rgba(12, 15, 29, 0.10);
+  --bj-line-2:  rgba(12, 15, 29, 0.18);
   --bj-line-inv: rgba(246, 244, 239, 0.14);
 
   /* ---- Accents — use sparingly, as "stickers" and highlights ---- */
-  --bj-lime:  #d7f36b; /* highlighter behind a word, badges */
+  --bj-lime:  #71dcfc; /* highlighter behind a word, badges */
   --bj-amber: #f4b53f; /* ratings, ₹ price callouts */
   --bj-sky:   #a9d3f2; /* info, secondary illustration */
   --bj-coral: #e5533d; /* risk notes, errors */
@@ -99,10 +99,10 @@
   --bj-r-pill: 999px;
 
   /* ---- Elevation (green-tinted, soft) ---- */
-  --bj-shadow-1: 0 1px 2px rgba(12, 26, 16, 0.06), 0 1px 1px rgba(12, 26, 16, 0.04);
-  --bj-shadow-2: 0 8px 24px -10px rgba(12, 40, 20, 0.18), 0 2px 6px rgba(12, 26, 16, 0.05);
-  --bj-shadow-3: 0 30px 60px -24px rgba(12, 40, 20, 0.28), 0 8px 18px -8px rgba(12, 26, 16, 0.10);
-  --bj-glow:     0 0 0 1px rgba(47, 188, 63, 0.35), 0 12px 32px -8px rgba(47, 188, 63, 0.45);
+  --bj-shadow-1: 0 1px 2px rgba(12, 15, 29, 0.06), 0 1px 1px rgba(12, 15, 29, 0.04);
+  --bj-shadow-2: 0 8px 24px -10px rgba(11, 17, 45, 0.18), 0 2px 6px rgba(12, 15, 29, 0.05);
+  --bj-shadow-3: 0 30px 60px -24px rgba(11, 17, 45, 0.28), 0 8px 18px -8px rgba(12, 15, 29, 0.10);
+  --bj-glow:     0 0 0 1px rgba(43, 90, 213, 0.35), 0 12px 32px -8px rgba(43, 90, 213, 0.45);
 
   /* ---- Motion ---- */
   --bj-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);

@@ -139,8 +139,8 @@ function Result({ value, invested, pts }: { value: number; invested: number; pts
     <div className="bp-calc__out" aria-live="polite">
       <div className="bp-calc__big"><small>Estimated value</small>{inr(shown)}</div>
       <div className="bp-legend">
-        <span><i style={{ background: "#d7f36b" }} />Invested <b>{inr(invested)}</b></span>
-        <span><i style={{ background: "#2fbc3f" }} />Estimated gain <b>{inr(gain)}</b></span>
+        <span><i style={{ background: "#71dcfc" }} />Invested <b>{inr(invested)}</b></span>
+        <span><i style={{ background: "#2b5ad5" }} />Estimated gain <b>{inr(gain)}</b></span>
       </div>
       <Bars pts={pts} />
       <p className="bp-calc__note">An illustration at a constant rate, not a forecast. Real returns vary and can be negative. Mutual fund investments are subject to market risks.</p>

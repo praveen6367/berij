@@ -27,28 +27,29 @@ html[data-theme="dark"] .vm .bjd .vm-depth__pin { background: transparent; }
 /* ---- header: no bar while it floats over the hero ---- */
 html .bj-header:not(.is-scrolled):not(.is-open) { background: transparent; box-shadow: none; }
 
-/* ---- hero: full screen, no box, copy centred ---- */
+/* ---- hero: the message near the top, the card deck below it ---- */
 html .vm .bj-hero.bj-hero--static {
-  height: calc(100svh - var(--bj-ann-pad, 0px)); min-height: 560px;
-  padding: 0;
+  height: auto; min-height: calc(100svh - var(--bj-ann-pad, 0px));
+  padding: calc(var(--bj-header-h) + clamp(20px, 5vh, 56px)) 0 clamp(56px, 9vh, 110px);
+  overflow-x: clip;
 }
-.bj-hero--static .bj-hero__panel { height: 100%; border-radius: 0; overflow: visible; }
+.bj-hero--static .bj-hero__panel { height: auto; border-radius: 0; overflow: visible; }
 .bj-hero--static .bj-hero__panel::after { content: none; }
 html .vm .bj-hero--static .bj-slide,
 html[data-theme="dark"] .vm .bj-hero--static .bj-slide {
-  position: absolute; inset: 0; display: block;
+  position: relative; inset: auto; display: block;
   background: transparent; clip-path: none; visibility: visible; overflow: visible; transition: none;
 }
 html .vm .bj-hero--static .bj-slide__copy {
-  position: absolute; left: 50%; right: auto; top: var(--bj-header-h); bottom: 6vh;
-  width: min(920px, calc(100% - 40px)); padding: 0; translate: -50% 0;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  gap: 22px; text-align: center;
+  position: relative; left: auto; right: auto; top: auto; bottom: auto; translate: none;
+  width: min(880px, calc(100% - 40px)); margin: 0 auto; padding: 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 20px; text-align: center;
 }
 .bj-hero--static .bj-slide__title { max-width: 14em; margin-inline: auto; }
 .bj-hero--static .bj-slide__sub { max-width: 600px; margin-inline: auto; }
-.bj-hero--static .bj-slide__cta { justify-content: center; }
+.bj-hero--static .bj-slide__cta { justify-content: center; margin-top: 4px; }
 @media (max-width: 760px) {
-  html .vm .bj-hero--static .bj-slide__copy { gap: 14px; bottom: 4vh; }
+  html .vm .bj-hero--static .bj-slide__copy { gap: 14px; }
   .bj-hero--static .bj-slide__secondary { display: inline-flex; }
 }

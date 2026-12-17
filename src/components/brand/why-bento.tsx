@@ -121,7 +121,7 @@ function useLiveChart(ref: React.RefObject<HTMLCanvasElement | null>) {
         const L = pts[pts.length - 1]; ctx.lineTo(L[0], L[1]);
       };
       const area = ctx.createLinearGradient(0, top, 0, bot);
-      area.addColorStop(0, dark ? "rgba(126,217,87,0.14)" : "rgba(31,157,71,0.1)"); area.addColorStop(1, "rgba(31,157,71,0)");
+      area.addColorStop(0, dark ? "rgba(95, 162, 228,0.14)" : "rgba(26, 51, 179,0.1)"); area.addColorStop(1, "rgba(26, 51, 179,0)");
       curve(); ctx.lineTo(pts[pts.length - 1][0], bot); ctx.lineTo(pts[0][0], bot); ctx.closePath(); ctx.fillStyle = area; ctx.fill();
       const stroke = ctx.createLinearGradient(0, 0, w, 0);
       stroke.addColorStop(0, `rgba(${ink},0)`); stroke.addColorStop(0.3, `rgba(${ink},0.55)`); stroke.addColorStop(1, `rgba(${ink},0.95)`);
@@ -131,12 +131,12 @@ function useLiveChart(ref: React.RefObject<HTMLCanvasElement | null>) {
       // last value: accent dot, slow ring, faint level rail
       const [lx, ly] = pts[pts.length - 1];
       if (reveal > 0.98) {
-        ctx.strokeStyle = dark ? "rgba(126,217,87,0.25)" : "rgba(31,157,71,0.25)"; ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = dark ? "rgba(95, 162, 228,0.25)" : "rgba(26, 51, 179,0.25)"; ctx.setLineDash([2, 4]);
         ctx.beginPath(); ctx.moveTo(0, Math.round(ly) + 0.5); ctx.lineTo(w, Math.round(ly) + 0.5); ctx.stroke(); ctx.setLineDash([]);
         const pulse = (now % 2400) / 2400;
-        ctx.strokeStyle = `rgba(31,157,71,${0.5 * (1 - pulse)})`; ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(26, 51, 179,${0.5 * (1 - pulse)})`; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(lx, ly, 3 + pulse * 10, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = dark ? "#7ed957" : "#1f9d47"; ctx.beginPath(); ctx.arc(lx, ly, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = dark ? "#5fa2e4" : "#1a33b3"; ctx.beginPath(); ctx.arc(lx, ly, 2.8, 0, Math.PI * 2); ctx.fill();
       }
 
       // gliding crosshair: snaps to the curve under the pointer
@@ -147,7 +147,7 @@ function useLiveChart(ref: React.RefObject<HTMLCanvasElement | null>) {
         const vg = ctx.createLinearGradient(0, 0, 0, h);
         vg.addColorStop(0, `rgba(${ink},0)`); vg.addColorStop(0.5, `rgba(${ink},0.3)`); vg.addColorStop(1, `rgba(${ink},0)`);
         ctx.strokeStyle = vg; ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, h); ctx.stroke();
-        ctx.fillStyle = dark ? "#0e1410" : "#fff"; ctx.strokeStyle = `rgba(${ink},0.9)`; ctx.lineWidth = 1.2;
+        ctx.fillStyle = dark ? "#0f1016" : "#fff"; ctx.strokeStyle = `rgba(${ink},0.9)`; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(hx, Y, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
 

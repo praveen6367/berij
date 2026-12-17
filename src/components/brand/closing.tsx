@@ -13,8 +13,8 @@ import { BrandLogo } from "./brand";
 gsap.registerPlugin(ScrollTrigger);
 
 /** a moving mesh in Berij greens, pale at the top so the headline reads */
-const MESH = ["#eef5e6", "#2fbc3f", "#cdee6c", "#138a3a", "#f2f7ea"];
-const MESH_DARK = ["#000000", "#06240f", "#010603", "#145a22", "#020d05"];
+const MESH = ["#e7f1f7", "#2b5ad5", "#72d5f7", "#0d249e", "#ebf4f8"];
+const MESH_DARK = ["#000000", "#050b29", "#010107", "#112567", "#01040f"];
 
 /** a polygon with rounded corners, as a path */
 function roundPoly(pts: [number, number][], r: number) {

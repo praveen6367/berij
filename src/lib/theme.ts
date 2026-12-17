@@ -8,7 +8,7 @@ import { THEME_KEY } from "./theme-key";
 
 /** Current theme, kept in sync with html[data-theme] (set by the toggle). */
 export function useTheme(): Theme {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => {
     const root = document.documentElement;
     const read = () => setTheme(root.dataset.theme === "dark" ? "dark" : "light");

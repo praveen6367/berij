@@ -92,13 +92,13 @@ export function SocialWall() {
             <svg className="bjs-card__bg" viewBox={`0 0 ${CW} ${CH}`} aria-hidden>
               <defs>
                 <linearGradient id="bjs-card-g" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#1a8a3a" />
-                  <stop offset="0.6" stopColor="#22a845" />
-                  <stop offset="1" stopColor="#2fbc3f" />
+                  <stop offset="0" stopColor="#152e9e" />
+                  <stop offset="0.6" stopColor="#1c3cc0" />
+                  <stop offset="1" stopColor="#2b5ad5" />
                 </linearGradient>
                 <radialGradient id="bjs-card-glow" cx="0.85" cy="0" r="0.7">
-                  <stop offset="0" stopColor="#d7f36b" stopOpacity="0.45" />
-                  <stop offset="1" stopColor="#d7f36b" stopOpacity="0" />
+                  <stop offset="0" stopColor="#71dcfc" stopOpacity="0.45" />
+                  <stop offset="1" stopColor="#71dcfc" stopOpacity="0" />
                 </radialGradient>
               </defs>
               <path d={CARD} fill="url(#bjs-card-g)" />

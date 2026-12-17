@@ -6,7 +6,7 @@ import { socials } from "@/content/berij";
 import { MARKS } from "@/content/social-icons";
 
 type Key = (typeof socials)[number]["key"];
-const COLOR: Record<Key, string> = { telegram: "#229ed9", youtube: "#ff0033", instagram: "#e1306c", linkedin: "#0a66c2", facebook: "#0866ff", whatsapp: "#25d366" };
+const COLOR: Record<Key, string> = { telegram: "#229ed9", youtube: "#ff0033", instagram: "#e1306c", linkedin: "#0a66c2", facebook: "#0866ff", whatsapp: "#2942e5" };
 const S = (k: Key) => socials.find((s) => s.key === k)!;
 
 /** Illustrative previews only: shapes, not real posts. */

@@ -80,20 +80,20 @@ function Growth({ title = "A monthly SIP, illustrated" }: { title?: string }) {
       <svg viewBox="0 0 260 150" className="ba-growth__svg">
         {bars.map((b, i) => (
           <g key={i} className="ba-grow" style={{ "--i": i } as React.CSSProperties}>
-            <rect x={10 + i * 25} y={140 - b.inv} width="15" height={b.inv} rx="3" fill="#d7f36b" />
-            <rect x={10 + i * 25} y={140 - b.inv - b.gain} width="15" height={b.gain} rx="3" fill="#2fbc3f" />
+            <rect x={10 + i * 25} y={140 - b.inv} width="15" height={b.inv} rx="3" fill="#71dcfc" />
+            <rect x={10 + i * 25} y={140 - b.inv - b.gain} width="15" height={b.gain} rx="3" fill="#2b5ad5" />
           </g>
         ))}
         <path className="ba-draw" d="M17 128 C80 120 140 104 180 80 S235 22 252 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" pathLength={1} />
       </svg>
       <div className="ba-growth__slider"><i /><b /></div>
-      <div className="ba-legend"><span><i style={{ background: "#d7f36b" }} />Invested</span><span><i style={{ background: "#2fbc3f" }} />Growth</span></div>
+      <div className="ba-legend"><span><i style={{ background: "#71dcfc" }} />Invested</span><span><i style={{ background: "#2b5ad5" }} />Growth</span></div>
     </div>
   );
 }
 
 function Donut() {
-  const segs = [{ a: 50, c: "#2fbc3f", l: "Equity" }, { a: 30, c: "#d7f36b", l: "Debt" }, { a: 20, c: "#9be04f", l: "Hybrid" }];
+  const segs = [{ a: 50, c: "#2b5ad5", l: "Equity" }, { a: 30, c: "#71dcfc", l: "Debt" }, { a: 20, c: "#57b4eb", l: "Hybrid" }];
   let off = 0;
   return (
     <div className="ba-glass ba-donut ba-float">
@@ -116,9 +116,9 @@ function Shield() {
     <div className="ba-shield">
       <span className="ba-orbit__glow" />
       <svg viewBox="0 0 200 220" className="ba-shield__svg">
-        <defs><linearGradient id="ba-sh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#4bc958" /><stop offset="1" stopColor="#0d3a1a" /></linearGradient></defs>
+        <defs><linearGradient id="ba-sh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#5478d5" /><stop offset="1" stopColor="#0b1542" /></linearGradient></defs>
         <path d="M100 10 180 40V104C180 156 146 190 100 210 54 190 20 156 20 104V40Z" fill="url(#ba-sh)" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
-        <path className="ba-draw" d="m66 108 24 24 46-52" fill="none" stroke="#d7f36b" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+        <path className="ba-draw" d="m66 108 24 24 46-52" fill="none" stroke="#71dcfc" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
       </svg>
       <Chip icon="person" className="ba-at" style={{ "--x": "0%", "--y": "18%", "--dl": "-1s" } as React.CSSProperties}>Life cover</Chip>
       <Chip icon="shield" className="ba-at" style={{ "--rx": "0%", "--y": "6%", "--dl": "-3s" } as React.CSSProperties}>Health cover</Chip>
@@ -133,12 +133,12 @@ function Stairs() {
       <div className="ba-growth__head"><b>Private → listed</b><span>Risks first</span></div>
       <svg viewBox="0 0 260 160" className="ba-growth__svg">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect key={i} className="ba-grow" x={14 + i * 40} y={150 - 20 - i * 20} width="30" height={20 + i * 20} rx="5" fill={i < 4 ? "rgba(215,243,107,.85)" : "#2fbc3f"} style={{ "--i": i } as React.CSSProperties} />
+          <rect key={i} className="ba-grow" x={14 + i * 40} y={150 - 20 - i * 20} width="30" height={20 + i * 20} rx="5" fill={i < 4 ? "rgba(113, 220, 252,.85)" : "#2b5ad5"} style={{ "--i": i } as React.CSSProperties} />
         ))}
         <line x1="174" x2="174" y1="10" y2="150" stroke="rgba(255,255,255,.4)" strokeDasharray="4 5" />
         <path className="ba-draw" d="M29 118 L69 100 L109 86 L149 58 L189 44 L229 18" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
       </svg>
-      <div className="ba-legend"><span><i style={{ background: "#d7f36b" }} />Unlisted</span><span><i style={{ background: "#2fbc3f" }} />After listing</span></div>
+      <div className="ba-legend"><span><i style={{ background: "#71dcfc" }} />Unlisted</span><span><i style={{ background: "#2b5ad5" }} />After listing</span></div>
     </div>
   );
 }
@@ -160,7 +160,7 @@ function LiveScreen() {
 
 function SocialCloud() {
   const pos = [[50, 6], [88, 28], [88, 70], [50, 92], [12, 70], [12, 28]];
-  const color: Record<string, string> = { telegram: "#229ed9", youtube: "#ff0033", instagram: "#d6249f", linkedin: "#0a66c2", facebook: "#0866ff", whatsapp: "#25d366" };
+  const color: Record<string, string> = { telegram: "#229ed9", youtube: "#ff0033", instagram: "#d6249f", linkedin: "#0a66c2", facebook: "#0866ff", whatsapp: "#2942e5" };
   return (
     <div className="ba-cloud">
       <span className="ba-orbit__glow" />

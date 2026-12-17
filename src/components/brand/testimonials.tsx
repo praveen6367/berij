@@ -8,7 +8,7 @@ import { roundedPath } from "@/components/noir/programs";
 
 const HOLD = 7000;
 /** the hero's dark-slide mesh */
-const MESH = ["#000000", "#06240f", "#010603", "#145a22", "#020d05"];
+const MESH = ["#000000", "#050b29", "#010107", "#112567", "#01040f"];
 
 /* the panel lives on a 1080 × 560 frame; its top edge sits at y = TOP and it runs off the section's bottom */
 const VW = 1080, VH = 560, TOP = 70;
@@ -26,7 +26,7 @@ const SEAT = (i: number, n: number) => 20 + SLANT + 110 + (i * (VW - 40 - SLANT 
 
 /** stand-in portraits (Unsplash), one per reviewer, matched by first name; see public/media/reviews/CREDITS.md */
 const photo = (name: string) => `/media/reviews/${name.split(" ")[0].toLowerCase()}.webp`;
-const TONES = ["#d7f36b", "#3cc04a", "#9be04f", "#e6f9a0", "#2fbc3f", "#b9e86a"];
+const TONES = ["#71dcfc", "#446bce", "#57b4eb", "#a4eafe", "#2b5ad5", "#71c8f1"];
 
 /** Google reviews: a panel in the course-card shape rises from the bottom edge; reviewers sit evenly along its top. */
 export function Testimonials() {

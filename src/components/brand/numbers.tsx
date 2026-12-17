@@ -106,9 +106,9 @@ export function Numbers() {
           <svg className="bjn-art" viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden>
             <defs>
               <radialGradient id="bjn-core" cx="0.62" cy="0.5" r="0.62">
-                <stop offset="0" stopColor="#e9f8e3" />
-                <stop offset="0.55" stopColor="#a9e09c" />
-                <stop offset="1" stopColor="#4cbf5b" />
+                <stop offset="0" stopColor="#e4effa" />
+                <stop offset="0.55" stopColor="#a1c0e7" />
+                <stop offset="1" stopColor="#5675cb" />
               </radialGradient>
               <clipPath id="bjn-half"><rect x="0" y="0" width={geo.cx} height={geo.h} /></clipPath>
             </defs>

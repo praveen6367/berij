@@ -4,7 +4,7 @@ import type { IconKey } from "@/content/site";
  * Small animated illustrations for card tops, one per topic. 200 × 120, brand greens,
  * drawn in SVG. They play once when the card reveals and keep a gentle loop on hover.
  */
-const C = { ink: "#0b120d", g: "#2fbc3f", g2: "#1a7f2a", lime: "#d7f36b", mint: "#cdeabb", pale: "#eef7e8" };
+const C = { ink: "#0c0d14", g: "#2b5ad5", g2: "#163591", lime: "#71dcfc", mint: "#bfd9ee", pale: "#e9f2f9" };
 
 function Candles({ x = 0, y = 0, n = 9, w = 9, gap = 6, h = 60, seed = 3 }: { x?: number; y?: number; n?: number; w?: number; gap?: number; h?: number; seed?: number }) {
   const rng = { s: seed };
@@ -129,7 +129,7 @@ const ART: Record<IconKey, React.ReactNode> = {
       <path d="M24 100h152l-8 8H32Z" fill={C.g2} />
       <circle className="ma-pop" cx="100" cy="50" r="16" fill={C.g} />
       <path d="m95 42 13 8-13 8Z" fill="#fff" />
-      <rect x="48" y="80" width="104" height="4" rx="2" fill="#2a3a2e" />
+      <rect x="48" y="80" width="104" height="4" rx="2" fill="#2e313f" />
       <rect className="ma-track" x="48" y="80" width="104" height="4" rx="2" fill={C.lime} />
     </>
   ),
@@ -199,8 +199,8 @@ export function MiniArt({ k }: { k: IconKey }) {
     <svg className="ma" viewBox="0 0 200 120" aria-hidden>
       <defs>
         <linearGradient id="ma-gr" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#2fbc3f" stopOpacity=".35" />
-          <stop offset="1" stopColor="#2fbc3f" stopOpacity="0" />
+          <stop offset="0" stopColor="#2b5ad5" stopOpacity=".35" />
+          <stop offset="1" stopColor="#2b5ad5" stopOpacity="0" />
         </linearGradient>
       </defs>
       {ART[k]}

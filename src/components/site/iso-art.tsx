@@ -17,10 +17,10 @@ const add = (a: P, b: P, k = 1): P => [a[0] + b[0] * k, a[1] + b[1] * k];
 
 const FACES: Record<Tone, [string, string, string, string, string, string]> = {
   //         top from, top to,  left from, left to,  right from, right to
-  green: ["#a6ec8e", "#4fcf5f", "#3fc94f", "#27a338", "#1b8a2c", "#0f5c1f"],
-  lime: ["#fbffe0", "#e2f78a", "#d9f36e", "#bede4c", "#aac83c", "#7f9a24"],
-  white: ["#ffffff", "#f1f6ee", "#f3f7f1", "#dfe9dc", "#cddbcb", "#aebfac"],
-  ink: ["#2e6a3c", "#163d22", "#16391f", "#0d2614", "#0b2011", "#04100a"],
+  green: ["#93c1f3", "#587bda", "#496fd5", "#224aba", "#16399e", "#0b2069"],
+  lime: ["#e3faff", "#8fe5fe", "#74defb", "#54c6e9", "#46b4d5", "#208db0"],
+  white: ["#ffffff", "#eff4f7", "#f2f5f8", "#dfe5eb", "#d0d6de", "#b3bac5"],
+  ink: ["#2e3e77", "#151d45", "#161e40", "#0d122b", "#0b0f24", "#040512"],
 };
 
 function Defs() {
@@ -40,7 +40,7 @@ function Defs() {
         );
       })}
       <radialGradient id={`${g}-shadow`}><stop offset="0" stopColor="#000" stopOpacity="0.45" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
-      <radialGradient id={`${g}-glow`}><stop offset="0" stopColor="#9be04f" stopOpacity="0.55" /><stop offset="1" stopColor="#9be04f" stopOpacity="0" /></radialGradient>
+      <radialGradient id={`${g}-glow`}><stop offset="0" stopColor="#57b4eb" stopOpacity="0.55" /><stop offset="1" stopColor="#57b4eb" stopOpacity="0" /></radialGradient>
     </defs>
   );
 }
@@ -281,7 +281,7 @@ function Scene({ kind }: { kind: IsoKind }) {
             <g>
               {[0, 1, 2].map((r) => [0, 1, 2].map((c) => {
                 const x = 200 - 42 + c * 24 + r * 18, y = 262 - 16 + c * 12 - r * 9 + 14;
-                return <polygon key={`${r}${c}`} points={pts([[x, y - 6], [x + 12, y], [x, y + 6], [x - 12, y]])} fill={r === 0 && c === 2 ? "#d7f36b" : "#cfe5c9"} />;
+                return <polygon key={`${r}${c}`} points={pts([[x, y - 6], [x + 12, y], [x, y + 6], [x - 12, y]])} fill={r === 0 && c === 2 ? "#71dcfc" : "#ccd9e9"} />;
               }))}
             </g>
           </Box>
@@ -305,8 +305,8 @@ function Scene({ kind }: { kind: IsoKind }) {
         <>
           <Podium />
           <Box x={200} y={232} s={74} h={74} tone="green" />
-          <ellipse cx="237" cy="288" rx="18" ry="24" transform="rotate(-27 237 288) skewX(-10)" fill="#d7f36b" />
-          <ellipse cx="237" cy="288" rx="7" ry="9" transform="rotate(-27 237 288) skewX(-10)" fill="#0f5c1f" />
+          <ellipse cx="237" cy="288" rx="18" ry="24" transform="rotate(-27 237 288) skewX(-10)" fill="#71dcfc" />
+          <ellipse cx="237" cy="288" rx="7" ry="9" transform="rotate(-27 237 288) skewX(-10)" fill="#0b2069" />
           <g className="iso-float" style={{ "--f": 0 } as React.CSSProperties}><Pin x={300} y={110} s={0.75} /></g>
           <g className="iso-float" style={{ "--f": 1 } as React.CSSProperties}><Ball x={96} y={150} r={13} tone="lime" /></g>
         </>

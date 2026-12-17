@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { MeshGradient } from "@paper-design/shaders-react";
 
 /** the hero's dark-slide mesh */
-const MESH = ["#000000", "#06240f", "#010603", "#145a22", "#020d05"];
+const MESH = ["#000000", "#050b29", "#010107", "#112567", "#01040f"];
 
 export type Crumb = { href: string; label: string };
 export type HeroAction = { href: string; label: string; external?: boolean };

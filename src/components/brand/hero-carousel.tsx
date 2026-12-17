@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ArrowIcon } from "./brand";
+import { HeroDeck } from "./hero-deck";
 
 /**
- * Homepage hero: one static, full-screen message over the page-wide gradient
- * (see components/noir/page-mesh.tsx). The header floats over it.
+ * Homepage hero: the message over the page-wide gradient (page-mesh.tsx), then the
+ * overlapped card deck (hero-deck.tsx). The header floats over it.
  */
 export function Hero() {
   const [ready, setReady] = useState(false); // waits for the intro loader
@@ -63,6 +64,7 @@ export function Hero() {
             </div>
           </div>
         </div>
+        <HeroDeck />
       </div>
 
       {/* anchor the course tiles grow from (see programs.tsx) — just under the hero */}
