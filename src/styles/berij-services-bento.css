@@ -296,3 +296,16 @@ html:not([data-theme="dark"]) .sb-go--solid { color: #fff; }
   .sb-draw, .sb-arrow__p { stroke-dashoffset: 0; }
   .sb-arrow__h, .sb-area { opacity: 1; }
 }
+
+/* highlighted words: the hero's flowing blue gradient, in both themes */
+.sb-head .bj-em {
+  background: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+html[data-theme="dark"] .sb-head .bj-em {
+  background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%);
+}
+@keyframes bj-em-flow { to { background-position: -250% 50%; } }
+@media (prefers-reduced-motion: reduce) { .sb-head .bj-em { animation: none; } }
