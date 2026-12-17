@@ -607,3 +607,28 @@ html[data-theme="dark"] .vm a.bj-mega__pv.is-art { color: #eef5ee; }
 .bj-mega__links a { transition: background-color 250ms, padding 350ms cubic-bezier(0.2, 0.9, 0.2, 1); }
 .bj-mega__links:not(.is-wide) a.is-act { padding-left: 20px; }
 .bj-mega__pv-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ==========================================================================
+   Centred hero: no cut-out art, the copy block sits in the middle of the box
+   ========================================================================== */
+.bj-slide__copy {
+  left: 50%; right: auto; top: 0; bottom: 84px;
+  width: min(880px, calc(100% - 48px)); translate: -50% 0;
+  align-items: center; text-align: center;
+}
+.bj-slide__title { max-width: 15em; margin-inline: auto; }
+.bj-slide__sub { max-width: 600px; margin-inline: auto; }
+.bj-slide__cta { justify-content: center; }
+.bj-hero__controls { justify-content: center; gap: 28px; }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .bj-hero { height: calc(100svh - var(--bj-ann-pad, 0px)); min-height: 560px; }
+  .bj-hero__panel { height: 100%; }
+  .bj-slide { position: absolute; inset: 0; }
+  .bj-slide.is-active { position: absolute; }
+  .bj-slide__copy {
+    position: absolute; left: 50%; top: 0; bottom: 76px;
+    width: 100%; padding: 0 22px; justify-content: center;
+  }
+  .bj-slide__secondary { display: inline-flex; }
+  .bj-hero__controls { justify-content: space-between; }
+}

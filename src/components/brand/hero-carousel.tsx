@@ -1,24 +1,18 @@
 "use client";
 
 import { MeshGradient } from "@paper-design/shaders-react";
-import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme";
 import { ArrowIcon } from "./brand";
 
 type Slide = {
   id: string;
   label: string;
-  image: string;
-  alt: string;
   tone: "light" | "dark";
   /** moving mesh-gradient palette behind the art */
   mesh: string[];
   /** the same mesh for dark mode */
   meshDark: string[];
-  /** cut-out size in px (transparent WebP, trimmed to the art) */
-  w: number;
-  h: number;
   title: React.ReactNode;
   sub: string;
   primary: { label: string; href: string };
@@ -29,13 +23,9 @@ const SLIDES: Slide[] = [
   {
     id: "learn",
     label: "Learn",
-    image: "/media/hero/learn-cut.webp",
-    alt: "A smiling learner in front of a green Berij graphic",
     tone: "light",
     mesh: ["#f6f4ef", "#cdeabb", "#f4f7e4", "#a6dc88", "#e6f3d6"],
     meshDark: ["#000000", "#06240f", "#010603", "#145a22", "#020d05"],
-    w: 1197,
-    h: 1179,
     title: (
       <>
         Trade with <span className="bj-em">knowledge,</span> not noise.
@@ -48,13 +38,9 @@ const SLIDES: Slide[] = [
   {
     id: "invest",
     label: "Mission",
-    image: "/media/hero/mission-cut.webp",
-    alt: "A learner celebrating in front of a laptop showing a rising chart",
     tone: "light",
     mesh: ["#f5f4ea", "#e0f3b0", "#f3f7e2", "#c4e98a", "#eaf5cf"],
     meshDark: ["#000000", "#1c3a06", "#020601", "#3c6b0c", "#050d02"],
-    w: 1465,
-    h: 941,
     title: (
       <>
         A financially aware, <span className="bj-em">fraud-resilient</span> India.
@@ -68,7 +54,7 @@ const SLIDES: Slide[] = [
 
 const DURATION = 7000;
 
-/** Hero banner carousel (design system v1): full-bleed banner art + live HTML copy. */
+/** Hero banner carousel: a moving mesh background with the copy centred. */
 export function HeroCarousel() {
   const theme = useTheme();
   const [index, setIndex] = useState(0);
@@ -194,20 +180,6 @@ export function HeroCarousel() {
                   style={{ width: "100%", height: "100%" }}
                 />
               </div>
-              <HeroCracks />
-              <div className="bj-slide__art">
-                <div className="bj-slide__float">
-                  <Image
-                    src={s.image}
-                    alt={s.alt}
-                    width={s.w}
-                    height={s.h}
-                    priority={i === 0}
-                    loading="eager"
-                    unoptimized
-                  />
-                </div>
-              </div>
               <div className="bj-slide__copy">
                 <Title className="bj-slide__title bj-slide__in" style={{ "--d": "0ms" } as React.CSSProperties}>
                   {s.title}
@@ -288,60 +260,5 @@ export function HeroCarousel() {
       {/* anchor the course tiles grow from (see programs.tsx) — just under the hero */}
       <span data-hero-cta className="bj-hero__anchor" aria-hidden />
     </section>
-  );
-}
-
-/**
- * The "coming apart" moment: after load, gaps in the page colour draw across the hero
- * box one after another and split it — artwork included — into separate pieces with
- * softly rounded corners. Sits above the art and below the copy; kept clear of the
- * text column on the left.
- * Coordinates live in a 1600×900 box stretched to the panel; strokes keep their width.
- * Rounding: the gap layer is blurred and re-thresholded, which fills the sharp wedge
- * between two meeting gaps, so every piece gets a ~4px rounded corner.
- */
-const CRACKS = [
-  "M784 -24 L784 300",     // top, straight down
-  "M784 300 L528 924",     // down-left to the bottom, past the text column
-  "M784 300 L1062 382",    // across to the right junction
-  "M1062 382 L1196 -24",   // up-right to the top
-  "M1062 382 L1286 924",   // down-right to the bottom
-  "M1624 468 L1199 714",   // in from the right edge
-  "M578 802 L724 924",     // small piece at the bottom
-];
-
-/* phones: no pieces — one horizontal gap separates the image part from the text part */
-const CRACKS_TALL = ["M-24 40 L424 40"];
-
-function CrackLayer({ id, cracks, vb, frame, className }: { id: string; cracks: string[]; vb: [number, number]; frame: string; className: string }) {
-  return (
-    <svg className={`bj-cracks ${className}`} viewBox={`0 0 ${vb[0]} ${vb[1]}`} preserveAspectRatio="none" aria-hidden focusable="false">
-      <defs>
-        <filter id={id} x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b" />
-          <feComponentTransfer in="b" result="t">
-            <feFuncA type="linear" slope="14" intercept="-6.2" />
-          </feComponentTransfer>
-          <feFlood className="bj-cracks__flood" result="c" />
-          <feComposite in="c" in2="t" operator="in" />
-        </filter>
-      </defs>
-      <g filter={`url(#${id})`}>
-        <path className="bj-cracks__frame" d={frame} />
-        {cracks.map((d, i) => (
-          <path key={i} className="bj-cracks__gap" d={d} pathLength={1} style={{ ["--i" as string]: i }} />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-function HeroCracks() {
-  const id = useId().replace(/:/g, "");
-  return (
-    <>
-      <CrackLayer id={`bjcw${id}`} className="bj-cracks--wide" cracks={CRACKS} vb={[1600, 900]} frame="M0 0 H1600 V900 H0 Z" />
-      <CrackLayer id={`bjct${id}`} className="bj-cracks--tall" cracks={CRACKS_TALL} vb={[400, 80]} frame="M0 0 V80 M400 0 V80" />
-    </>
   );
 }
