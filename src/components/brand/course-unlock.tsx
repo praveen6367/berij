@@ -43,10 +43,6 @@ function Seal() {
   );
 }
 
-function Info() {
-  return <svg className="cu-info" viewBox="0 0 16 16" aria-hidden><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v3.8M8 5v.2" /></svg>;
-}
-
 function Card({ c, p, slot, onPick }: { c: Course; p: Program; slot: "left" | "centre" | "right"; onPick: () => void }) {
   const on = slot === "centre";
   const rows: [string, string][] = [
@@ -54,7 +50,6 @@ function Card({ c, p, slot, onPick }: { c: Course; p: Program; slot: "left" | "c
     ["Live practice", months(p.practical)],
     ["Format", c.format],
     ["Mentor", c.mentor],
-    ["Curriculum", c.curriculum],
   ];
   return (
     <article
@@ -72,16 +67,14 @@ function Card({ c, p, slot, onPick }: { c: Course; p: Program; slot: "left" | "c
         </div>
         <div className="cu-journey" style={{ "--t": p.theory / (p.theory + p.practical) } as React.CSSProperties} aria-label={`${months(p.theory)} of theory, then ${months(p.practical)} of live market practice`}>
           <span className="cu-journey__bar"><i className="cu-journey__t" /><i className="cu-journey__p" /></span>
-          <span className="cu-journey__keys"><span>{months(p.theory)} theory</span><span>{months(p.practical)} live practice</span></span>
         </div>
       </div>
 
       <ul className="cu-rows">
         {rows.map(([k, v], i) => (
           <li key={k} className="cu-row" style={{ "--i": i } as React.CSSProperties}>
-            <span className="cu-row__k">{k}<Info /></span>
+            <span className="cu-row__k">{k}</span>
             <span className="cu-row__v">{v}</span>
-            <svg className="cu-row__lock" viewBox="0 0 12 14" aria-hidden><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" /><rect x="2" y="6" width="8" height="6.5" rx="1.6" /></svg>
           </li>
         ))}
       </ul>
@@ -98,7 +91,6 @@ function Card({ c, p, slot, onPick }: { c: Course; p: Program; slot: "left" | "c
             <button type="button" className="cu-btn cu-btn--unlock" onClick={(e) => { e.stopPropagation(); onPick(); }}>
               Choose {c.tab === "Mentorship" ? "mentorship" : `${c.tab.toLowerCase()} course`}
             </button>
-            <span className="cu-note">Hover to peek · choose to see it all</span>
           </>
         )}
       </div>
@@ -138,7 +130,6 @@ export function CourseUnlock() {
           <Card key={m.key} c={m} p={programs.find((x) => x.key === m.key)!} slot={slotOf(m.key)} onPick={() => setPicked(m.key)} />
         ))}
       </div>
-      <p className="cu-risk">The market carries risk. We teach you to respect it.</p>
     </section>
   );
 }
