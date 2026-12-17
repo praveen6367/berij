@@ -6,6 +6,7 @@ import { VideoReviews } from "@/components/brand/video-reviews";
 import { Hero } from "@/components/brand/hero-carousel";
 import { MarketTape } from "@/components/brand/market-tape";
 import { ServicesBento } from "@/components/brand/services-bento";
+import { StatsStrip } from "@/components/brand/stats-strip";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
 import { Programs } from "./programs";
@@ -50,6 +51,7 @@ export function Home() {
       <main>
         <Hero />
         <MarketTape />
+        <StatsStrip />
         <ServicesBento />
         <BerijStory />
         <Programs />
