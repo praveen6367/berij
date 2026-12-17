@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Homepage: one moving mesh gradient behind every section (page-mesh.tsx),
+   a full-screen static hero, and a header that floats over it.
+   Loaded last on the homepage so it wins over the per-section files.
+   ========================================================================== */
+
+/* ---- the fixed background layer ---- */
+.bj-pagebg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bj-pagebg__layer { position: absolute; left: 0; right: 0; top: 0; height: 122vh; will-change: transform; }
+.bj-pagebg__layer canvas { display: block; }
+.vm > main { position: relative; z-index: 1; }
+
+/* ---- sections that painted the page colour now let the gradient through ---- */
+html .vm section.bj-hero,
+html .vm section.bjs,
+html .vm section.bjn,
+html .vm section.bjv,
+html[data-theme="dark"] .vm section.bj-hero,
+html[data-theme="dark"] .vm section.bjs,
+html[data-theme="dark"] .vm section.bjn,
+html[data-theme="dark"] .vm section.bjv { background: transparent; }
+html .vm section.bjw,
+html[data-theme="dark"] .vm section.bjw { background: none; }
+html .vm .bjd .vm-depth__pin,
+html[data-theme="dark"] .vm .bjd .vm-depth__pin { background: transparent; }
+
+/* ---- header: no bar while it floats over the hero ---- */
+html .bj-header:not(.is-scrolled):not(.is-open) { background: transparent; box-shadow: none; }
+
+/* ---- hero: full screen, no box, copy centred ---- */
+html .vm .bj-hero.bj-hero--static {
+  height: calc(100svh - var(--bj-ann-pad, 0px)); min-height: 560px;
+  padding: 0;
+}
+.bj-hero--static .bj-hero__panel { height: 100%; border-radius: 0; overflow: visible; }
+.bj-hero--static .bj-hero__panel::after { content: none; }
+html .vm .bj-hero--static .bj-slide,
+html[data-theme="dark"] .vm .bj-hero--static .bj-slide {
+  position: absolute; inset: 0; display: block;
+  background: transparent; clip-path: none; visibility: visible; overflow: visible; transition: none;
+}
+html .vm .bj-hero--static .bj-slide__copy {
+  position: absolute; left: 50%; right: auto; top: var(--bj-header-h); bottom: 6vh;
+  width: min(920px, calc(100% - 40px)); padding: 0; translate: -50% 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 22px; text-align: center;
+}
+.bj-hero--static .bj-slide__title { max-width: 14em; margin-inline: auto; }
+.bj-hero--static .bj-slide__sub { max-width: 600px; margin-inline: auto; }
+.bj-hero--static .bj-slide__cta { justify-content: center; }
+@media (max-width: 760px) {
+  html .vm .bj-hero--static .bj-slide__copy { gap: 14px; bottom: 4vh; }
+  .bj-hero--static .bj-slide__secondary { display: inline-flex; }
+}

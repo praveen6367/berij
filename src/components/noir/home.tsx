@@ -3,7 +3,8 @@ import { SmoothScroll } from "./smooth-scroll";
 import { IntroLoader } from "./intro-loader";
 import { SiteHeader } from "@/components/brand/site-header";
 import { VideoReviews } from "@/components/brand/video-reviews";
-import { HeroCarousel } from "@/components/brand/hero-carousel";
+import { Hero } from "@/components/brand/hero-carousel";
+import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
 import { Programs } from "./programs";
 import { DepthStatement } from "./depth-statement";
@@ -30,6 +31,7 @@ import "@/styles/berij-testimonials.css";
 import "@/styles/berij-faq.css";
 import "@/styles/berij-social.css";
 import "@/styles/berij-closing.css";
+import "@/styles/berij-page-bg.css";
 
 
 /**
@@ -43,8 +45,9 @@ export function Home() {
       <SmoothScroll />
       <IntroLoader />
       <SiteHeader />
+      <PageMesh />
       <main>
-        <HeroCarousel />
+        <Hero />
         <BerijStory />
         <Programs />
         <WhyBento />
