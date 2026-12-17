@@ -76,11 +76,6 @@ export function MarketTape() {
       <div className="bjm-tape">
         <div ref={box} className="tradingview-widget-container" />
       </div>
-      <p className="bjm-note">
-        Market data by{" "}
-        <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>
-        . Prices may be delayed. For learning only, not a recommendation.
-      </p>
     </section>
   );
 }
