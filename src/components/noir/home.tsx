@@ -4,6 +4,7 @@ import { IntroLoader } from "./intro-loader";
 import { SiteHeader } from "@/components/brand/site-header";
 import { VideoReviews } from "@/components/brand/video-reviews";
 import { Hero } from "@/components/brand/hero-carousel";
+import { MarketTape } from "@/components/brand/market-tape";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
 import { Programs } from "./programs";
@@ -48,6 +49,7 @@ export function Home() {
       <PageMesh />
       <main>
         <Hero />
+        <MarketTape />
         <BerijStory />
         <Programs />
         <WhyBento />
