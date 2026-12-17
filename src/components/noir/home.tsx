@@ -8,6 +8,7 @@ import { MarketTape } from "@/components/brand/market-tape";
 import { ServicesBento } from "@/components/brand/services-bento";
 import { StatsStrip } from "@/components/brand/stats-strip";
 import { CourseUnlock } from "@/components/brand/course-unlock";
+import { TelegramBanner } from "@/components/brand/telegram-banner";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
 import { DepthStatement } from "./depth-statement";
@@ -54,6 +55,7 @@ export function Home() {
         <StatsStrip />
         <ServicesBento />
         <CourseUnlock />
+        <TelegramBanner />
         <BerijStory />
         <WhyBento />
         <DepthStatement />
