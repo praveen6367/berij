@@ -6,7 +6,7 @@ import { TopicAccordion } from "@/components/site/topic-accordion";
 import { Band, Head } from "@/components/site/blocks";
 import { CourseCompare } from "@/components/site/course-compare";
 import { PathSteps } from "@/components/site/motion";
-import { Programs } from "@/components/noir/programs";
+import { CourseUnlock } from "@/components/brand/course-unlock";
 import { FaqList } from "@/components/brand/faq-list";
 import { COURSES, TOPICS } from "@/content/site";
 import { faq } from "@/content/berij";
@@ -29,7 +29,7 @@ export default function CoursesPage() {
         art={<CoursesBento />}
       />
 
-      <Programs />
+      <div id="programs"><CourseUnlock /></div>
 
       <Band tone="tint" id="compare">
         <Head title="Side by" accent="side." lede="Everything that differs between the three, in one place. Not sure? Answer two questions and we'll point to one." />

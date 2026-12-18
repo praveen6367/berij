@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Band, Checks, Head, RiskNote } from "@/components/site/blocks";
 import { MediaSplit } from "@/components/site/motion";
 import { GoalRouter, PlanSteps } from "@/components/site/services-pieces";
-import { ServiceBento } from "@/components/site/service-bento";
+import { ServicesBento } from "@/components/brand/services-bento";
 import { FaqList } from "@/components/brand/faq-list";
 import { disclaimer } from "@/content/berij";
 
@@ -32,9 +32,8 @@ export default function ServicesPage() {
         side={<GoalRouter />}
       />
 
-      <Band id="all">
-        <Head title="Everything under" accent="one roof." lede="From learning the market to investing and protecting what you build." />
-        <ServiceBento />
+      <div id="all"><ServicesBento /></div>
+      <Band>
         <RiskNote>{disclaimer}</RiskNote>
       </Band>
 

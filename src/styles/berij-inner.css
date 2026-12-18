@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Inner pages in the homepage's design family (loaded last by PageShell).
+   - the same moving mesh behind the whole page (PageMesh), no painted bands
+   - an open, centred page header like the homepage hero: no box, no
+     illustration, the header floating over it
+   - centred section headings with the hero's flowing blue phrase
+   - cards and panels in the homepage's glass: charcoal-navy in dark,
+     white in light, a thin edge, one quiet blue accent
+   ========================================================================== */
+
+/* ---- page background ---- */
+html .vm.bp,
+html[data-theme="dark"] .vm.bp { background: transparent; }
+html .vm.bp .bp-band,
+html[data-theme="dark"] .vm.bp .bp-band { background: transparent; }
+html .vm.bp .bjfaq, html .vm.bp .bjq,
+html[data-theme="dark"] .vm.bp .bjfaq, html[data-theme="dark"] .vm.bp .bjq { background: transparent; }
+
+/* ---- header floats over the page header, as on the homepage ---- */
+html body:has(.bp-hero) .bj-header:not(.is-scrolled):not(.is-open) { background: transparent; box-shadow: none; }
+
+/* ---- page header: open and centred ---- */
+html .vm .bp-hero {
+  margin: 0; border-radius: 0; background: transparent; color: inherit;
+  min-height: 0; justify-content: center;
+  padding: calc(var(--bj-header-h) + var(--bj-ann-pad, 0px) + clamp(56px, 9vw, 120px)) 0 clamp(48px, 6vw, 88px);
+}
+.vm .bp-hero__mesh, .vm .bp-hero::after { display: none; }
+/* illustrations and portraits leave the header; it carries words only */
+.vm .bp-hero__art { display: none; }
+.vm .bp-hero:not(:has(.bp-hero__side)) .bp-hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.vm .bp-hero:not(:has(.bp-hero__side)) .bp-hero__copy { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 880px; }
+.vm .bp-hero:not(:has(.bp-hero__side)) .bp-hero__lede { margin-inline: auto; max-width: 600px; }
+.vm .bp-hero:not(:has(.bp-hero__side)) .bp-hero__actions { justify-content: center; }
+.vm .bp-hero .bp-hero__inner { align-items: center; }
+.vm .bp-hero h1 { font-size: clamp(36px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.05em; color: #eef2ff; }
+.vm .bp-hero__lede { font-size: clamp(15.5px, 1.2vw, 17.5px); color: rgba(214, 226, 255, 0.72); }
+.vm .bp-crumbs { color: rgba(214, 226, 255, 0.55); }
+.vm .bp-crumbs a { color: rgba(214, 226, 255, 0.72); }
+.vm .bp-crumbs a:hover { color: #9fc2ff; }
+.vm .bp-crumbs b { color: #eef2ff; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.vm .bp-facts { background: rgba(10, 15, 32, 0.55); box-shadow: inset 0 0 0 1px rgba(140, 170, 255, 0.14); }
+
+/* ---- section headings: centred, as on the homepage ---- */
+.vm .bp-head { max-width: 760px; margin-inline: auto; text-align: center; }
+.vm .bp-head p { margin-inline: auto; }
+.vm .bp-head h2 { font-size: clamp(32px, 4.2vw, 58px); letter-spacing: -0.045em; line-height: 1.04; }
+html[data-theme="dark"] .vm .bp-head h2 { color: #eef2ff; }
+html[data-theme="dark"] .vm .bp-head p { color: rgba(214, 226, 255, 0.7); }
+.vm .bp-head::before { display: none !important; }
+
+/* ---- the flowing blue phrase, identical to the homepage ---- */
+.vm.bp .bj-em {
+  background: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+html[data-theme="dark"] .vm.bp .bj-em,
+.vm.bp .bp-hero .bj-em {
+  background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%);
+}
+
+/* ---- glass surfaces (dark) ---- */
+html[data-theme="dark"] .vm.bp :is(.bp-card, .bp-steps li, .bp-course:not(.bp-course--feature), .bp-post:not(.bp-post--lead), .bp-mentor,
+  .bp-calc__in, .bp-contact, .bp-form, .bp-channel, .bp-compare, .bp-callout, .bp-policies a, .bp-acc__stage, .bp-formcard),
+html[data-theme="dark"] .vm.bp .bp-band--tint .bp-card {
+  background: linear-gradient(180deg, #0e1222 0%, #0a0d18 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 30px 60px -42px rgba(0, 0, 0, 0.9);
+}
+html[data-theme="dark"] .vm.bp :is(.bp-card p, .bp-steps p, .bp-course p, .bp-post p, .bp-mentor p, .bp-prose p, .bp-prose li) { color: rgba(214, 222, 240, 0.66); }
+html[data-theme="dark"] .vm.bp .bp-checks li { background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+
+/* ---- glass surfaces (light) ---- */
+html:not([data-theme="dark"]) .vm.bp :is(.bp-card, .bp-steps li, .bp-course:not(.bp-course--feature), .bp-post:not(.bp-post--lead), .bp-mentor,
+  .bp-calc__in, .bp-contact, .bp-form, .bp-channel, .bp-compare, .bp-callout, .bp-policies a, .bp-acc__stage, .bp-formcard),
+html:not([data-theme="dark"]) .vm.bp .bp-band--tint .bp-card {
+  background: linear-gradient(180deg, #ffffff, #f8f9fc);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(15, 25, 60, 0.08), 0 30px 60px -44px rgba(15, 25, 80, 0.35);
+}
+
+/* ---- light mode page header (the mesh is pale there) ---- */
+html:not([data-theme="dark"]) .vm .bp-hero h1 { color: #0c1430; }
+html:not([data-theme="dark"]) .vm .bp-hero__lede { color: #4a5578; }
+html:not([data-theme="dark"]) .vm .bp-crumbs { color: #6b7594; }
+html:not([data-theme="dark"]) .vm .bp-crumbs a { color: #4a5578; }
+html:not([data-theme="dark"]) .vm .bp-crumbs b { color: #0c1430; background: rgba(15, 25, 60, 0.05); box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.1); }
+html:not([data-theme="dark"]) .vm.bp .bp-hero .bj-em { background-image: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%); }
+html:not([data-theme="dark"]) .vm .bp-facts { background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.1); }
+html:not([data-theme="dark"]) .vm .bp-facts dt { color: #6b7594; }
+html:not([data-theme="dark"]) .vm .bp-facts dd { color: #0c1430; }
+html:not([data-theme="dark"]) .vm .bp-head h2 { color: #0c1430; }
+html:not([data-theme="dark"]) .vm .bp-head p { color: #4a5578; }
+
+@media (max-width: 760px) {
+  html .vm .bp-hero { padding-top: calc(var(--bj-header-h) + var(--bj-ann-pad, 0px) + 40px); }
+}
+
+/* ---- About: principles accordion — room for its copy, homepage glass ---- */
+.vm .pr { height: 480px; }
+.vm .pr-col.is-open .pr-b { max-height: 160px; }
+html[data-theme="dark"] .vm .pr-col { background: linear-gradient(180deg, #0e1222, #0a0d18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+html[data-theme="dark"] .vm .pr-col.is-open { background: linear-gradient(180deg, #16224a, #0c1330); box-shadow: inset 0 1px 0 rgba(170, 196, 255, 0.14), 0 0 0 1px rgba(130, 160, 255, 0.14); }
+html:not([data-theme="dark"]) .vm .pr-col { background: #fff; box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.08); }
+html:not([data-theme="dark"]) .vm .pr-col:not(.is-open):hover { background: #f3f6fc; }
+html:not([data-theme="dark"]) .vm .pr-col.is-open { background: linear-gradient(180deg, #16224a, #0c1330); }
