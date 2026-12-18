@@ -1,7 +1,7 @@
 import type { IconKey } from "@/content/site";
 
 /** Line icons for menus and cards, 24 × 24, drawn with the current colour. */
-export const ICON_PATHS: Record<IconKey, React.ReactNode> = {
+const PATHS: Record<IconKey, React.ReactNode> = {
   class: <><path d="M3 7.5 12 4l9 3.5-9 3.5-9-3.5Z" /><path d="M7 9.3V14c0 1.4 2.2 3 5 3s5-1.6 5-3V9.3" /><path d="M21 7.5V13" /></>,
   screen: <><rect x="3" y="4.5" width="18" height="12" rx="2.5" /><path d="M9 20h6M12 16.5V20" /><path d="m10.5 8.5 4 2-4 2v-4Z" /></>,
   person: <><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" /></>,
@@ -23,7 +23,7 @@ export const ICON_PATHS: Record<IconKey, React.ReactNode> = {
 export function Icon({ k, className = "" }: { k: IconKey; className?: string }) {
   return (
     <svg className={`bp-icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {ICON_PATHS[k]}
+      {PATHS[k]}
     </svg>
   );
 }
