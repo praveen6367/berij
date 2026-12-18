@@ -35,7 +35,12 @@ export function TelegramBanner() {
   return (
     <section ref={root} className={`tg ${inView ? "is-in" : ""}`} aria-labelledby="tg-title">
       <div className="tg-card">
-        <div className="tg-art" aria-hidden />
+        <div className="tg-art" aria-hidden>
+          <picture>
+            <source media="(max-width: 820px)" srcSet="/media/community/telegram-phone.webp" />
+            <img src="/media/community/telegram-banner.webp" alt="" width={2000} height={767} loading="lazy" decoding="async" />
+          </picture>
+        </div>
         <div className="tg-copy">
           <span className="tg-label">
             <svg viewBox="0 0 24 24" aria-hidden><path d={mark.d} /></svg>
