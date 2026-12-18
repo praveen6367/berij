@@ -102,3 +102,33 @@ html[data-theme="dark"] .vm .pr-col.is-open { background: linear-gradient(180deg
 html:not([data-theme="dark"]) .vm .pr-col { background: #fff; box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.08); }
 html:not([data-theme="dark"]) .vm .pr-col:not(.is-open):hover { background: #f3f6fc; }
 html:not([data-theme="dark"]) .vm .pr-col.is-open { background: linear-gradient(180deg, #16224a, #0c1330); }
+
+/* ---- filters and tabs sit under a centred heading, so they centre too ---- */
+.vm .bp-filter { justify-content: center; }
+.vm .bp-tabs { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; }
+
+/* ---- Help: the search card no longer tucks into a boxed header ---- */
+html .vm .bp-hero.bp-hero--help { min-height: 0; padding-bottom: clamp(28px, 3vw, 40px); }
+.vm .bp-hc { margin-top: 0; }
+
+/* ---- header side panels (goal router, reading path, calculators, forms) were
+   built on a dark header; they stay a dark navy card in light mode too ---- */
+html:not([data-theme="dark"]) .vm .bp-hero__side > :first-child {
+  background: linear-gradient(180deg, #16224a 0%, #0b1330 100%);
+  box-shadow: inset 0 1px 0 rgba(170, 196, 255, 0.16), 0 0 0 1px rgba(15, 25, 60, 0.1), 0 40px 70px -40px rgba(15, 30, 110, 0.5);
+  color: #eef2ff;
+}
+/* the contact form card is already a light card in light mode: give its heading dark text */
+html:not([data-theme="dark"]) .vm .bp-formcard__head b { color: #0c1430; }
+html:not([data-theme="dark"]) .vm .bp-formcard__head span { color: #6b7594; }
+
+/* ---- former black bands: their content is written for a dark ground, so in
+   light mode they become an inset dark navy panel (like the Telegram card) ---- */
+html:not([data-theme="dark"]) .vm.bp .bp-band--ink {
+  margin-inline: clamp(12px, 2vw, 28px); border-radius: clamp(24px, 2.6vw, 36px);
+  background: radial-gradient(90% 70% at 50% 0%, rgba(60, 100, 230, 0.28), transparent 70%), linear-gradient(180deg, #0d1736 0%, #070b1d 100%);
+  color: #eff2f6;
+}
+html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bp-head h2 { color: #eef2ff; }
+html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bp-head p { color: rgba(214, 226, 255, 0.7); }
+html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bj-em { background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%); }
