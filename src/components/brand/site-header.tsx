@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MENU, ANNOUNCEMENT, ANN_KEY, type MenuGroup } from "@/content/site";
 import { IsoArt } from "@/components/site/iso-art";
-import { ArrowIcon, BrandLogo } from "./brand";
+import { ArrowIcon, BrandLogo, BrandSpark } from "./brand";
 import { ThemeToggle } from "./theme-toggle";
 import "@/styles/berij-mega.css";
 
@@ -73,7 +73,9 @@ export function SiteHeader() {
           <BrandLogo height={40} priority className="bj-header__logo bj-header__logo--ink" />
           <BrandLogo tone="white" height={40} className="bj-header__logo bj-header__logo--white" />
           {/* landing point for the intro loader's spark (sits over the logo's spark) */}
-          <span data-logo-spark className="bj-header__spark" aria-hidden />
+          <span data-logo-spark className="bj-header__spark" aria-hidden>
+            <BrandSpark className="bj-header__spark-svg" />
+          </span>
         </Link>
 
         <ul ref={links} className="bj-header__links" onMouseLeave={hide}>

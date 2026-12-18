@@ -135,10 +135,7 @@ export function ProMembership() {
                       <span className="bjpro-ic" aria-hidden>
                         <PerkIcon kind={perk.key} />
                       </span>
-                      <span className="bjpro-pill-txt">
-                        <b>{perk.label}</b>
-                        <span>{perk.meta}</span>
-                      </span>
+                      <span className="bjpro-label">{perk.label}</span>
                     </span>
                   ))}
                 </div>
@@ -153,10 +150,7 @@ export function ProMembership() {
                       <span className="bjpro-ic" aria-hidden>
                         <PerkIcon kind={perk.key} />
                       </span>
-                      <span className="bjpro-pill-txt">
-                        <b>{perk.label}</b>
-                        <span>{perk.meta}</span>
-                      </span>
+                      <span className="bjpro-label">{perk.label}</span>
                     </span>
                   ))}
                 </div>

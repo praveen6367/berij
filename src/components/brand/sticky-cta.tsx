@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { ArrowIcon } from "./brand";
 import "@/styles/berij-sticky-cta.css";
 
-const DISMISS_KEY = "berij-sticky-dismissed";
-
 /**
  * Compact bottom-docked trapezoid consultation bar featuring Sushant & Rutuja's
  * cutouts rising above the top edge and Berij's .bj-btn--sm CTA.
@@ -15,12 +13,6 @@ export function StickyCta() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(DISMISS_KEY) === "1") return;
-    } catch {
-      /* ignore storage errors */
-    }
-
     const onScroll = () => {
       setShown(window.scrollY > 480);
     };
@@ -32,14 +24,7 @@ export function StickyCta() {
     };
   }, []);
 
-  const dismiss = () => {
-    setDismissed(true);
-    try {
-      sessionStorage.setItem(DISMISS_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  };
+  const dismiss = () => setDismissed(true);
 
   if (dismissed) return null;
 
