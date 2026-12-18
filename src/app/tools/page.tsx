@@ -10,7 +10,7 @@ import { contact } from "@/content/berij";
 
 export const metadata: Metadata = {
   title: "Investment calculators | Berij Financial Services",
-  description: "Free SIP, lumpsum and position-size calculators to make the numbers behind investing and trading concrete.",
+  description: "Free SIP, step-up SIP, lumpsum, SWP, fund returns, retirement, FIRE, child education, emergency fund, EMI and position-size calculators.",
 };
 
 export default function ToolsPage() {
@@ -20,12 +20,12 @@ export default function ToolsPage() {
         crumbs={[{ href: "/tools", label: "Calculators" }]}
         title="Put real numbers"
         accent="behind the idea."
-        lede="Free calculators for the questions learners ask most: what a monthly SIP could add up to, and how big a trade should be."
+        lede="Eleven free calculators, from SIPs and SWPs to retirement, FIRE and loan EMIs. Every result is worked out right here on the page, from the numbers you enter."
         actions={[{ href: "#calculators", label: "Open the calculators" }, { href: "#lessons", label: "What the numbers teach" }]}
         side={<QuestionPicker />}
       />
       <Band id="calculators">
-        <Head title="Calculators." lede="Move the sliders. Results update as you go." />
+        <Head title="Calculators." lede="Pick one, move the sliders or type a value. Results update as you go." />
         <Calculators />
       </Band>
       <Band tone="ink" id="lessons">

@@ -132,3 +132,22 @@ html:not([data-theme="dark"]) .vm.bp .bp-band--ink {
 html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bp-head h2 { color: #eef2ff; }
 html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bp-head p { color: rgba(214, 226, 255, 0.7); }
 html:not([data-theme="dark"]) .vm.bp .bp-band--ink .bj-em { background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%); }
+
+/* ---- Tools: eleven calculators in a wrapping tab strip ---- */
+.vm .bp-tabs.bp-tabs--wrap { flex-wrap: wrap; justify-content: center; width: auto; max-width: 980px; overflow: visible; border-radius: 26px; }
+.vm .bp-tabs--wrap .bp-tabs__pill { top: 0; bottom: auto; transition: translate 450ms cubic-bezier(0.65, 0, 0.2, 1), width 450ms cubic-bezier(0.65, 0, 0.2, 1), height 450ms; }
+.vm .bp-tabs--wrap button { padding: 9px 16px; font-size: 14px; }
+.vm .bp-calc__rows { margin-top: 6px; }
+.vm .bp-calc__out { display: flex; flex-direction: column; gap: 18px; }
+.vm .bp-calc__kinds { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.vm .bp-calc__kinds button { flex: 1; height: 38px; border: 0; border-radius: 10px; background: none; color: #b8bdcc; font: 500 13.5px/1 var(--bj-font-body), sans-serif; cursor: pointer; transition: background-color 300ms, color 300ms; }
+.vm .bp-calc__kinds button.is-on { background: #2b5ad5; color: #fff; }
+.vm .bp-split__bar { height: 10px; border-radius: 6px; overflow: hidden; background: rgba(123, 155, 255, 0.28); }
+.vm .bp-split__bar i { display: block; height: 100%; border-radius: inherit; background: #71dcfc; transition: width 600ms cubic-bezier(0.22, 0.8, 0.24, 1); }
+.vm .bp-split__k { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12.5px; color: #a8abba; }
+.vm .bp-split__k i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+.vm .bp-split__k i.is-a { background: #71dcfc; }
+.vm .bp-split__k i.is-b { background: rgba(123, 155, 255, 0.5); }
+html:not([data-theme="dark"]) .vm .bp-calc__kinds { background: #f1f4fa; box-shadow: inset 0 0 0 1px rgba(15, 25, 60, 0.08); }
+html:not([data-theme="dark"]) .vm .bp-calc__kinds button { color: #4a4f63; }
+html:not([data-theme="dark"]) .vm .bp-calc__kinds button.is-on { color: #fff; }
