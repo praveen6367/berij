@@ -48,7 +48,7 @@
    Side by side, the first button slants on its right and the next on its left, so the
    pair meets along one parallel diagonal seam. */
 .bj-btn {
-  --_bg: var(--bj-green-500); --_bg-h: var(--bj-green-400); --_fg: var(--bj-ink);
+  --_bg: var(--bj-green-500); --_bg-h: var(--bj-green-400); --_fg: #ffffff;
   --_r: 14px; --_k: -16deg; --_kx: 8px;
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;

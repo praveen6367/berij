@@ -230,3 +230,34 @@ html:not([data-theme="dark"]) .cu-btn--unlock:hover { background: #f3f5fa; }
 }
 .cu-price b { font-size: clamp(32px, 3vw, 42px); }
 .cu-price span { white-space: nowrap; }
+
+/* ==========================================================================
+   Compact spacing pass
+   ========================================================================== */
+.cu-headline { margin-bottom: 24px; }
+.cu-tabs { margin-bottom: clamp(28px, 3.5vw, 40px); }
+.cu-stage { height: 500px; }
+.cu-card { width: 356px; padding: 10px; border-radius: 24px; }
+.cu-card[data-slot="left"] { transform: translateX(calc(-50% - 396px)) translateY(28px) scale(0.92); }
+.cu-card[data-slot="right"] { transform: translateX(calc(-50% + 396px)) translateY(28px) scale(0.92); }
+.cu-head { padding: 18px 18px 16px; border-radius: 18px; }
+.cu-price { margin-top: 8px; }
+.cu-chips { margin-top: 12px; }
+.cu-chips span { height: 30px; }
+.cu-journey { margin-top: 14px; }
+.cu-rows { margin-top: 6px; padding: 0 10px; }
+.cu-row { height: 42px; }
+.cu-row__k, .cu-row__v { font-size: 13.5px; }
+.cu-seal { top: 274px; width: 44px; height: 44px; }
+.cu-card.is-side:hover .cu-seal { translate: calc(-50% + 124px) -244px; }
+.cu-foot { gap: 10px; padding: 14px 6px 6px; }
+.cu-btn { height: 44px; }
+.cu-btn--unlock { height: 42px; }
+@media (max-width: 1240px) {
+  .cu-card[data-slot="left"] { transform: translateX(calc(-50% - 360px)) translateY(28px) scale(0.88); }
+  .cu-card[data-slot="right"] { transform: translateX(calc(-50% + 360px)) translateY(28px) scale(0.88); }
+}
+@media (max-width: 980px) {
+  .cu-stage { height: auto; }
+  .cu-card[data-slot="left"], .cu-card[data-slot="right"] { transform: translateY(16px) scale(0.96); }
+}

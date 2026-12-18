@@ -50,7 +50,7 @@ html[data-theme="dark"] .vm {
 }
 
 /* ---- buttons ---- */
-html[data-theme="dark"] .bj-btn { --_fg: #0c0f1d; }                                   /* green stays with dark text */
+html[data-theme="dark"] .bj-btn { --_fg: #ffffff; }                                   /* white text on primary blue */
 html[data-theme="dark"] .bj-btn--ghost { --_bg: #1c1e22; --_bg-h: #242a25; --_fg: #f2f4f6; }
 html[data-theme="dark"] .bj-btn--dark  { --_bg: #f2f4f6; --_bg-h: #ffffff; --_fg: #0c0f1d; }
 html[data-theme="dark"] .bj-btn--light { --_bg: #f2f4f6; --_bg-h: #ffffff; --_fg: #0c0f1d; }
