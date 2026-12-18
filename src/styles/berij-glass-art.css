@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Card art (components/site/iso-art.tsx): two pieces of glass in depth.
+   Dark is the default; light mode switches to white glass.
+   ========================================================================== */
+.ga .ga-glow-a { stop-color: #3f6cf0; stop-opacity: 0.34; }
+.ga .ga-glow-b { stop-color: #3f6cf0; stop-opacity: 0; }
+.ga .ga-dotfield { fill: rgba(170, 195, 255, 0.22); }
+
+.ga .ga-card { fill: #182345; stroke: rgba(160, 185, 255, 0.16); stroke-width: 1; }
+.ga .ga-sub { fill: rgba(200, 215, 255, 0.2); }
+.ga .ga-dim { fill: rgba(123, 155, 255, 0.4); }
+.ga .ga-acc { fill: #7b9bff; }
+.ga .ga-stroke { fill: none; stroke: #7b9bff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ga .ga-dot { fill: #fff; }
+.ga .ga-track { fill: none; stroke: rgba(200, 215, 255, 0.14); stroke-width: 6; }
+.ga .ga-arc { fill: none; stroke: #7b9bff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0.32; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
+
+.ga .ga-shadow { fill: rgba(0, 2, 16, 0.55); filter: blur(14px); }
+.ga .ga-tile-a { stop-color: #253467; }
+.ga .ga-tile-b { stop-color: #111a3a; }
+.ga .ga-edge { fill: none; stroke: rgba(180, 205, 255, 0.22); stroke-width: 1.5; }
+.ga .ga-icon { stroke: #b9ceff; }
+
+html:not([data-theme="dark"]) .ga .ga-glow-a { stop-color: #5b84ff; stop-opacity: 0.22; }
+html:not([data-theme="dark"]) .ga .ga-dotfield { fill: rgba(40, 70, 160, 0.16); }
+html:not([data-theme="dark"]) .ga .ga-card { fill: #ffffff; stroke: rgba(15, 25, 60, 0.1); }
+html:not([data-theme="dark"]) .ga .ga-sub { fill: #e3e8f3; }
+html:not([data-theme="dark"]) .ga .ga-dim { fill: rgba(47, 91, 216, 0.3); }
+html:not([data-theme="dark"]) .ga .ga-acc { fill: #2f5bd8; }
+html:not([data-theme="dark"]) .ga .ga-stroke, html:not([data-theme="dark"]) .ga .ga-arc { stroke: #2f5bd8; }
+html:not([data-theme="dark"]) .ga .ga-dot { fill: #2f5bd8; }
+html:not([data-theme="dark"]) .ga .ga-track { stroke: #e3e8f3; }
+html:not([data-theme="dark"]) .ga .ga-shadow { fill: rgba(20, 40, 120, 0.22); }
+html:not([data-theme="dark"]) .ga .ga-tile-a { stop-color: #ffffff; }
+html:not([data-theme="dark"]) .ga .ga-tile-b { stop-color: #eef2fb; }
+html:not([data-theme="dark"]) .ga .ga-edge { stroke: rgba(15, 25, 60, 0.1); }
+html:not([data-theme="dark"]) .ga .ga-icon { stroke: #2f5bd8; }
+
+/* panels that stay dark in light mode (header side panels, former black bands,
+   the dark mega menu) keep the dark art */
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink, .bp-acc__stage.is-dark) .ga .ga-tile-a { stop-color: #253467; }
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink) .ga .ga-tile-b { stop-color: #111a3a; }
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink) .ga .ga-card { fill: #182345; stroke: rgba(160, 185, 255, 0.16); }
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink) .ga .ga-icon { stroke: #b9ceff; }
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink) .ga .ga-sub { fill: rgba(200, 215, 255, 0.2); }
+html:not([data-theme="dark"]) :is(.bp-hero__side, .bp-band--ink) .ga .ga-edge { stroke: rgba(180, 205, 255, 0.22); }
+
+/* the old clay art drew its own drop shadows; the glass doesn't need them */
+.ga.iso { filter: none !important; }
