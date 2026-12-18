@@ -319,17 +319,17 @@ html[data-theme="dark"] .bjs-replay:hover { background: #1f2420; }
 
 /* ---- dark theme ---- */
 html[data-theme="dark"] .bjs {
-  --art: rgba(238, 240, 243, 0.11);
-  --floor: rgba(238, 240, 243, 0.18);
-  --g-bg: rgba(33, 34, 39, 0.6);
-  --g-bg-2: rgba(20, 20, 24, 0.44);
-  --g-line: rgba(255, 255, 255, 0.1);
-  --g-edge: rgba(0, 0, 0, 0.3);
-  --g-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
-  --g-hi: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  --canvas-a: #050609;
-  --canvas-b: #0b0c11;
-  --dot: rgba(238, 240, 243, 0.09);
+  --art: rgba(214, 226, 255, 0.14);
+  --floor: rgba(214, 226, 255, 0.22);
+  --g-bg: rgba(22, 53, 145, 0.34);
+  --g-bg-2: rgba(14, 32, 88, 0.28);
+  --g-line: rgba(164, 210, 255, 0.2);
+  --g-edge: rgba(113, 220, 252, 0.22);
+  --g-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.72);
+  --g-hi: inset 0 1px 0 rgba(164, 234, 254, 0.18);
+  --canvas-a: rgba(12, 26, 70, 0.34);
+  --canvas-b: rgba(18, 40, 102, 0.34);
+  --dot: rgba(164, 210, 255, 0.12);
 }
 html[data-theme="dark"] .bjs-glow i { opacity: 0.12; }
 html[data-theme="dark"] .bjs-path__lit, html[data-theme="dark"] .bjs-node.is-on i { stroke: var(--bj-green-400); background: var(--bj-green-400); border-color: var(--bj-green-400); }
@@ -355,7 +355,12 @@ html[data-theme="dark"] .bjs-cert__sign { border-color: rgba(255, 255, 255, 0.1)
 html[data-theme="dark"] .bjs__title .bj-em, html[data-theme="dark"] .bjs-motto .bj-em, html[data-theme="dark"] .bjs-result em,
 html[data-theme="dark"] .bjs-course__top b, html[data-theme="dark"] .bjs-plan i, html[data-theme="dark"] .bjs-search__icon { color: var(--bj-green-400); stroke: var(--bj-green-400); }
 html[data-theme="dark"] .bjs-pill, html[data-theme="dark"] .bjs-support-tag, html[data-theme="dark"] .bjs-btn--dark.is-done { color: var(--bj-green-400) !important; }
-html[data-theme="dark"] .bjs__frame { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .bjs__frame {
+  background: rgba(15, 34, 86, 0.32);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: inset 0 0 0 1px rgba(113, 220, 252, 0.22);
+}
 
 /* =====================================================================
    Calm pass — no neon, softer depth, quiet edge light

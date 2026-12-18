@@ -18,6 +18,7 @@ import { Testimonials } from "@/components/brand/testimonials";
 import { FaqList } from "@/components/brand/faq-list";
 import { SocialWall } from "@/components/brand/social-wall";
 import { Closing } from "@/components/brand/closing";
+import { StickyCta } from "@/components/brand/sticky-cta";
 import "./noir.css";
 import "@/styles/berij-hero.css";
 import "@/styles/berij-story.css";
@@ -61,6 +62,7 @@ export function Home() {
         <SocialWall />
         <Closing />
       </main>
+      <StickyCta />
     </div>
   );
 }

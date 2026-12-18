@@ -300,7 +300,7 @@
 .bp-policies a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 18px; background: #f3f6f8; font-size: 15px; font-weight: 500; transition: background-color 300ms; }
 .bp-policies a:hover { background: #e4eef6; }
 .bp-policies svg { flex: none; width: 14px; height: 14px; color: #163591; }
-.bp .bjq { padding-top: clamp(72px, 9vw, 130px); }
+.bp .bjfaq { padding-top: clamp(72px, 9vw, 130px); }
 
 /* ---------- dark ---------- */
 html[data-theme="dark"] .bp, html[data-theme="dark"] .bp-band { background: #05060c; color: #eff2f6; }

@@ -15,7 +15,7 @@ import "@/styles/berij-hero-deck.css";
    chart, figure and gauge inside a phone is an illustration and says so.
    ========================================================================== */
 
-const STEP_MS = 2400;
+const STEP_MS = 1650;
 const fee = (k: "offline" | "online" | "mentorship") => programs.find((p) => p.key === k)?.fee ?? "";
 
 type Scene =
@@ -480,9 +480,9 @@ function DeckCard({ card, front, step: at, live }: { card: Card; front: boolean;
         </div>
         <div className="hd-art" style={{ "--g1": card.glow[0], "--g2": card.glow[1] } as React.CSSProperties}>
           <div className="hd-cap">
-            {o && <span className="hd-cap__line" key={`o${prev}`} aria-hidden><Letters text={o.caption} reverse step={9} className="hd-letters--off" /></span>}
+            {o && <span className="hd-cap__line" key={`o${prev}`} aria-hidden><Letters text={o.caption} reverse step={6} className="hd-letters--off" /></span>}
             <span className="hd-cap__line" key={`i${step}`}>
-              {live ? <Letters text={s.caption} step={24} delay={o ? 240 : 0} className="hd-letters--curl" /> : s.caption}
+              {live ? <Letters text={s.caption} step={15} delay={o ? 140 : 0} className="hd-letters--curl" /> : s.caption}
             </span>
           </div>
           <div className={`hd-phone is-${ks}`}>
@@ -515,7 +515,6 @@ export function HeroDeck() {
   const n = CARDS.length;
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
-  const [hold, setHold] = useState(false);
   const [still, setStill] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
   const root = useRef<HTMLDivElement>(null);
@@ -539,16 +538,15 @@ export function HeroDeck() {
     setStep(0);
   }, [n]);
 
-  // the front card's sequence; at the end the deck turns (or loops while held)
+  // the front card's sequence; always advances to the next card when finished, even on hover
   useEffect(() => {
     if (still || !onScreen) return;
     const t = window.setTimeout(() => {
       if (step < CARDS[active].steps.length - 1) setStep(step + 1);
-      else if (hold) setStep(0);
       else go(active + 1);
     }, STEP_MS);
     return () => window.clearTimeout(t);
-  }, [step, active, hold, still, onScreen, go]);
+  }, [step, active, still, onScreen, go]);
 
   return (
     <div
@@ -557,10 +555,6 @@ export function HeroDeck() {
       role="region"
       aria-roledescription="carousel"
       aria-label="What Berij offers"
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);

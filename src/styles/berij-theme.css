@@ -56,7 +56,7 @@ html[data-theme="dark"] .bj-btn--dark  { --_bg: #f2f4f6; --_bg-h: #ffffff; --_fg
 html[data-theme="dark"] .bj-btn--light { --_bg: #f2f4f6; --_bg-h: #ffffff; --_fg: #0c0f1d; }
 
 /* ---- header ---- */
-html[data-theme="dark"] .bj-header.is-scrolled { background: rgba(0, 0, 0, 0.78); }
+html[data-theme="dark"] .bj-header.is-scrolled { background: rgba(8, 20, 58, 0.8); box-shadow: 0 1px 0 rgba(113, 220, 252, 0.14); }
 html[data-theme="dark"] .bj-header__logo--ink { opacity: 0; }
 html[data-theme="dark"] .bj-header__logo--white { opacity: 1; }
 html[data-theme="dark"] .bj-header__links a { color: rgba(242, 244, 246, 0.78); }
@@ -75,9 +75,11 @@ html[data-theme="dark"] .bj-hero__dot::before { background: rgba(242, 244, 246, 
 html[data-theme="dark"] .bj-hero__round { background: rgba(22, 23, 26, 0.7); color: #f2f4f6; }
 html[data-theme="dark"] .bj-hero__round:hover { background: #1f2024; }
 
-/* smooth swap when the visitor flips the theme (not on first paint) */
-html.bj-theme-anim, html.bj-theme-anim *, html.bj-theme-anim *::before, html.bj-theme-anim *::after {
-  transition: background-color 360ms ease, color 360ms ease, border-color 360ms ease, fill 360ms ease !important;
+/* smooth GPU cross-fade when the visitor flips the theme (not on first paint) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---- theme toggle ---- */

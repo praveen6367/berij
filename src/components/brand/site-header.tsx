@@ -4,9 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MENU, ANNOUNCEMENT, ANN_KEY, type MenuGroup } from "@/content/site";
-import { contact } from "@/content/berij";
 import { IsoArt } from "@/components/site/iso-art";
-import { Icon } from "@/components/site/icons";
 import { ArrowIcon, BrandLogo } from "./brand";
 import { ThemeToggle } from "./theme-toggle";
 import "@/styles/berij-mega.css";
@@ -93,7 +91,7 @@ export function SiteHeader() {
                   setMenu((m) => (m === g.key && !fresh ? null : g.key));
                 }}
               >
-                {g.label}
+                {FlipLabel(g.label)}
                 <svg viewBox="0 0 12 12" aria-hidden><path d="m3 4.5 3 3 3-3" /></svg>
               </button>
             </li>
@@ -161,48 +159,45 @@ export function SiteHeader() {
   );
 }
 
-/** One group's panel: a typeset intro, the links as ruled rows, and a quiet preview of the hovered link. */
+/** Minimal 2-column matte mega panel: clean edge-to-edge links left, looping illustration right. */
 function MegaPanel({ group, close }: { group: MenuGroup; close: () => void }) {
   const [act, setAct] = useState(0);
   const cur = group.links[act];
-  const pv = cur.preview ?? { title: cur.label, body: cur.note };
   return (
     <div className={`mm mm--${group.key}`}>
-      <aside className="mm-intro">
-        <Link href={group.href} className="mm-intro__head" onClick={close}>{group.label}</Link>
-        <p>{group.intro}</p>
-        <div className="mm-intro__next">
-          <b>{group.feature.title}</b>
-          <span>{group.feature.body}</span>
-          <Link href={group.feature.href} className="mm-textlink" onClick={close}>{group.feature.cta} <ArrowIcon /></Link>
-        </div>
-        <dl className="mm-intro__contact">
-          <div><dt>Call</dt><dd><a href={`tel:${contact.tel}`}>{contact.phone}</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">Message the team</a></dd></div>
-        </dl>
-      </aside>
-
       <ul className="mm-links">
         {group.links.map((l, i) => (
           <li key={l.href + l.label} style={{ "--i": i } as React.CSSProperties}>
             <Link href={l.href} className={i === act ? "is-act" : ""} onClick={close} onMouseEnter={() => setAct(i)} onFocus={() => setAct(i)}>
-              <span className="mm-ic"><Icon k={l.icon} /></span>
               <span className="mm-txt"><b>{l.label}</b><span>{l.note}</span></span>
-              <span className="mm-go" aria-hidden><ArrowIcon /></span>
             </Link>
           </li>
         ))}
       </ul>
 
-      <Link href={cur.href} className="mm-pv" onClick={close} tabIndex={-1} aria-hidden>
+      <Link href={cur.href} className="mm-pv is-in" onClick={close} tabIndex={-1} aria-hidden>
         <span className="mm-pv__art" key={`a${act}`}><IsoArt kind={cur.iso} /></span>
-        <span className="mm-pv__copy" key={`c${act}`}>
-          <b>{pv.title}</b>
-          <span>{pv.body}</span>
-          {pv.meta && <span className="mm-pv__meta">{pv.meta.join("  ·  ")}</span>}
-        </span>
       </Link>
     </div>
+  );
+}
+
+/** Splits a nav label into per-letter flip spans for smooth upward/downward hover stagger. */
+function FlipLabel(text: string) {
+  return (
+    <span className="bj-navflip" aria-label={text}>
+      {text.split("").map((ch, i) => (
+        <span
+          key={i}
+          className="bj-navflip__c"
+          style={{ "--i": i } as React.CSSProperties}
+          data-c={ch === " " ? "\u00A0" : ch}
+          aria-hidden
+        >
+          {ch === " " ? "\u00A0" : ch}
+        </span>
+      ))}
+    </span>
   );
 }
 

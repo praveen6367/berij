@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Bottom-docked consultation strip (components/brand/sticky-cta.tsx)
+   Compact, shorter-width trapezoid (upper-hexagon) dock flush with the
+   bottom edge, Sushant & Rutuja cutouts rising above, and .bj-btn--sm CTA.
+   ========================================================================== */
+.bjstbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 45;
+  width: min(780px, calc(100% - 24px));
+  transform: translate(-50%, 125%);
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--bj-font-body), sans-serif;
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.bjstbar.is-on {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* upper-hexagon / trapezoid frosted-glass backdrop flush with bottom: 0 */
+.bjstbar-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  background: rgba(8, 20, 58, 0.84);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: inset 0 1px 0 rgba(113, 220, 252, 0.35);
+}
+
+.bjstbar-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 60px;
+  padding: 9px 64px 9px 164px;
+  color: #f3f6ff;
+}
+
+/* ---- cutout portraits anchored to the bottom edge ---- */
+.bjstbar-people {
+  position: absolute;
+  left: 36px;
+  bottom: 0;
+  width: 112px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.bjstbar-people img {
+  position: absolute;
+  bottom: 0;
+  height: 98px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  transform: translateY(22px) scale(0.94);
+  transition:
+    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 380ms ease;
+}
+
+.bjstbar.is-on .bjstbar-people img {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bjstbar.is-on .bjstbar-p1 {
+  transition-delay: 100ms;
+  animation: bjstbar-bob 5.5s ease-in-out 700ms infinite;
+}
+
+.bjstbar.is-on .bjstbar-p2 {
+  transition-delay: 180ms;
+  animation: bjstbar-bob 6.2s ease-in-out 900ms infinite;
+}
+
+@keyframes bjstbar-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+.bjstbar-p1 {
+  left: 0;
+  z-index: 1;
+}
+
+.bjstbar-p2 {
+  right: 0;
+  z-index: 2;
+}
+
+/* ---- copy ---- */
+.bjstbar-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bjstbar-copy strong {
+  display: block;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: clamp(14.5px, 1.2vw, 16.5px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.bjstbar-em {
+  background: linear-gradient(100deg, #5278db 0%, #63c8f6 35%, #a4eafe 70%, #5278db 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.bjstbar-copy span {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: rgba(226, 236, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- compact design-system .bj-btn--sm with entrance & hover motion ---- */
+.bjstbar-btn {
+  flex: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  transition:
+    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 160ms,
+    opacity 320ms ease 160ms;
+}
+
+.bjstbar.is-on .bjstbar-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bjstbar.is-on .bjstbar-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  transition-delay: 0ms;
+}
+
+/* ---- close button ---- */
+.bjstbar-close {
+  position: absolute;
+  top: 50%;
+  right: 26px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(226, 236, 255, 0.6);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.bjstbar-close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.bjstbar-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.bjstbar-close:focus-visible {
+  outline: 2px solid #71dcfc;
+  outline-offset: 2px;
+}
+
+/* ---- light mode ---- */
+html:not([data-theme="dark"]) .bjstbar-bg {
+  background: rgba(235, 243, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(43, 90, 213, 0.25);
+}
+
+html:not([data-theme="dark"]) .bjstbar-in {
+  color: #0c1430;
+}
+
+html:not([data-theme="dark"]) .bjstbar-copy strong {
+  color: #0c1430;
+}
+
+html:not([data-theme="dark"]) .bjstbar-em {
+  background-image: linear-gradient(100deg, #163591 0%, #2b5ad5 50%, #1589cf 100%);
+}
+
+html:not([data-theme="dark"]) .bjstbar-copy span {
+  color: #475569;
+}
+
+html:not([data-theme="dark"]) .bjstbar-close {
+  color: #64748b;
+}
+
+html:not([data-theme="dark"]) .bjstbar-close:hover {
+  background: rgba(15, 25, 60, 0.08);
+  color: #0c1430;
+}
+
+/* ---- phone ---- */
+@media (max-width: 640px) {
+  .bjstbar {
+    width: calc(100% - 16px);
+  }
+  .bjstbar-bg {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  }
+  .bjstbar-in {
+    min-height: 54px;
+    padding: 8px 40px 8px 78px;
+    gap: 10px;
+  }
+  .bjstbar-people {
+    left: 16px;
+    width: 56px;
+    height: 78px;
+  }
+  .bjstbar-people img {
+    height: 78px;
+  }
+  .bjstbar-p1 {
+    display: none;
+  }
+  .bjstbar-copy strong {
+    font-size: 13.5px;
+  }
+  .bjstbar-copy span {
+    display: none;
+  }
+  .bjstbar-close {
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjstbar,
+  .bjstbar-people img,
+  .bjstbar-btn {
+    transition: none;
+    animation: none;
+  }
+}

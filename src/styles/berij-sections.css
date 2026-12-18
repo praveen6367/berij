@@ -41,6 +41,9 @@
 .vm .vm-section-head--center .vm-h2, .vm .vm-prog__head .vm-h2, .vm .bjs__title { margin-inline: auto; }
 
 /* highlighted words: the hero's flowing gradient, same family and weight as the line */
+.vm h1 .bj-em,
+.vm h2 .bj-em,
+.vm h3 .bj-em,
 .vm .vm-h2 .vm-serif,
 .vm .vm-h2 .bj-em,
 .vm .bjs__title .bj-em,
@@ -51,6 +54,9 @@
   color: transparent; -webkit-text-fill-color: transparent;
   animation: bj-em-flow 7s linear infinite;
 }
+html[data-theme="dark"] .vm h1 .bj-em,
+html[data-theme="dark"] .vm h2 .bj-em,
+html[data-theme="dark"] .vm h3 .bj-em,
 html[data-theme="dark"] .vm .vm-h2 .vm-serif,
 html[data-theme="dark"] .vm .vm-h2 .bj-em,
 html[data-theme="dark"] .vm .bjs__title .bj-em,

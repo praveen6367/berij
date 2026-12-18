@@ -82,19 +82,18 @@ html[data-theme="dark"] .bjpart-head .bj-em {
   height: 70px;
   min-width: 152px;
   padding: 14px 24px;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow:
-    0 0 0 1px rgba(15, 25, 60, 0.08),
-    0 14px 28px -20px rgba(8, 16, 48, 0.45);
-  transition: transform 240ms var(--ease), box-shadow 240ms ease;
+  border-radius: 16px;
+  background: rgba(22, 53, 145, 0.30);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid rgba(113, 220, 252, 0.24);
+  transition: transform 240ms var(--ease), background-color 240ms ease, border-color 240ms ease;
 }
 
 .bjpart-tile:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 0 0 1px rgba(43, 90, 213, 0.25),
-    0 18px 34px -18px rgba(43, 90, 213, 0.42);
+  background: rgba(43, 90, 213, 0.34);
+  border-color: rgba(164, 234, 254, 0.42);
 }
 
 .bjpart-tile img {
@@ -122,6 +121,20 @@ html:not([data-theme="dark"]) .bjpart-eyebrow {
 
 html:not([data-theme="dark"]) .bjpart-head h2 {
   color: #0c1430;
+}
+
+html:not([data-theme="dark"]) .bjpart-tile {
+  background: rgba(235, 243, 255, 0.56);
+  border-color: rgba(43, 90, 213, 0.16);
+}
+
+html:not([data-theme="dark"]) .bjpart-tile:hover {
+  background: rgba(235, 243, 255, 0.78);
+  border-color: rgba(43, 90, 213, 0.32);
+}
+
+html:not([data-theme="dark"]) .bjpart-tile img {
+  filter: brightness(0) opacity(0.85);
 }
 
 html:not([data-theme="dark"]) .bjpart-more {

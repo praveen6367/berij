@@ -60,7 +60,8 @@ html[data-theme="dark"] .bjz { color: #eff2f6; }
 html[data-theme="dark"] .bjz::before { background: linear-gradient(180deg, rgba(1, 4, 15, 0.9) 0%, rgba(1, 4, 15, 0) 46%); }
 html[data-theme="dark"] .bjz-cta h2 { color: #f3f7fb; }
 html[data-theme="dark"] .bjz-side p { color: #c8cbd3; }
-html[data-theme="dark"] .bjz-links, html[data-theme="dark"] .bjz-brand__bg { background: #0f101b; fill: #0f101b; }
+html[data-theme="dark"] .bjz-links { background: #0f101b; }
+html[data-theme="dark"] .bjz-brand__bg { fill: #0f101b; }
 html[data-theme="dark"] .bjz-col a, html[data-theme="dark"] .bjz-visit address, html[data-theme="dark"] .bjz-legal a, html[data-theme="dark"] .bjz-copy { color: #e6e8ee; }
 html[data-theme="dark"] .bjz-tag, html[data-theme="dark"] .bjz-tag::after { color: #e6e8ee; border-color: #e6e8ee; }
 html[data-theme="dark"] .bjz-logo--ink { display: none; }

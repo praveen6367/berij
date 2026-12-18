@@ -19,6 +19,8 @@ html .vm section.bjteam,
 html .vm section.bjpro,
 html .vm section.bjpart,
 html .vm section.bjrev,
+html .vm section.bjq,
+html .vm section.bjfaq,
 html[data-theme="dark"] .vm section.bj-hero,
 html[data-theme="dark"] .vm section.bjs,
 html[data-theme="dark"] .vm section.bjn,
@@ -26,7 +28,8 @@ html[data-theme="dark"] .vm section.bjv,
 html[data-theme="dark"] .vm section.bjteam,
 html[data-theme="dark"] .vm section.bjpro,
 html[data-theme="dark"] .vm section.bjpart,
-html[data-theme="dark"] .vm section.bjrev { background: transparent; }
+html[data-theme="dark"] .vm section.bjrev,
+html[data-theme="dark"] .vm section.bjfaq { background: transparent; }
 html .vm section.bjw,
 html[data-theme="dark"] .vm section.bjw { background: none; }
 html .vm .bjd .vm-depth__pin,
