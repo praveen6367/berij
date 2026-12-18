@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Trusted Partners (components/brand/partners.tsx)
+   Transparent over the fixed PageMesh gradient, matching the 4-row staggered
+   logo wall reference in Berij's blue & clean white-pill styling.
+   ========================================================================== */
+.bjpart {
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: relative;
+  width: 100%;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 9vw, 120px);
+  font-family: var(--bj-font-body), sans-serif;
+  background: transparent;
+}
+
+.bjpart-in {
+  width: 100%;
+  max-width: var(--bj-max, 1320px);
+  margin: 0 auto;
+  padding-inline: var(--bj-gutter, clamp(20px, 4vw, 56px));
+}
+
+.bjpart-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto clamp(32px, 4.5vw, 52px);
+}
+
+.bjpart-eyebrow {
+  display: inline-block;
+  font-family: var(--bj-font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71dcfc;
+}
+
+.bjpart-head h2 {
+  margin: 10px 0 0;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #eef2ff;
+}
+
+.bjpart-head .bj-em {
+  display: inline-block;
+  font-weight: 700;
+  background: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+
+html[data-theme="dark"] .bjpart-head .bj-em {
+  background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%);
+}
+
+/* ---- staggered rows ---- */
+.bjpart-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.bjpart-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.bjpart-tile {
+  display: grid;
+  place-items: center;
+  height: 70px;
+  min-width: 152px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 25, 60, 0.08),
+    0 14px 28px -20px rgba(8, 16, 48, 0.45);
+  transition: transform 240ms var(--ease), box-shadow 240ms ease;
+}
+
+.bjpart-tile:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(43, 90, 213, 0.25),
+    0 18px 34px -18px rgba(43, 90, 213, 0.42);
+}
+
+.bjpart-tile img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 132px;
+  max-height: 36px;
+  object-fit: contain;
+}
+
+.bjpart-more {
+  padding: 0 12px;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #71dcfc;
+}
+
+/* ---- light mode ---- */
+html:not([data-theme="dark"]) .bjpart-eyebrow {
+  color: #2b5ad5;
+}
+
+html:not([data-theme="dark"]) .bjpart-head h2 {
+  color: #0c1430;
+}
+
+html:not([data-theme="dark"]) .bjpart-more {
+  color: #2b5ad5;
+}
+
+/* ---- settle-in reveal ---- */
+.bjpart:not(.is-in) .bjpart-tile {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.bjpart.is-in .bjpart-tile {
+  transition: opacity 640ms var(--ease) calc(var(--i, 0) * 35ms), transform 640ms var(--ease) calc(var(--i, 0) * 35ms), box-shadow 240ms ease;
+}
+
+@media (max-width: 640px) {
+  .bjpart-row {
+    gap: 10px;
+  }
+  .bjpart-tile {
+    height: 58px;
+    min-width: 122px;
+    padding: 10px 16px;
+    border-radius: 12px;
+  }
+  .bjpart-tile img {
+    max-width: 104px;
+    max-height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjpart-head .bj-em {
+    animation: none;
+  }
+  .bjpart:not(.is-in) .bjpart-tile {
+    opacity: 1;
+    transform: none;
+  }
+  .bjpart-tile {
+    transition: none;
+  }
+}

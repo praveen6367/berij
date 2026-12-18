@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <ThemeScript />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
       </body>
     </html>

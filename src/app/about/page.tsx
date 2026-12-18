@@ -5,11 +5,14 @@ import { PageHero } from "@/components/site/page-hero";
 import { Band, Head } from "@/components/site/blocks";
 import { ScrollWords } from "@/components/site/motion";
 import { AboutCollage, OneRoof, Principles } from "@/components/site/about-pieces";
-import { Founders } from "@/components/brand/founders";
+import { WhyBento } from "@/components/brand/why-bento";
+import { DepthStatement } from "@/components/noir/depth-statement";
 import { Numbers } from "@/components/brand/numbers";
 import { brand, mentors, mission, why } from "@/content/berij";
 import type { IconKey } from "@/content/site";
-import "@/styles/berij-founders.css";
+import "@/components/noir/noir.css";
+import "@/styles/berij-why.css";
+import "@/styles/berij-depth.css";
 import "@/styles/berij-numbers.css";
 
 export const metadata: Metadata = {
@@ -61,7 +64,8 @@ export default function AboutPage() {
         <OneRoof />
       </Band>
 
-      <div id="founders"><Founders /></div>
+      <WhyBento />
+      <DepthStatement />
       <Numbers />
     </PageShell>
   );

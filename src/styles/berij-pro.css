@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Berij Pro Membership (components/brand/pro-membership.tsx)
+   Obsidian & brushed-amethyst membership showcase:
+   - Subtle cursor-lit gradient hairline border
+   - Brushed metallic-purple top crest with Berij mark
+   - Explicit "Berij Pro Membership" eyebrow + balanced display title
+   - Two-row smoked-glass perk tiles with duotone amethyst icons
+   - Refined metallic-purple CTA with ArrowIcon
+   ========================================================================== */
+.bjpro {
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: relative;
+  width: 100%;
+  padding: clamp(36px, 5vw, 72px) 0 clamp(80px, 10vw, 128px);
+  font-family: var(--bj-font-body), sans-serif;
+  background: transparent;
+}
+
+.bjpro-wrap {
+  width: 100%;
+  max-width: var(--bj-max, 1320px);
+  margin: 0 auto;
+  padding-inline: var(--bj-gutter, clamp(20px, 4vw, 56px));
+}
+
+.bjpro-stage {
+  position: relative;
+}
+
+.bjpro-card {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: clamp(80px, 9vw, 114px) 0 clamp(52px, 6.5vw, 78px);
+  background:
+    radial-gradient(58% 52% at 50% -4%, rgba(168, 85, 247, 0.24), rgba(107, 33, 168, 0.08) 50%, transparent 76%),
+    radial-gradient(45% 40% at 50% 106%, rgba(139, 92, 246, 0.12), transparent 72%),
+    linear-gradient(180deg, #0d0816 0%, #07050d 55%, #040308 100%);
+  box-shadow:
+    0 40px 90px -45px rgba(59, 7, 100, 0.65),
+    0 18px 40px -30px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  color: #ffffff;
+}
+
+/* hairline gradient border, brighter at top-center and following pointer */
+.bjpro-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(360px circle at var(--px, 50%) var(--py, 0%), rgba(221, 214, 254, 0.45), transparent 70%),
+    linear-gradient(180deg, rgba(196, 165, 255, 0.34) 0%, rgba(168, 85, 247, 0.12) 45%, rgba(168, 85, 247, 0.22) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ---- top brushed-amethyst crest with Berij mark ---- */
+.bjpro-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 38px 2px;
+  background: linear-gradient(165deg, #d8b4fe 0%, #9333ea 48%, #6b21a8 100%);
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%);
+  box-shadow: 0 12px 32px -8px rgba(147, 51, 234, 0.65);
+}
+
+.bjpro-tab img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(20, 5, 45, 0.4));
+}
+
+.bjpro-tab span {
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(20, 5, 45, 0.4);
+}
+
+/* ---- 3D folded corner ribbon wrapping over the top-right edge ---- */
+.bjpro-fold-ribbon {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 172px;
+  height: 172px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* folded underside tabs tucked behind the card's top and right edges */
+.bjpro-fold-ribbon::before,
+.bjpro-fold-ribbon::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border: 5px solid #3b0764;
+  display: block;
+}
+
+.bjpro-fold-ribbon::before {
+  top: 0;
+  left: 16px;
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+.bjpro-fold-ribbon::after {
+  bottom: 16px;
+  right: 0;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.bjpro-fold-ribbon__band {
+  position: absolute;
+  top: 38px;
+  left: -26px;
+  z-index: 6;
+  width: 244px;
+  padding: 9px 0;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 28%, #7e22ce 68%, #581c87 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(30, 5, 60, 0.5),
+    0 12px 24px -8px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+/* fine stitched satin-ribbon edge lines */
+.bjpro-fold-ribbon__band::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  border-top: 1px dashed rgba(243, 232, 255, 0.42);
+  border-bottom: 1px dashed rgba(243, 232, 255, 0.42);
+  pointer-events: none;
+}
+
+/* animated metallic light-sweep along the ribbon */
+.bjpro-fold-ribbon__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+  transform: translateX(-130%);
+  animation: bjpro-sheen 4.2s ease-in-out infinite;
+}
+
+.bjpro-fold-ribbon__band b {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-align: center;
+  font-family: var(--bj-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(20, 5, 45, 0.65);
+}
+
+/* ensure the ribbon band renders above .bjpro-card */
+.bjpro.is-in .bjpro-fold-ribbon {
+  z-index: 5;
+  animation: bjpro-unfurl 900ms var(--ease) both;
+}
+
+@keyframes bjpro-unfurl {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, -14px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bjpro-sheen {
+  0%, 52% { transform: translateX(-130%); }
+  84%, 100% { transform: translateX(130%); }
+}
+
+/* ---- heading & subtitle ---- */
+.bjpro-head {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+}
+
+.bjpro-head h2 {
+  margin: 0 auto;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: rgba(245, 243, 255, 0.92);
+}
+
+.bjpro-head h2 strong {
+  font-weight: 700;
+  background: linear-gradient(100deg, #ffffff 0%, #e9d5ff 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.bjpro-head p {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.62;
+  color: rgba(226, 218, 255, 0.66);
+}
+
+/* ---- delicate divider ---- */
+.bjpro-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(300px, 68%);
+  margin: 24px auto 0;
+  color: rgba(196, 165, 255, 0.55);
+}
+
+.bjpro-ornament::before,
+.bjpro-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 165, 255, 0.4));
+}
+
+.bjpro-ornament::after {
+  background: linear-gradient(90deg, rgba(196, 165, 255, 0.4), transparent);
+}
+
+.bjpro-ornament svg {
+  width: 38px;
+  height: 12px;
+  flex: none;
+}
+
+/* ---- two-row smoked-glass perk marquee ---- */
+.bjpro-rows {
+  margin-top: clamp(34px, 4vw, 48px);
+  display: grid;
+  gap: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.bjpro-marquee {
+  overflow: hidden;
+  display: flex;
+}
+
+.bjpro-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  padding-right: 14px;
+  animation: bjpro-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.bjpro-marquee--rev .bjpro-track {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+.bjpro-rows:hover .bjpro-track {
+  animation-play-state: paused;
+}
+
+@keyframes bjpro-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.bjpro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 22px 11px 12px;
+  border-radius: 15px;
+  border: 1px solid rgba(196, 165, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.12),
+    0 12px 28px -18px rgba(0, 0, 0, 0.9);
+  text-align: left;
+  white-space: nowrap;
+  transition: border-color 260ms ease, background-color 260ms ease, transform 260ms ease;
+}
+
+.bjpro-pill:hover {
+  border-color: rgba(216, 180, 254, 0.44);
+  transform: translateY(-1px);
+}
+
+.bjpro-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, rgba(192, 132, 252, 0.24) 0%, rgba(126, 34, 206, 0.2) 100%);
+  color: #e9d5ff;
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, 0.22), inset 0 0 0 1px rgba(196, 165, 255, 0.22);
+}
+
+.bjpro-ic svg {
+  width: 17px;
+  height: 17px;
+}
+
+.bjpro-pill-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bjpro-pill-txt b {
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f5f3ff;
+}
+
+.bjpro-pill-txt span {
+  font-size: 11.5px;
+  color: rgba(216, 180, 254, 0.62);
+}
+
+/* ---- bottom CTA ---- */
+.bjpro-cta-wrap {
+  margin-top: clamp(36px, 4.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vm a.bjpro-cta,
+.bjpro-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5f0ff 0%, #d8b4fe 45%, #b975fc 100%);
+  color: #130724;
+  font-family: var(--bj-font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 40px -14px rgba(168, 85, 247, 0.55);
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), filter 240ms ease;
+}
+
+.bjpro-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: translate 260ms var(--ease);
+}
+
+.bjpro-cta:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 48px -14px rgba(168, 85, 247, 0.72);
+}
+
+.bjpro-cta:hover svg {
+  translate: 3px 0;
+}
+
+.bjpro-cta:focus-visible {
+  outline: 2px solid #e9d5ff;
+  outline-offset: 4px;
+}
+
+.bjpro-note {
+  font-size: 12.5px;
+  color: rgba(216, 180, 254, 0.52);
+}
+
+/* ---- settle-in reveal ---- */
+.bjpro:not(.is-in) .bjpro-card {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.bjpro.is-in .bjpro-card {
+  transition: opacity 820ms var(--ease), transform 820ms var(--ease);
+}
+
+@media (max-width: 640px) {
+  .bjpro-card {
+    border-radius: 22px;
+    padding: 72px 0 44px;
+  }
+  .bjpro-tab {
+    height: 42px;
+    padding: 0 28px 2px;
+  }
+  .bjpro-tab span {
+    font-size: 14px;
+  }
+  .bjpro-pill {
+    padding: 9px 16px 9px 10px;
+  }
+  .bjpro-ic {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjpro-track,
+  .bjpro-fold-ribbon,
+  .bjpro-fold-ribbon__band::after {
+    animation: none;
+  }
+  .bjpro:not(.is-in) .bjpro-card {
+    opacity: 1;
+    transform: none;
+  }
+}

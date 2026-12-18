@@ -266,6 +266,85 @@ export const learn = {
   body: "Every Berij program runs basic to advanced: a theory phase on how markets actually work, then a longer practical phase in the live market.",
 };
 
+export const partners = {
+  eyebrow: "Over 20+ platforms & partners",
+  titleBefore: "Our Most",
+  titleEm: "Trusted Partners",
+  rows: [
+    [
+      { name: "MF Central", src: "/media/partners/mfcentral.webp" },
+      { name: "FundzBazar", src: "/media/partners/fundzbazar.webp" },
+      { name: "Upstox", src: "/media/partners/upstox.webp" },
+      { name: "Motilal Oswal", src: "/media/partners/motilal-oswal.webp" },
+    ],
+    [
+      { name: "HDFC Securities", src: "/media/partners/hdfc-securities.webp" },
+      { name: "5paisa", src: "/media/partners/5paisa.webp" },
+      { name: "Zerodha", src: "/media/partners/zerodha.webp" },
+      { name: "Fixerra", src: "/media/partners/fixerra.webp" },
+      { name: "Alice Blue", src: "/media/partners/aliceblue.webp" },
+    ],
+    [
+      { name: "Dhan", src: "/media/partners/dhan.webp" },
+      { name: "Grip", src: "/media/partners/grip.webp" },
+      { name: "smallcase", src: "/media/partners/smallcase.webp" },
+      { name: "Axis Direct", src: "/media/partners/axis-direct.webp" },
+      { name: "Groww", src: "/media/partners/groww.webp" },
+    ],
+    [
+      { name: "ICICI Direct", src: "/media/partners/icici-direct.webp" },
+      { name: "Nuvama", src: "/media/partners/nuvama.webp" },
+      { name: "Mint", src: "/media/partners/mint.webp" },
+    ],
+  ],
+  more: "and more...",
+} as const;
+
+export const proMembership = {
+  badge: "Pro",
+  titleStrong: "6 Advantages",
+  titleRest: "Packed Into Pro",
+  sub: "Priority support, live market streams, one-to-one mentorship, and curated research — all inside one membership.",
+  cta: "Explore Pro Membership",
+  note: "Priority support · Direct mentor access",
+  href: "#mentorship",
+  perks: [
+    { key: "support", label: "Priority Support", meta: "Direct desk" },
+    { key: "live", label: "Live Streams", meta: "Market hours" },
+    { key: "mentorship", label: "1-on-1 Mentorship", meta: "Guided review" },
+    { key: "portfolio", label: "Portfolio Reviews", meta: "Risk & mix" },
+    { key: "research", label: "Market Research", meta: "Curated reads" },
+    { key: "community", label: "Alumni Access", meta: "Private circle" },
+  ],
+} as const;
+
+export const team = [
+  {
+    key: "sushant",
+    name: "Sushant Dhere",
+    role: "Founder & Director",
+    photo: "/media/team/sushant.webp",
+  },
+  {
+    key: "rutuja",
+    name: "Rutuja Desai",
+    role: "Co-founder & CEO",
+    photo: "/media/team/rutuja.webp",
+  },
+  {
+    key: "member-3",
+    name: "Team Member",
+    role: "Senior Market Mentor",
+    photo: "/media/team/member-3.webp",
+  },
+  {
+    key: "member-4",
+    name: "Team Member",
+    role: "Research & Advisory",
+    photo: "/media/team/member-4.webp",
+  },
+] as const;
+
 export const founder = {
   name: "Sushant Dhere",
   role: "Founder & Director",

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Our Team (components/brand/team-section.tsx)
+   Full-width transparent section over the fixed PageMesh gradient,
+   design-system container (--bj-max / --bj-gutter), left-aligned header,
+   .bj-em headline gradient, .bj-btn CTA, and closed black-bottom cards.
+   ========================================================================== */
+.bjteam {
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: relative;
+  width: 100%;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(96px, 11vw, 150px);
+  font-family: var(--bj-font-body), sans-serif;
+  background: transparent;
+}
+
+.bjteam-in {
+  width: 100%;
+  max-width: var(--bj-max, 1320px);
+  margin: 0 auto;
+  padding-inline: var(--bj-gutter, clamp(20px, 4vw, 56px));
+}
+
+/* ---- header row: left-aligned title + subtitle, design-system .bj-btn right ---- */
+.bjteam-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.bjteam-head > div {
+  text-align: left;
+}
+
+.bjteam-head h2 {
+  margin: 0;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #eef2ff;
+}
+
+.bjteam-head .bj-em {
+  display: inline-block;
+  padding: 0.14em 0.06em 0.22em;
+  margin: -0.14em -0.06em -0.22em;
+  background: linear-gradient(100deg, #163591 0%, #2b5ad5 22%, #1589cf 45%, #163591 62%, #2b5ad5 82%, #163591 100%) 0 50% / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bj-em-flow 7s linear infinite;
+}
+
+html[data-theme="dark"] .bjteam-head .bj-em {
+  background-image: linear-gradient(100deg, #5278db 0%, #63c8f6 22%, #a4eafe 40%, #5278db 62%, #71b8ec 82%, #5278db 100%);
+}
+
+.bjteam-head p {
+  margin: 14px 0 0;
+  max-width: 520px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(214, 226, 255, 0.72);
+}
+
+/* ---- 4-column team grid ---- */
+.bjteam-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
+  margin-top: clamp(36px, 4.5vw, 52px);
+}
+
+.bjteam-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* portrait frame: taller than the card so the head breaks out the top,
+   while the bottom is a solid, closed rounded card packed in black */
+.bjteam-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Berij blue-to-black card starting 14% from the top */
+.bjteam-card {
+  position: absolute;
+  inset: 14% 0 0 0;
+  z-index: -2;
+  border-radius: 18px;
+  background:
+    radial-gradient(80% 60% at 50% 8%, rgba(113, 220, 252, 0.3), transparent 65%),
+    linear-gradient(180deg, #3b6cf0 0%, #2b5ad5 34%, #0f215c 68%, #000000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(164, 234, 254, 0.32),
+    inset 0 0 0 1px rgba(120, 150, 255, 0.16),
+    0 24px 44px -24px rgba(0, 0, 0, 0.65);
+  transition: filter 380ms ease;
+}
+
+/* pack the bottom of the card in solid black, fading the portrait into it */
+.bjteam-frame::after {
+  content: "";
+  position: absolute;
+  inset: 52% 0 0 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.82) 68%, #000000 100%);
+}
+
+.bjteam-photo {
+  position: absolute;
+  left: 50%;
+  top: 1%;
+  height: 104%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 480ms var(--ease);
+}
+
+.bjteam-member:hover .bjteam-photo {
+  transform: translateX(-50%) scale(1.03);
+}
+
+.bjteam-member:hover .bjteam-card {
+  filter: brightness(1.08);
+}
+
+.bjteam-name {
+  margin: 16px 0 0;
+  font-family: var(--bj-font-display), sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #eef2ff;
+}
+
+.bjteam-role {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(214, 226, 255, 0.68);
+}
+
+/* ---- light mode ---- */
+html:not([data-theme="dark"]) .bjteam-head h2 { color: #0c1430; }
+html:not([data-theme="dark"]) .bjteam-head p { color: #5b6585; }
+html:not([data-theme="dark"]) .bjteam-name { color: #0c1430; }
+html:not([data-theme="dark"]) .bjteam-role { color: #5b6585; }
+
+/* ---- calm one-time entrance ---- */
+.bjteam:not(.is-in) .bjteam-head > *,
+.bjteam:not(.is-in) .bjteam-member {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.bjteam.is-in .bjteam-head > *,
+.bjteam.is-in .bjteam-member {
+  transition: opacity 820ms var(--ease), transform 820ms var(--ease);
+}
+
+.bjteam.is-in .bjteam-member:nth-child(2) { transition-delay: 80ms; }
+.bjteam.is-in .bjteam-member:nth-child(3) { transition-delay: 160ms; }
+.bjteam.is-in .bjteam-member:nth-child(4) { transition-delay: 240ms; }
+
+@media (max-width: 980px) {
+  .bjteam-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bjteam {
+    padding: 44px 0 88px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bjteam-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bjteam:not(.is-in) .bjteam-head > *,
+  .bjteam:not(.is-in) .bjteam-member {
+    opacity: 1;
+    transform: none;
+  }
+  .bjteam-head .bj-em { animation: none; }
+  .bjteam-photo,
+  .bjteam-card {
+    transition: none;
+  }
+}

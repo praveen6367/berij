@@ -2,19 +2,18 @@ import { fontVars } from "./fonts";
 import { SmoothScroll } from "./smooth-scroll";
 import { IntroLoader } from "./intro-loader";
 import { SiteHeader } from "@/components/brand/site-header";
-import { VideoReviews } from "@/components/brand/video-reviews";
 import { Hero } from "@/components/brand/hero-carousel";
 import { MarketTape } from "@/components/brand/market-tape";
 import { ServicesBento } from "@/components/brand/services-bento";
 import { StatsStrip } from "@/components/brand/stats-strip";
 import { CourseUnlock } from "@/components/brand/course-unlock";
 import { TelegramBanner } from "@/components/brand/telegram-banner";
+import { TeamSection } from "@/components/brand/team-section";
+import { ProMembership } from "@/components/brand/pro-membership";
+import { Partners } from "@/components/brand/partners";
 import { PageMesh } from "./page-mesh";
 import { BerijStory } from "@/components/brand/berij-story";
-import { DepthStatement } from "./depth-statement";
-import { WhyBento } from "@/components/brand/why-bento";
-import { Numbers } from "@/components/brand/numbers";
-import { Founders } from "@/components/brand/founders";
+import { VideoReviews } from "@/components/brand/video-reviews";
 import { Testimonials } from "@/components/brand/testimonials";
 import { FaqList } from "@/components/brand/faq-list";
 import { SocialWall } from "@/components/brand/social-wall";
@@ -25,11 +24,7 @@ import "@/styles/berij-story.css";
 import "@/styles/berij-courses.css";
 import "@/styles/berij-theme.css";
 import "@/styles/berij-sections.css";
-import "@/styles/berij-why.css";
-import "@/styles/berij-depth.css";
-import "@/styles/berij-numbers.css";
 import "@/styles/berij-services.css";
-import "@/styles/berij-founders.css";
 import "@/styles/berij-testimonials.css";
 import "@/styles/berij-faq.css";
 import "@/styles/berij-social.css";
@@ -56,11 +51,10 @@ export function Home() {
         <ServicesBento />
         <CourseUnlock />
         <TelegramBanner />
+        <TeamSection />
+        <ProMembership />
+        <Partners />
         <BerijStory />
-        <WhyBento />
-        <DepthStatement />
-        <Numbers />
-        <Founders />
         <VideoReviews />
         <Testimonials />
         <FaqList />
