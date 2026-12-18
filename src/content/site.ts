@@ -57,9 +57,7 @@ export const MENU: MenuGroup[] = [
     intro: "Stock market education, live practice and investment services under one roof in Kolhapur.",
     links: [
       { href: "/about", label: "About Berij", note: "Our mission and how we teach", icon: "spark", iso: "about", preview: { title: "Understanding first", body: "Why Berij teaches the way it does, and what we stand for." } },
-      { href: "/about#founders", label: "Founders", note: "Sushant Dhere and Rutuja Desai", icon: "person", iso: "mentorship", preview: { title: "Meet the founders", body: "Sushant Dhere, Founder & Director, and Rutuja Desai, Co-founder & CEO." } },
       { href: "/contact", label: "Contact", note: "Phone, WhatsApp, email and visit", icon: "mail", iso: "chat", preview: { title: "Talk to the team", body: "Call, WhatsApp, email, or visit the office in Shahupuri, Kolhapur." } },
-      { href: "/contact#visit", label: "Visit the office", note: "Shahupuri, Kolhapur", icon: "pin", iso: "offline", preview: { title: "Come and see the classroom", body: "Shop 8–9, First Floor, Old Pune–Bangalore Highway, Shahupuri." } },
     ],
     feature: { title: "Ready to start?", body: "Talk to us before you decide anything.", href: "/contact", cta: "Get in touch" },
   },
